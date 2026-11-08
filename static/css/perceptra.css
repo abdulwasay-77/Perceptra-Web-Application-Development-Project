@@ -1334,8 +1334,14 @@ dialog.pc-dialog {
   width: calc(100vw - 32px);
 }
 
-dialog.pc-dialog::backdrop {
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
   background-color: rgba(11, 16, 32, 0.65);
+  overflow: hidden;
+  overscroll-behavior: contain;
 }
 
 .modal-header,
@@ -1641,7 +1647,7 @@ dialog.pc-dialog::backdrop {
   position: fixed;
   bottom: 20px;
   inset-inline-start: 20px;
-  z-index: 1080;
+  z-index: 1085;
   min-block-size: 44px;
   padding: 8px 14px;
   border-radius: var(--pc-r-button);
@@ -1654,6 +1660,216 @@ dialog.pc-dialog::backdrop {
   align-items: center;
   gap: 8px;
   box-shadow: var(--pc-shadow-float);
+  cursor: pointer;
+}
+
+.pc-dev-fab:hover {
+  background-color: var(--pc-night-raised);
+  color: #FFFFFF;
+}
+
+@media (max-width: 991.98px) {
+  .pc-dev-fab {
+    bottom: 74px;
+    inset-inline-start: 12px;
+  }
+}
+
+.pc-dev-panel {
+  position: fixed;
+  bottom: 72px;
+  inset-inline-start: 20px;
+  z-index: 1086;
+  width: min(420px, calc(100vw - 24px));
+  max-height: calc(100vh - 100px);
+  overflow-y: auto;
+  background-color: var(--pc-night);
+  color: #FFFFFF;
+  border: 2px dashed var(--pc-sidebar-accent);
+  border-radius: var(--pc-r-card);
+  padding: 16px;
+  box-shadow: var(--pc-shadow-float);
+}
+
+@media (max-width: 991.98px) {
+  .pc-dev-panel {
+    bottom: 126px;
+    inset-inline-start: 12px;
+    max-height: calc(100vh - 150px);
+  }
+}
+
+.pc-dev-chip {
+  min-block-size: 36px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background-color: var(--pc-night-raised);
+  border: 1px solid var(--pc-night-line);
+  color: var(--pc-night-text);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.pc-dev-chip:hover {
+  background-color: #1A2442;
+  color: #FFFFFF;
+  border-color: var(--pc-sidebar-accent);
+}
+
+.pc-dev-chip.active,
+.pc-dev-chip[aria-pressed="true"] {
+  background-image: var(--pc-grad);
+  color: #FFFFFF;
+  border-color: transparent;
+}
+
+/* Phone Night Top Bar (< 992px — Section 6.7) */
+.pc-phone-topbar {
+  display: none;
+  background-color: var(--pc-night);
+  color: #FFFFFF;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--pc-night-line);
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+@media (max-width: 991.98px) {
+  .pc-phone-topbar {
+    display: flex;
+  }
+}
+
+/* Topbar Controls & Dropdowns */
+.pc-icon-btn {
+  position: relative;
+  min-block-size: 44px;
+  min-inline-size: 44px;
+  padding: 8px 12px;
+  border-radius: var(--pc-r-button);
+  background-color: var(--pc-indigo-tint);
+  border: 1px solid var(--pc-indigo-border);
+  color: var(--pc-indigo-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-weight: 600;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.pc-icon-btn:hover {
+  background-color: var(--pc-indigo-tint-hover);
+}
+
+.pc-unread-dot {
+  position: absolute;
+  top: 7px;
+  inset-inline-end: 7px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: var(--pc-critical);
+  border: 2px solid var(--pc-surface);
+}
+
+.pc-armed-btn {
+  min-block-size: 44px;
+  padding: 8px 14px;
+  border-radius: var(--pc-r-pill);
+  background-color: var(--pc-cyan-tint);
+  border: 1px solid var(--pc-cyan-border);
+  color: var(--pc-cyan-ink);
+  font-weight: 600;
+  font-size: 0.8125rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.pc-armed-btn.is-disarmed {
+  background-color: var(--pc-low-bg);
+  border-color: #CBD5E1;
+  color: var(--pc-low);
+}
+
+.pc-dropdown-menu {
+  border-radius: var(--pc-r-card);
+  border: 1px solid var(--pc-line);
+  box-shadow: var(--pc-shadow-float);
+  padding: 8px;
+  min-width: 260px;
+  background-color: var(--pc-surface);
+}
+
+.pc-dropdown-item {
+  min-block-size: 44px;
+  padding: 8px 12px;
+  border-radius: var(--pc-r-button);
+  color: var(--pc-ink);
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  background: transparent;
+  border: none;
+  text-align: start;
+}
+
+.pc-dropdown-item:hover,
+.pc-dropdown-item:focus {
+  background-color: var(--pc-indigo-tint);
+  color: var(--pc-indigo-ink);
+}
+
+/* Public & Bare Layouts (Section 6.8) */
+.pc-public-nav {
+  background-color: var(--pc-surface);
+  border-bottom: 1px solid var(--pc-line);
+  padding: 12px 0;
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+}
+
+.pc-public-footer {
+  background-color: var(--pc-surface);
+  border-top: 1px solid var(--pc-line);
+  padding: 40px 0 28px;
+  margin-top: 64px;
+}
+
+.pc-bare-header {
+  background-color: var(--pc-night);
+  color: #FFFFFF;
+  border-bottom: 1px solid var(--pc-night-line);
+  padding: 14px 20px;
+}
+
+.pc-bare-main {
+  max-width: 640px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 28px 16px 56px;
+}
+
+/* Access Denied (403) View */
+.pc-access-denied {
+  max-width: 560px;
+  margin: 48px auto;
+  text-align: center;
 }
 
 /* --------------------------------------------------------------------------
