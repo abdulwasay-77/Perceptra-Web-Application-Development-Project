@@ -208,9 +208,12 @@ function initFormDemo() {
   }
 }
 
-document.addEventListener("DOMContentLoaded", () => {
+import { boot } from "../app.js";
+
+boot(() => {
   initAlertBarDemo();
   initTabsDemo();
   initDialogAndToastDemo();
   initFormDemo();
 });
+
