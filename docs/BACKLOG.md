@@ -12,7 +12,7 @@ This document tracks all **31 tasks (`F-00` to `F-30`)** across **10 milestones 
 | Task | Status | Size | Labels | Deliverable & Acceptance Criteria |
 |---|---|---|---|---|
 | **F-00** | Done | S | `phase-1`, `docs` | Repo structure, `README.md` with run steps, `CONTRIBUTING.md`, `.editorconfig`, `.gitignore`, `.github/` templates, `docs/*`, `BACKLOG.md`. `python -m http.server 8000` serves `index.html`. |
-| **F-01** | Pending | S | `phase-1`, `design-system` | Vendor files (`Bootstrap 5.3.x`, `Bootstrap Icons 1.11.x`, `Chart.js 4.x`) and fonts (`Inter`, `Space Grotesk` `.woff2`) self-hosted in `static/vendor/` and `static/fonts/`; `VERSIONS.md`; SIL Open Font Licences. |
+| **F-01** | Done | S | `phase-1`, `design-system` | Vendor files (`Bootstrap 5.3.x`, `Bootstrap Icons 1.11.x`, `Chart.js 4.x`) and fonts (`Inter`, `Space Grotesk` `.woff2`) self-hosted in `static/vendor/` and `static/fonts/`; `VERSIONS.md`; SIL Open Font Licences. |
 
 ## Milestone M1: Design System ("Night Scan")
 
