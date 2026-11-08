@@ -971,6 +971,7 @@ small {
   width: 100%;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
+  container-type: inline-size;
 }
 
 .pc-table {
@@ -1007,14 +1008,56 @@ small {
   background-color: var(--pc-row-hover);
 }
 
-/* Responsive Table -> Stacked Cards on Phones (<768px) */
+/* Responsive Table -> Stacked Cards on Narrow Containers (< 600px) & Phones (< 768px) */
+@container (width < 600px) {
+  .pc-table-stack thead {
+    display: none;
+  }
+
+  .pc-table-stack tbody,
+  .pc-table-stack tr,
+  .pc-table-stack td {
+    display: block;
+    width: 100%;
+  }
+
+  .pc-table-stack tr {
+    border: 1px solid var(--pc-line);
+    border-radius: var(--pc-r-tile);
+    padding: 12px;
+    margin-bottom: 12px;
+    background-color: var(--pc-surface);
+  }
+
+  .pc-table-stack td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--pc-divider);
+    text-align: end;
+  }
+
+  .pc-table-stack td:last-child {
+    border-bottom: none;
+    padding-top: 10px;
+  }
+
+  .pc-table-stack td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--pc-ink-secondary);
+    text-align: start;
+  }
+}
+
 @media (max-width: 767.98px) {
   .pc-table-stack thead {
-    position: absolute;
-    clip-path: inset(50%);
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
+    display: none;
   }
 
   .pc-table-stack tbody,
@@ -1935,6 +1978,97 @@ dialog::backdrop {
 
 .pc-w-75 { width: 75%; }
 .pc-w-60 { width: 60%; }
+
+/* --------------------------------------------------------------------------
+   12. Dashboard, Camera Wall, Live View & Webcam Styles (Milestone M3)
+   -------------------------------------------------------------------------- */
+.pc-feed-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px;
+  border-radius: var(--pc-r-tile);
+  border: 1px solid var(--pc-divider);
+  background-color: var(--pc-surface);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.pc-feed-item:hover {
+  background-color: var(--pc-row-hover);
+  border-color: var(--pc-indigo-border);
+}
+
+.pc-feed-item.is-new-flash {
+  background-color: var(--pc-indigo-tint);
+  border-color: var(--pc-night-indigo);
+}
+
+.pc-feed-thumb {
+  width: 108px;
+  height: 61px;
+  border-radius: 8px;
+  background-color: var(--pc-camera-tile);
+  border: 1px solid var(--pc-night-line);
+  flex-shrink: 0;
+  overflow: hidden;
+  display: block;
+}
+
+.pc-state-banner {
+  border-radius: var(--pc-r-card);
+  padding: 16px 20px;
+  margin-bottom: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.pc-state-banner.is-trial {
+  background-color: var(--pc-medium-bg);
+  border: 1px solid #FEC84B;
+  color: var(--pc-ink);
+}
+
+.pc-state-banner.is-expired {
+  background-color: var(--pc-critical-bg);
+  border: 1px solid #FDA29B;
+  color: var(--pc-ink);
+}
+
+.pc-state-banner.is-limit {
+  background-color: var(--pc-high-bg);
+  border: 1px solid #FD853A;
+  color: var(--pc-ink);
+}
+
+.pc-onboarding-step {
+  border: 1px solid var(--pc-line);
+  border-radius: var(--pc-r-tile);
+  padding: 16px;
+  background-color: var(--pc-surface);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.pc-camera-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.pc-pulsing-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #12B76A;
+  display: inline-block;
+  box-shadow: 0 0 0 3px rgba(18, 183, 106, 0.35);
+}
 
 /* Forced Colors Mode (Windows High Contrast) Fallbacks */
 @media (forced-colors: active) {
