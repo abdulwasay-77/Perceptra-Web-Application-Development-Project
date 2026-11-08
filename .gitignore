@@ -1,0 +1,26 @@
+# OS and editor artifacts
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Python / Phase 2 preparation
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.env
+.env.*
+!.env.example
+db.sqlite3
+
+# Local logs and temporary files
+*.log
+tmp/
+.tmp/
