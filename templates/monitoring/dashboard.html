@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Operations Dashboard — Perceptra</title>
+  <link rel="icon" href="../../static/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../static/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="../../static/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../../static/css/perceptra.css">
+</head>
+<body data-root="../.." data-layout="app" data-nav="dashboard" data-perm="dashboard.view">
+  <a class="pc-skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="pc-shell">
+    <!-- Night Scan Sidebar Partial -->
+    <div data-include="partials/sidebar.html"></div>
+
+    <div class="pc-main">
+      <!-- Topbar Partial -->
+      <div data-include="partials/topbar.html"></div>
+
+      <!-- Sticky Critical Alert Bar Partial -->
+      <div data-include="partials/alert_bar.html"></div>
+
+      <!-- Main Dashboard Content -->
+      <main id="main-content" class="pc-content" tabindex="-1">
+        <!-- 1. Trial Ending Banner (shown when ?state=trial_ending) -->
+        <section id="dash-banner-trial" class="pc-state-banner is-trial" aria-label="Trial ending notice" hidden>
+          <div class="d-flex align-items-center gap-3">
+            <span class="pc-badge pc-threat-medium">◆ TRIAL ENDING</span>
+            <div>
+              <strong class="d-block">Your 14-day Trial plan ends in 2 days (6 December 2026).</strong>
+              <span class="pc-small pc-text-secondary">Upgrade to Starter or Business so 24/7 threat detection and evidence retention continue without interruption.</span>
+            </div>
+          </div>
+          <a href="../settings/billing.html" class="btn-pc" data-perm="billing.manage">Upgrade plan</a>
+        </section>
+
+        <!-- 2. Subscription Expired Banner (shown when ?state=expired — exact copy Sec 7.3) -->
+        <section id="dash-banner-expired" class="pc-state-banner is-expired" role="alert" hidden>
+          <div class="d-flex align-items-center gap-3">
+            <span class="pc-badge pc-threat-critical">⬣ SUBSCRIPTION EXPIRED</span>
+            <div>
+              <strong class="d-block">Your subscription has ended, so detection is paused. Renew to switch your cameras back on. Your data is kept for 30 days.</strong>
+              <span class="pc-small pc-text-secondary">Historical clips and SHA-256 evidence reports remain accessible during your 30-day grace window.</span>
+            </div>
+          </div>
+          <a href="../settings/billing.html" class="btn-pc-danger" data-perm="billing.manage">Renew subscription</a>
+        </section>
+
+        <!-- 3. Plan Limit Reached Banner (shown when ?state=limit_reached — exact copy Sec 7.3) -->
+        <section id="dash-banner-limit" class="pc-state-banner is-limit" aria-label="Plan limit notice" hidden>
+          <div class="d-flex align-items-center gap-3">
+            <span class="pc-badge pc-threat-high">▲ PLAN LIMIT</span>
+            <div>
+              <strong class="d-block">Your Starter plan allows 4 cameras. Upgrade to add more, or disable a camera first.</strong>
+              <span class="pc-small pc-text-secondary">All 4 camera slots on Saddar branch are currently assigned.</span>
+            </div>
+          </div>
+          <a href="../settings/billing.html" class="btn-pc" data-perm="billing.manage">Upgrade to Business</a>
+        </section>
+
+        <!-- 4. Welcome Gradient Hero Banner (Spec 12.4 & Fig. 21) -->
+        <section class="pc-welcome-banner mb-4" aria-labelledby="dash-welcome-heading">
+          <div class="pc-welcome-radar" aria-hidden="true"></div>
+          <div class="position-relative z-1 d-flex flex-wrap align-items-center justify-content-between gap-3">
+            <div>
+              <span class="pc-eyebrow d-block mb-1" id="dash-welcome-eyebrow">
+                FRIDAY, 4 DECEMBER 2026 · 21:44 PKT · SADDAR BRANCH
+              </span>
+              <h1 id="dash-welcome-heading" class="pc-page-title mb-2" data-dash-greeting>Good evening, Hina</h1>
+              <p class="mb-0" id="dash-welcome-subtitle" style="max-width: 68ch;">
+                Saddar branch is <strong>armed until 10:30</strong> · <span class="pc-tabular">4 of 5</span> cameras online ·
+                <strong class="text-white">1 critical incident (INC-0042)</strong> requires immediate review.
+              </p>
+            </div>
+            <div class="d-flex flex-wrap align-items-center gap-2">
+              <a href="live_view.html?id=cam-2" class="btn-pc-on" data-perm="live.view">
+                <i class="bi bi-broadcast" aria-hidden="true"></i>
+                <span>Open live view</span>
+              </a>
+              <span class="pc-badge pc-device-night-online py-2 px-3" data-role-only="viewer">
+                <i class="bi bi-eye" aria-hidden="true"></i>
+                <span>Viewer mode · Snapshots only</span>
+              </span>
+              <a href="../incidents/incident_list.html" class="btn-pc-on-ghost">
+                <i class="bi bi-shield-exclamation" aria-hidden="true"></i>
+                <span>All incidents</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. New Organisation Onboarding Checklist (shown when ?state=new_org — exact copy Sec 7.3) -->
+        <section id="dash-onboarding-section" class="pc-card mb-4" aria-labelledby="dash-onboarding-title" hidden>
+          <div class="pc-card-header">
+            <div>
+              <span class="pc-eyebrow d-block">GETTING STARTED · 0 OF 4 STEPS COMPLETE</span>
+              <h2 id="dash-onboarding-title" class="pc-section-title pc-heading-underline mb-1">Welcome to Perceptra</h2>
+              <p class="pc-text-secondary mb-0">
+                Welcome to Perceptra. Four steps to your first alert: create a site, connect a camera (webcam or agent), draw zones, check your alert email.
+              </p>
+            </div>
+            <button type="button" class="btn-pc-tint" id="dash-load-demo-data-btn">
+              <i class="bi bi-database-check" aria-hidden="true"></i>
+              <span>Load Al-Noor sample data</span>
+            </button>
+          </div>
+
+          <div class="pc-progress mb-4" role="progressbar" aria-label="Onboarding progress" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100">
+            <div class="pc-progress-bar" style="width: 25%"></div>
+          </div>
+
+          <div class="row g-3">
+            <div class="col-12 col-md-6 col-xl-3">
+              <div class="pc-onboarding-step">
+                <div>
+                  <span class="pc-badge pc-status-new mb-2">Step 1</span>
+                  <h3 class="h6 fw-bold">Create a site</h3>
+                  <p class="pc-small pc-text-secondary">Add your first shop, warehouse, or clinic branch and set its time zone.</p>
+                </div>
+                <a href="../sites/site_new.html" class="btn-pc w-100 mt-2">Create site</a>
+              </div>
+            </div>
+            <div class="col-12 col-md-6 col-xl-3">
+              <div class="pc-onboarding-step">
+                <div>
+                  <span class="pc-badge pc-status-investigating mb-2">Step 2</span>
+                  <h3 class="h6 fw-bold">Connect a camera</h3>
+                  <p class="pc-small pc-text-secondary">Pair the Perceptra Agent for RTSP recorders or use this computer's webcam.</p>
+                </div>
+                <a href="../sites/camera_new.html" class="btn-pc-tint w-100 mt-2">Connect camera</a>
+              </div>
+            </div>
+            <div class="col-12 col-md-6 col-xl-3">
+              <div class="pc-onboarding-step">
+                <div>
+                  <span class="pc-badge pc-status-investigating mb-2">Step 3</span>
+                  <h3 class="h6 fw-bold">Draw zones</h3>
+                  <p class="pc-small pc-text-secondary">Outline cash counters, restricted doors, or ignore areas like wall TVs.</p>
+                </div>
+                <a href="../sites/camera_detail.html?id=cam-2#zones" class="btn-pc-tint w-100 mt-2">Draw zones</a>
+              </div>
+            </div>
+            <div class="col-12 col-md-6 col-xl-3">
+              <div class="pc-onboarding-step">
+                <div>
+                  <span class="pc-badge pc-status-investigating mb-2">Step 4</span>
+                  <h3 class="h6 fw-bold">Check your alert email</h3>
+                  <p class="pc-small pc-text-secondary">Send a test alert email and allow browser notifications for critical threats.</p>
+                </div>
+                <a href="../settings/notifications.html" class="btn-pc-tint w-100 mt-2">Test notifications</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. Normal Workspace Content (Hidden in new_org empty state) -->
+        <div id="dash-active-workspace">
+          <!-- 4 KPI Number Tiles (2 per row on phone, 4 per row on desktop) -->
+          <section aria-label="Key operational metrics" class="mb-4">
+            <div class="row g-3">
+              <!-- Tile 1: Open Incidents by Level -->
+              <div class="col-6 col-xl-3">
+                <div class="pc-card h-100">
+                  <div class="d-flex align-items-start justify-content-between gap-2 mb-2">
+                    <div>
+                      <span class="pc-eyebrow d-block">OPEN INCIDENTS</span>
+                      <div class="pc-kpi-value mt-1" id="dash-kpi-open">4</div>
+                    </div>
+                    <span class="pc-kpi-icon" aria-hidden="true">
+                      <i class="bi bi-shield-exclamation"></i>
+                    </span>
+                  </div>
+                  <div class="d-flex flex-wrap gap-1" id="dash-kpi-open-breakdown">
+                    <span class="pc-badge pc-threat-critical">⬣ 1 Crit</span>
+                    <span class="pc-badge pc-threat-high">▲ 1 High</span>
+                    <span class="pc-badge pc-threat-medium">◆ 2 Med</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tile 2: Alerts Today -->
+              <div class="col-6 col-xl-3">
+                <div class="pc-card h-100">
+                  <div class="d-flex align-items-start justify-content-between gap-2 mb-2">
+                    <div>
+                      <span class="pc-eyebrow d-block">ALERTS TODAY</span>
+                      <div class="pc-kpi-value mt-1" id="dash-kpi-alerts-today">14</div>
+                    </div>
+                    <span class="pc-kpi-icon" aria-hidden="true">
+                      <i class="bi bi-bell-fill"></i>
+                    </span>
+                  </div>
+                  <p class="pc-small pc-text-secondary mb-0 pc-tabular" id="dash-kpi-alerts-sub">
+                    Across 2 sites · 2 false alarms closed
+                  </p>
+                </div>
+              </div>
+
+              <!-- Tile 3: Cameras Online -->
+              <div class="col-6 col-xl-3">
+                <div class="pc-card h-100">
+                  <div class="d-flex align-items-start justify-content-between gap-2 mb-2">
+                    <div>
+                      <span class="pc-eyebrow d-block">CAMERAS ONLINE</span>
+                      <div class="pc-kpi-value mt-1" id="dash-kpi-cameras">4 / 5</div>
+                    </div>
+                    <span class="pc-kpi-icon" aria-hidden="true">
+                      <i class="bi bi-camera-video-fill"></i>
+                    </span>
+                  </div>
+                  <div class="d-flex flex-wrap align-items-center gap-1">
+                    <span class="pc-badge pc-device-online">● 4 Online</span>
+                    <span class="pc-badge pc-device-offline">○ 1 Offline</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tile 4: Median Time to Acknowledge -->
+              <div class="col-6 col-xl-3">
+                <div class="pc-card h-100">
+                  <div class="d-flex align-items-start justify-content-between gap-2 mb-2">
+                    <div>
+                      <span class="pc-eyebrow d-block">MEDIAN ACK TIME</span>
+                      <div class="pc-kpi-value mt-1" id="dash-kpi-ack-time">29 s</div>
+                    </div>
+                    <span class="pc-kpi-icon" aria-hidden="true">
+                      <i class="bi bi-stopwatch-fill"></i>
+                    </span>
+                  </div>
+                  <p class="pc-small pc-text-secondary mb-0 pc-tabular">
+                    Target &lt; 60 s · Escalation at 3 min
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Middle Row: Dark Camera Grid (Left) + Live Alert Feed (Right) -->
+          <div class="row g-4 mb-4">
+            <!-- Dark Camera Grid Preview -->
+            <div class="col-12 col-xl-7">
+              <section class="pc-card pc-card-night h-100" aria-labelledby="dash-cameras-heading">
+                <div class="pc-card-header border-secondary border-opacity-25">
+                  <div>
+                    <span class="pc-eyebrow d-block">SADDAR BRANCH · NIGHT SURFACE</span>
+                    <h2 id="dash-cameras-heading" class="pc-section-title text-white mb-0">
+                      Camera Wall Preview
+                    </h2>
+                  </div>
+                  <div class="d-flex flex-wrap align-items-center gap-2">
+                    <button type="button" class="btn-pc-on-ghost py-1 px-3 pc-small" id="dash-refresh-cams-btn">
+                      <i class="bi bi-arrow-clockwise" aria-hidden="true"></i>
+                      <span id="dash-refresh-cams-label">Refresh (30s)</span>
+                    </button>
+                    <a href="camera_wall.html" class="btn-pc-on py-1 px-3 pc-small">
+                      <i class="bi bi-grid-3x3-gap" aria-hidden="true"></i>
+                      <span>Full camera wall</span>
+                    </a>
+                  </div>
+                </div>
+
+                <div class="row g-3" id="dash-camera-grid"></div>
+
+                <!-- Template for Dashboard Camera Tile -->
+                <template id="dash-camera-tile-tpl">
+                  <div class="col-12 col-md-6">
+                    <article class="pc-camera-tile" data-cam-tile>
+                      <canvas class="pc-camera-canvas" width="640" height="360" data-cam-canvas role="img" aria-label="Camera scene preview"></canvas>
+                      <div class="pc-camera-overlay-top">
+                        <span class="pc-badge pc-device-night-online" data-cam-status-badge>● Online</span>
+                        <span data-cam-alert-slot></span>
+                      </div>
+                      <div class="pc-camera-caption">
+                        <div>
+                          <strong class="text-white" data-field="name">Cash counter</strong>
+                          <span class="ms-1 text-white-50 pc-tabular" data-field="lastFrameTime">21:42:07</span>
+                        </div>
+                        <a href="#" class="text-info text-decoration-none fw-semibold pc-small" data-cam-action-link>
+                          Live →
+                        </a>
+                      </div>
+                    </article>
+                  </div>
+                </template>
+              </section>
+            </div>
+
+            <!-- Live Alert Feed with Scene Thumbnails -->
+            <div class="col-12 col-xl-5">
+              <section class="pc-card h-100" aria-labelledby="dash-feed-heading">
+                <div class="pc-card-header">
+                  <div>
+                    <span class="pc-eyebrow d-block">REAL-TIME STREAM</span>
+                    <h2 id="dash-feed-heading" class="pc-section-title pc-heading-underline mb-0">
+                      Live Alert Feed
+                    </h2>
+                  </div>
+                  <span class="pc-badge pc-device-online">
+                    <span class="pc-pulsing-dot me-1" aria-hidden="true"></span>
+                    <span>Listening</span>
+                  </span>
+                </div>
+
+                <div class="d-flex flex-column gap-2" id="dash-live-feed-list" aria-live="polite"></div>
+
+                <!-- Template for Live Alert Feed Item -->
+                <template id="dash-feed-item-tpl">
+                  <article class="pc-feed-item">
+                    <canvas class="pc-feed-thumb" width="216" height="122" data-feed-canvas role="img" aria-label="Alert scene thumbnail"></canvas>
+                    <div class="flex-grow-1 min-w-0">
+                      <div class="d-flex flex-wrap align-items-center justify-content-between gap-1 mb-1">
+                        <span data-slot="threat-badge"></span>
+                        <span class="pc-small pc-text-muted pc-tabular" data-field="time">21:42:07</span>
+                      </div>
+                      <div class="fw-bold text-dark text-truncate" data-field="event">Possible robbery</div>
+                      <div class="pc-small pc-text-secondary pc-tabular mb-2">
+                        <span data-field="camera">Cash counter</span> · <code data-field="ruleId">R-ROB-2</code> (<span data-field="confidencePct">81</span>%)
+                      </div>
+                      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+                        <span data-slot="status-badge"></span>
+                        <div class="d-flex gap-1" data-slot="feed-actions"></div>
+                      </div>
+                    </div>
+                  </article>
+                </template>
+              </section>
+            </div>
+          </div>
+
+          <!-- Bottom Row: Open Incidents Table (Left) + Sites & Arming Card (Right) -->
+          <div class="row g-4">
+            <!-- Open Incidents Table -->
+            <div class="col-12 col-xl-8">
+              <section class="pc-card h-100" aria-labelledby="dash-open-inc-title">
+                <div class="pc-card-header">
+                  <div>
+                    <span class="pc-eyebrow d-block">ACTIVE QUEUE</span>
+                    <h2 id="dash-open-inc-title" class="pc-section-title pc-heading-underline mb-0">
+                      Open &amp; Today's Incidents
+                    </h2>
+                  </div>
+                  <div class="d-flex flex-wrap gap-2">
+                    <button type="button" class="btn-pc-tint py-1 px-3" id="dash-export-csv-btn" data-perm="analytics.export">
+                      <i class="bi bi-download" aria-hidden="true"></i>
+                      <span>Export CSV</span>
+                    </button>
+                    <a href="../incidents/incident_list.html" class="btn-pc-tint py-1 px-3">
+                      <span>View all 35</span>
+                    </a>
+                  </div>
+                </div>
+
+                <div tabindex="0" role="region" aria-labelledby="dash-open-inc-title" class="pc-table-wrap">
+                  <table class="pc-table pc-table-stack">
+                    <caption class="visually-hidden">Open and recent security incidents requiring operator attention</caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">Incident</th>
+                        <th scope="col">Event &amp; Rule</th>
+                        <th scope="col">Camera</th>
+                        <th scope="col">Time</th>
+                        <th scope="col">Threat</th>
+                        <th scope="col">Status</th>
+                        <th scope="col" class="text-end">Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody id="dash-incidents-tbody"></tbody>
+                  </table>
+                </div>
+
+                <!-- Template for Open Incidents Table Row -->
+                <template id="dash-inc-row-tpl">
+                  <tr>
+                    <td data-label="Incident">
+                      <a href="#" class="fw-bold text-decoration-none pc-tabular" data-inc-link data-field="id">INC-0042</a>
+                    </td>
+                    <td data-label="Event &amp; Rule">
+                      <div class="fw-semibold" data-field="event">Possible robbery</div>
+                      <div class="pc-small pc-text-muted pc-tabular">
+                        <code data-field="ruleId">R-ROB-2</code> · <span data-field="confidencePct">81</span>%
+                      </div>
+                    </td>
+                    <td data-label="Camera" data-field="camera">Cash counter</td>
+                    <td data-label="Time" class="pc-tabular" data-field="time">21:42:07</td>
+                    <td data-label="Threat" data-slot="threat-badge"></td>
+                    <td data-label="Status" data-slot="status-badge"></td>
+                    <td data-label="Actions" class="text-end" data-slot="row-actions"></td>
+                  </tr>
+                </template>
+              </section>
+            </div>
+
+            <!-- Sites & Arming Card -->
+            <div class="col-12 col-xl-4">
+              <section class="pc-card h-100" aria-labelledby="dash-sites-title">
+                <div class="pc-card-header">
+                  <div>
+                    <span class="pc-eyebrow d-block">BRANCH HEALTH &amp; SCHEDULES</span>
+                    <h2 id="dash-sites-title" class="pc-section-title pc-heading-underline mb-0">
+                      Sites &amp; Arming
+                    </h2>
+                  </div>
+                  <a href="../sites/site_list.html" class="btn-pc-tint py-1 px-3 pc-small">Manage</a>
+                </div>
+
+                <div class="d-flex flex-column gap-3" id="dash-sites-list"></div>
+
+                <!-- Template for Site Card -->
+                <template id="dash-site-item-tpl">
+                  <article class="p-3 rounded-3 border bg-light">
+                    <div class="d-flex align-items-start justify-content-between gap-2 mb-2">
+                      <div>
+                        <a href="#" class="fw-bold text-dark text-decoration-none d-block" data-site-link data-field="name">Saddar branch</a>
+                        <span class="pc-small pc-text-secondary pc-tabular" data-field="agentStatusLabel">Agent online · v1.0.0 · CPU 38%</span>
+                      </div>
+                      <span data-slot="agent-badge"></span>
+                    </div>
+
+                    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 pt-2 border-top">
+                      <div class="pc-small pc-text-secondary">
+                        <i class="bi bi-clock-history me-1" aria-hidden="true"></i>
+                        <span data-field="scheduleSummary">Every day 22:30 to 10:30</span>
+                      </div>
+                      <div data-slot="site-arm-action"></div>
+                    </div>
+                    <div class="pc-field-error mt-2" data-site-offline-warning hidden>
+                      <i class="bi bi-exclamation-triangle-fill" aria-hidden="true"></i>
+                      <span data-site-offline-text></span>
+                    </div>
+                  </article>
+                </template>
+              </section>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Phone Bottom Navigation Partial -->
+  <div data-include="partials/bottom_nav.html"></div>
+
+  <!-- Mockup Controls Dev Toolbar Partial -->
+  <div data-include="partials/dev_toolbar.html"></div>
+
+  <script src="../../static/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script type="module" src="../../static/js/pages/dashboard.js"></script>
+</body>
+</html>
