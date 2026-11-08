@@ -18,7 +18,7 @@ This document tracks all **31 tasks (`F-00` to `F-30`)** across **10 milestones 
 
 | Task | Status | Size | Labels | Deliverable & Acceptance Criteria |
 |---|---|---|---|---|
-| **F-02** | Pending | M | `phase-1`, `design-system`, `accessibility` | `static/css/perceptra.css`: Night Scan CSS variables, Bootstrap 5.3 mapping, base typography (`Inter` + `Space Grotesk`, `tabular-nums`), all 5 button kinds (`.btn-pc`, `.btn-pc-tint`, `.btn-pc-confirm`, `.btn-pc-danger`, `.btn-pc-on`) with normal/hover/pressed/focus/disabled states, threat & status badges, cards, tables, forms, tabs, modals, toasts, skeleton loaders, `#A5B4FC` focus styles, `prefers-reduced-motion`. (Spec 12.2, 12.13) |
+| **F-02** | Done | M | `phase-1`, `design-system`, `accessibility` | `static/css/perceptra.css`: Night Scan CSS variables, Bootstrap 5.3 mapping, base typography (`Inter` + `Space Grotesk`, `tabular-nums`), all 5 button kinds (`.btn-pc`, `.btn-pc-tint`, `.btn-pc-confirm`, `.btn-pc-danger`, `.btn-pc-on`) with normal/hover/pressed/focus/disabled states, threat & status badges, cards, tables, forms, tabs, modals, toasts, skeleton loaders, `#A5B4FC` focus styles, `prefers-reduced-motion`. (Spec 12.2, 12.13) |
 | **F-03** | Pending | S | `phase-1`, `design-system`, `page` | `templates/styleguide.html`: living style guide displaying every colour token swatch, typography scale, static + interactive button states, threat/status/device badges, cards, tables, forms with validation states, alerts, toasts, modals, tabs, empty state, and loading skeletons at 1280 px and 360 px. |
 
 ## Milestone M2: Layout & Core Infrastructure
