@@ -298,8 +298,22 @@ small {
   outline-offset: 2px !important;
 }
 
-/* Skip Link */
-.pc-skip-link,
+/* Skip Link (Visually hidden until keyboard focused) */
+.pc-skip-link:not(:focus):not(:focus-visible) {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+.pc-skip-link:focus,
+.pc-skip-link:focus-visible,
 .visually-hidden-focusable:focus,
 .visually-hidden-focusable:focus-within {
   position: fixed !important;
@@ -1442,8 +1456,12 @@ dialog::backdrop {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 20px 14px;
+  padding: 20px 14px 80px;
   border-inline-end: 1px solid var(--pc-night-line);
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
 }
 
 .pc-brand {
@@ -1592,13 +1610,13 @@ dialog::backdrop {
     display: none;
   }
 
-  .pc-content {
-    padding: 16px;
-    padding-bottom: 88px;
+  .pc-topbar {
+    display: none;
   }
 
-  .pc-topbar {
-    padding: 10px 16px;
+  .pc-content {
+    padding: 16px;
+    padding-bottom: 132px;
   }
 }
 

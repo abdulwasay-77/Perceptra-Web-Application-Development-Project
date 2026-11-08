@@ -1,0 +1,90 @@
+<!-- Phase 1 Mockup Controls Floating Toolbar (Section 5.5 — Deleted in Phase 2) -->
+<div class="pc-dev-toolbar-root">
+  <button
+    type="button"
+    class="pc-dev-fab"
+    id="pc-dev-fab-btn"
+    aria-label="Mockup controls"
+    aria-expanded="false"
+    aria-controls="pc-dev-panel">
+    <i class="bi bi-sliders2-vertical text-info" aria-hidden="true"></i>
+    <span>Mockup</span>
+    <span class="badge bg-info text-dark" data-dev-current-role-pill>Owner</span>
+  </button>
+
+  <section
+    id="pc-dev-panel"
+    class="pc-dev-panel"
+    aria-label="Mockup simulation controls"
+    hidden>
+    <div class="d-flex align-items-center justify-content-between border-bottom border-secondary pb-2 mb-3">
+      <div class="d-flex align-items-center gap-2">
+        <span class="badge bg-info text-dark">MOCKUP ONLY</span>
+        <strong class="pc-small text-white">Phase 1 Simulation Controls</strong>
+      </div>
+      <button
+        type="button"
+        class="btn btn-sm btn-outline-light py-0 px-2"
+        id="pc-dev-close-btn"
+        aria-label="Close mockup controls">
+        <i class="bi bi-x-lg" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <!-- 1. View As (RBAC Role Switcher) -->
+    <div class="mb-3">
+      <div class="pc-eyebrow text-info mb-1">View as (Role &amp; Permissions)</div>
+      <div class="d-flex flex-wrap gap-1" role="group" aria-label="Select active role">
+        <button type="button" class="pc-dev-chip" data-dev-role="owner">Owner (Hina Khan)</button>
+        <button type="button" class="pc-dev-chip" data-dev-role="manager">Manager (Ali Raza)</button>
+        <button type="button" class="pc-dev-chip" data-dev-role="operator">Operator (Bilal Ahmed)</button>
+        <button type="button" class="pc-dev-chip" data-dev-role="viewer">Viewer (Sana Iqbal)</button>
+        <button type="button" class="pc-dev-chip" data-dev-role="platform_admin">Platform admin</button>
+      </div>
+    </div>
+
+    <!-- 2. Trigger Simulated Real-Time Event -->
+    <div class="mb-3">
+      <div class="pc-eyebrow text-info mb-1">Trigger Live Event (WebSocket Sim)</div>
+      <div class="d-flex flex-wrap gap-1" role="group" aria-label="Trigger simulated real-time event">
+        <button type="button" class="pc-dev-chip" data-dev-trigger="critical_robbery">⬣ Critical robbery</button>
+        <button type="button" class="pc-dev-chip" data-dev-trigger="high_weapon">▲ High weapon</button>
+        <button type="button" class="pc-dev-chip" data-dev-trigger="medium_loitering">◆ Medium loitering</button>
+        <button type="button" class="pc-dev-chip" data-dev-trigger="low_tamper">● Low tamper</button>
+        <button type="button" class="pc-dev-chip" data-dev-trigger="camera_offline">○ Camera offline</button>
+        <button type="button" class="pc-dev-chip" data-dev-trigger="agent_offline">○ Agent offline</button>
+        <button type="button" class="pc-dev-chip" data-dev-trigger="clip_ready">✓ Clip ready</button>
+      </div>
+    </div>
+
+    <!-- 3. Organisation & Subscription States -->
+    <div class="mb-3">
+      <div class="pc-eyebrow text-info mb-1">Organisation State</div>
+      <div class="d-flex flex-wrap gap-1" role="group" aria-label="Select organisation state">
+        <button type="button" class="pc-dev-chip" data-dev-state="normal">Normal (Active)</button>
+        <button type="button" class="pc-dev-chip" data-dev-state="new_org">New organisation (empty)</button>
+        <button type="button" class="pc-dev-chip" data-dev-state="trial_ending">Trial ending</button>
+        <button type="button" class="pc-dev-chip" data-dev-state="expired">Subscription expired</button>
+        <button type="button" class="pc-dev-chip" data-dev-state="limit_reached">Plan limit reached</button>
+      </div>
+    </div>
+
+    <!-- 4. Toggles & Reset -->
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 pt-2 border-top border-secondary">
+      <div class="d-flex flex-wrap gap-1">
+        <button type="button" class="pc-dev-chip" id="pc-dev-sound-toggle" aria-pressed="true">
+          <i class="bi bi-volume-up-fill" aria-hidden="true"></i>
+          <span data-dev-sound-label>Sound: On</span>
+        </button>
+        <button type="button" class="pc-dev-chip" id="pc-dev-fast-toggle" aria-pressed="false">
+          <i class="bi bi-fast-forward-fill" aria-hidden="true"></i>
+          <span data-dev-fast-label>Fast timers: Off</span>
+        </button>
+      </div>
+      <button type="button" class="btn-pc-danger py-1 px-3 pc-small" id="pc-dev-reset-btn" style="min-block-size: 36px;">
+        <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i>
+        <span>Reset demo</span>
+      </button>
+    </div>
+  </section>
+</div>

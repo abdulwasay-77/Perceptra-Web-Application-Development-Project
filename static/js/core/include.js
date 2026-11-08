@@ -105,7 +105,7 @@ export async function loadIncludes(scope = document) {
           }
           const htmlText = await response.text();
           const parsed = parser.parseFromString(htmlText, 'text/html');
-          holder.replaceChildren(...Array.from(parsed.body.childNodes));
+          holder.replaceWith(...Array.from(parsed.body.childNodes));
         } catch (err) {
           console.error('[Perceptra include.js]', err);
           const fallback = document.createElement('div');
