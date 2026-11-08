@@ -1,9 +1,12 @@
 /* ==========================================================================
-   Perceptra — Night Scan Design System (static/css/perceptra.css)
-   Initial token seed & self-hosted @font-face declarations (F-00 / F-01);
-   full component system added in F-02.
+   Perceptra — "Night Scan" Design System (static/css/perceptra.css)
+   Specification v1.1 (Sections 12.2, 12.8, 12.9, 12.13) & Master Prompt Sec 6
+   Course Rule C-01: Pure CSS3 + Bootstrap 5.3 CSS Variables (No Sass/Tailwind)
    ========================================================================== */
 
+/* --------------------------------------------------------------------------
+   1. Self-Hosted @font-face Declarations (Inter & Space Grotesk)
+   -------------------------------------------------------------------------- */
 @font-face {
   font-family: "Inter";
   font-style: normal;
@@ -52,96 +55,1645 @@
   src: url("../fonts/space-grotesk/space-grotesk-latin-700-normal.woff2") format("woff2");
 }
 
+/* --------------------------------------------------------------------------
+   2. Design System Tokens & Bootstrap 5.3 Variable Mapping (Section 6.2)
+   -------------------------------------------------------------------------- */
 :root {
-  /* brand */
-  --pc-scan-cyan: #0E7490;  --pc-night-indigo: #4F46E5;  --pc-gradient-mid: #3B4FD8;
-  --pc-indigo-ink: #3730A3;  --pc-indigo-tint: #EEF0FF;  --pc-indigo-tint-hover: #E0E4FF;
-  --pc-indigo-border: #C7CDFE;  --pc-focus-ring: #A5B4FC;
-  --pc-cyan-tint: #E6F6F9;  --pc-cyan-ink: #0E5566;  --pc-cyan-border: #A5DCE6;
-  --pc-on-gradient: #E0F2FE;  --pc-on-gradient-eyebrow: #CFFAFE;  --pc-sidebar-accent: #7DD3FC;
-  /* night surfaces */
-  --pc-night: #0B1020;  --pc-night-raised: #111830;  --pc-night-line: #1E2740;
-  --pc-night-text: #A9B4C8;  --pc-night-muted: #94A3B8;  --pc-camera-tile: #141B2E;
-  /* light surfaces and text */
-  --pc-page: #F4F6FB;  --pc-surface: #FFFFFF;  --pc-line: #E2E6F0;  --pc-divider: #EEF0F5;
-  --pc-row-hover: #F7F8FE;  --pc-ink: #0F172A;  --pc-ink-secondary: #475467;  --pc-ink-muted: #64748B;
-  /* threat and status (flat, fixed) */
-  --pc-critical: #B42318;  --pc-critical-bg: #FEE4E2;  --pc-critical-hover: #912018;  --pc-critical-deep: #7A1A12;
-  --pc-high: #C4320A;  --pc-high-bg: #FFEAD5;
-  --pc-medium: #B54708;  --pc-medium-bg: #FEF0C7;
-  --pc-low: #475467;  --pc-low-bg: #F2F4F7;
-  --pc-success: #027A48;  --pc-success-bg: #D1FADF;  --pc-success-ink: #05603A;  --pc-success-deep: #054F31;
-  /* gradients */
+  /* Brand */
+  --pc-scan-cyan: #0E7490;
+  --pc-night-indigo: #4F46E5;
+  --pc-gradient-mid: #3B4FD8;
+  --pc-indigo-ink: #3730A3;
+  --pc-indigo-tint: #EEF0FF;
+  --pc-indigo-tint-hover: #E0E4FF;
+  --pc-indigo-border: #C7CDFE;
+  --pc-focus-ring: #A5B4FC;
+  --pc-cyan-tint: #E6F6F9;
+  --pc-cyan-ink: #0E5566;
+  --pc-cyan-border: #A5DCE6;
+  --pc-on-gradient: #E0F2FE;
+  --pc-on-gradient-eyebrow: #CFFAFE;
+  --pc-sidebar-accent: #7DD3FC;
+
+  /* Night surfaces */
+  --pc-night: #0B1020;
+  --pc-night-raised: #111830;
+  --pc-night-line: #1E2740;
+  --pc-night-text: #A9B4C8;
+  --pc-night-muted: #94A3B8;
+  --pc-camera-tile: #141B2E;
+
+  /* Light surfaces and text */
+  --pc-page: #F4F6FB;
+  --pc-surface: #FFFFFF;
+  --pc-line: #E2E6F0;
+  --pc-divider: #EEF0F5;
+  --pc-row-hover: #F7F8FE;
+  --pc-ink: #0F172A;
+  --pc-ink-secondary: #475467;
+  --pc-ink-muted: #64748B;
+
+  /* Threat and status (flat, fixed — NEVER gradient) */
+  --pc-critical: #B42318;
+  --pc-critical-bg: #FEE4E2;
+  --pc-critical-hover: #912018;
+  --pc-critical-deep: #7A1A12;
+  --pc-high: #C4320A;
+  --pc-high-bg: #FFEAD5;
+  --pc-medium: #B54708;
+  --pc-medium-bg: #FEF0C7;
+  --pc-low: #475467;
+  --pc-low-bg: #F2F4F7;
+  --pc-success: #027A48;
+  --pc-success-bg: #D1FADF;
+  --pc-success-ink: #05603A;
+  --pc-success-deep: #054F31;
+
+  /* Gradients */
   --pc-grad: linear-gradient(120deg, #0E7490, #4F46E5);
   --pc-grad-hero: linear-gradient(120deg, #0E7490 0%, #3B4FD8 60%, #4F46E5 100%);
   --pc-grad-button: linear-gradient(120deg, #0E7490 0%, #4F46E5 50%, #0E7490 100%);
-  /* shape and type */
-  --pc-r-button: 10px;  --pc-r-tile: 12px;  --pc-r-card: 16px;  --pc-r-hero: 20px;  --pc-r-pill: 999px;
+
+  /* Shape, spacing, and type */
+  --pc-r-button: 10px;
+  --pc-r-tile: 12px;
+  --pc-r-card: 16px;
+  --pc-r-hero: 20px;
+  --pc-r-pill: 999px;
   --pc-font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --pc-font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
-  --pc-glow: 0 10px 22px -10px rgba(79, 70, 229, .85);
+  --pc-glow: 0 10px 22px -10px rgba(79, 70, 229, 0.85);
+  --pc-glow-confirm: 0 10px 22px -10px rgba(2, 122, 72, 0.75);
+  --pc-glow-danger: 0 10px 22px -10px rgba(180, 35, 24, 0.75);
+  --pc-shadow-card: 0 1px 3px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(15, 23, 42, 0.02);
+  --pc-shadow-float: 0 12px 32px -8px rgba(15, 23, 42, 0.16);
 
-  /* Bootstrap mapping */
-  --bs-primary: #4F46E5;  --bs-primary-rgb: 79, 70, 229;
-  --bs-link-color: #4F46E5;  --bs-link-hover-color: #3730A3;
-  --bs-body-bg: #F4F6FB;  --bs-body-color: #0F172A;  --bs-border-color: #E2E6F0;
-  --bs-danger: #B42318;  --bs-success: #027A48;  --bs-body-font-family: var(--pc-font);
+  /* Spacing steps (4, 8, 12, 16, 20, 24, 28 px) */
+  --pc-sp-1: 4px;
+  --pc-sp-2: 8px;
+  --pc-sp-3: 12px;
+  --pc-sp-4: 16px;
+  --pc-sp-5: 20px;
+  --pc-sp-6: 24px;
+  --pc-sp-7: 28px;
+
+  /* Bootstrap 5.3 variable mapping */
+  --bs-primary: #4F46E5;
+  --bs-primary-rgb: 79, 70, 229;
+  --bs-link-color: #4F46E5;
+  --bs-link-hover-color: #3730A3;
+  --bs-body-bg: #F4F6FB;
+  --bs-body-color: #0F172A;
+  --bs-border-color: #E2E6F0;
+  --bs-danger: #B42318;
+  --bs-danger-rgb: 180, 35, 24;
+  --bs-success: #027A48;
+  --bs-success-rgb: 2, 122, 72;
+  --bs-warning: #B54708;
+  --bs-warning-rgb: 181, 71, 8;
+  --bs-body-font-family: var(--pc-font);
+  --bs-body-font-size: 0.9375rem; /* 15px */
+  --bs-body-line-height: 1.5;
+  --bs-border-radius: var(--pc-r-tile);
+  --bs-border-radius-lg: var(--pc-r-card);
+}
+
+/* --------------------------------------------------------------------------
+   3. Base Typography, Focus Management & Accessibility Utilities (Sec 6.3)
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  @media (prefers-reduced-motion: reduce) {
+    scroll-behavior: auto;
+  }
 }
 
 body {
   background-color: var(--pc-page);
   color: var(--pc-ink);
   font-family: var(--pc-font);
+  font-size: 0.9375rem; /* 15px */
+  line-height: 1.5;
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
-.card {
-  background-color: var(--pc-surface);
-  border: 1px solid var(--pc-line);
-  border-radius: var(--pc-r-card);
+body.pc-dark-page {
+  background-color: var(--pc-night);
+  color: #FFFFFF;
 }
 
-.btn-pc,
-.btn-pc-tint {
-  min-height: 44px;
+/* Headings & Display Typography */
+h1, .h1, .pc-page-title {
+  font-family: var(--pc-font-display);
+  font-weight: 700;
+  font-size: 1.875rem; /* 30px desktop */
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: inherit;
+}
+
+@media (max-width: 767.98px) {
+  h1, .h1, .pc-page-title {
+    font-size: 1.5rem; /* 24px phone */
+  }
+}
+
+h2, .h2, .pc-section-title, .pc-card-title {
+  font-family: var(--pc-font-display);
+  font-weight: 700;
+  font-size: 1.125rem; /* 18px */
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+
+h3, .h3 {
+  font-family: var(--pc-font-display);
+  font-weight: 700;
+  font-size: 1rem; /* 16px */
+  line-height: 1.4;
+}
+
+.pc-big-number,
+.pc-kpi-value {
+  font-family: var(--pc-font-display);
+  font-weight: 700;
+  font-size: 2.125rem; /* 34px */
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.pc-eyebrow {
+  font-family: var(--pc-font);
+  font-weight: 600;
+  font-size: 0.75rem; /* 12px */
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--pc-ink-secondary);
+}
+
+.pc-text-secondary {
+  color: var(--pc-ink-secondary) !important;
+}
+
+.pc-text-muted {
+  color: var(--pc-ink-muted) !important;
+}
+
+.pc-small,
+small {
+  font-size: 0.8125rem; /* 13px */
+}
+
+.pc-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.pc-mono-hash {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.pc-break-anywhere {
+  overflow-wrap: anywhere;
+}
+
+/* Brand Gradient Heading Underline */
+.pc-heading-underline {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 6px;
+}
+
+.pc-heading-underline::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  bottom: 0;
+  width: 48px;
+  height: 3px;
+  border-radius: var(--pc-r-pill);
+  background-image: var(--pc-grad);
+}
+
+/* Universal Keyboard Focus Indicator (3px solid #A5B4FC, 2px offset) */
+:where(a:any-link, button, input, select, textarea, summary, [role="button"], [role="tab"], [tabindex]:not([tabindex="-1"])):focus-visible,
+.is-focus {
+  outline: 3px solid var(--pc-focus-ring) !important;
+  outline-offset: 2px !important;
+}
+
+/* Skip Link */
+.pc-skip-link,
+.visually-hidden-focusable:focus,
+.visually-hidden-focusable:focus-within {
+  position: fixed !important;
+  top: 12px;
+  inset-inline-start: 12px;
+  z-index: 2000;
+  background-color: var(--pc-night);
+  color: #FFFFFF !important;
+  padding: 10px 16px;
   border-radius: var(--pc-r-button);
   font-weight: 600;
-  font-size: 14px;
+  font-size: 0.875rem;
+  text-decoration: none;
+  box-shadow: var(--pc-shadow-float);
+}
+
+/* --------------------------------------------------------------------------
+   4. Buttons — All Five Kinds & All Interactive States (Section 6.4)
+   -------------------------------------------------------------------------- */
+.btn-pc,
+.btn-perceptra,
+.btn-pc-tint,
+.btn-tint,
+.btn-pc-confirm,
+.btn-confirm,
+.btn-pc-danger,
+.btn-danger-pc,
+.btn-pc-on,
+.btn-on-colour,
+.btn-pc-on-ghost {
+  min-block-size: 44px;
+  padding: 8px 18px;
+  border-radius: var(--pc-r-button);
+  font-family: var(--pc-font);
+  font-weight: 600;
+  font-size: 0.875rem; /* 14px */
+  line-height: 1.25;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 0 18px;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+  transition:
+    background-position 0.45s ease,
+    transform 0.15s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    filter 0.15s ease;
+  @media (prefers-reduced-motion: reduce) {
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+}
+
+/* 4.1 Primary Button (.btn-pc) */
+.btn-pc,
+.btn-perceptra {
+  background-image: var(--pc-grad-button);
+  background-size: 200% 100%;
+  background-position: 0% 50%;
+  color: #FFFFFF !important;
+  border: 1px solid transparent;
+}
+
+.btn-pc:hover:not(:disabled, .disabled, .is-disabled),
+.btn-perceptra:hover:not(:disabled, .disabled, .is-disabled),
+.btn-pc.is-hover {
+  background-position: 100% 50%;
+  color: #FFFFFF !important;
+  transform: translateY(-2px);
+  box-shadow: var(--pc-glow);
+  @media (prefers-reduced-motion: reduce) {
+    transform: none;
+  }
+}
+
+.btn-pc:active:not(:disabled, .disabled, .is-disabled),
+.btn-perceptra:active:not(:disabled, .disabled, .is-disabled),
+.btn-pc.is-pressed {
+  transform: scale(0.97);
+  filter: brightness(0.88);
+  box-shadow: none;
+  @media (prefers-reduced-motion: reduce) {
+    transform: none;
+  }
+}
+
+/* 4.2 Secondary Tinted Button (.btn-pc-tint) */
+.btn-pc-tint,
+.btn-tint {
+  background-color: var(--pc-indigo-tint);
+  border: 1px solid var(--pc-indigo-border);
+  color: var(--pc-indigo-ink) !important;
+}
+
+.btn-pc-tint:hover:not(:disabled, .disabled, .is-disabled),
+.btn-tint:hover:not(:disabled, .disabled, .is-disabled),
+.btn-pc-tint.is-hover {
+  background-color: var(--pc-indigo-tint-hover);
+  border-color: var(--pc-focus-ring);
+  color: var(--pc-indigo-ink) !important;
+  transform: translateY(-1px);
+  @media (prefers-reduced-motion: reduce) {
+    transform: none;
+  }
+}
+
+.btn-pc-tint:active:not(:disabled, .disabled, .is-disabled),
+.btn-tint:active:not(:disabled, .disabled, .is-disabled),
+.btn-pc-tint.is-pressed {
+  background-color: var(--pc-indigo-border);
+  border-color: var(--pc-focus-ring);
+  transform: scale(0.97);
+  @media (prefers-reduced-motion: reduce) {
+    transform: none;
+  }
+}
+
+/* 4.3 Confirm Button (.btn-pc-confirm) */
+.btn-pc-confirm,
+.btn-confirm {
+  background-color: var(--pc-success);
+  border: 1px solid transparent;
+  color: #FFFFFF !important;
+}
+
+.btn-pc-confirm:hover:not(:disabled, .disabled, .is-disabled),
+.btn-confirm:hover:not(:disabled, .disabled, .is-disabled),
+.btn-pc-confirm.is-hover {
+  background-color: var(--pc-success-ink);
+  color: #FFFFFF !important;
+  transform: translateY(-2px);
+  box-shadow: var(--pc-glow-confirm);
+  @media (prefers-reduced-motion: reduce) {
+    transform: none;
+  }
+}
+
+.btn-pc-confirm:active:not(:disabled, .disabled, .is-disabled),
+.btn-confirm:active:not(:disabled, .disabled, .is-disabled),
+.btn-pc-confirm.is-pressed {
+  background-color: var(--pc-success-deep);
+  transform: scale(0.97);
+  box-shadow: none;
+  @media (prefers-reduced-motion: reduce) {
+    transform: none;
+  }
+}
+
+/* 4.4 Danger Button (.btn-pc-danger) */
+.btn-pc-danger,
+.btn-danger-pc {
+  background-color: var(--pc-critical);
+  border: 1px solid transparent;
+  color: #FFFFFF !important;
+}
+
+.btn-pc-danger:hover:not(:disabled, .disabled, .is-disabled),
+.btn-danger-pc:hover:not(:disabled, .disabled, .is-disabled),
+.btn-pc-danger.is-hover {
+  background-color: var(--pc-critical-hover);
+  color: #FFFFFF !important;
+  transform: translateY(-2px);
+  box-shadow: var(--pc-glow-danger);
+  @media (prefers-reduced-motion: reduce) {
+    transform: none;
+  }
+}
+
+.btn-pc-danger:active:not(:disabled, .disabled, .is-disabled),
+.btn-danger-pc:active:not(:disabled, .disabled, .is-disabled),
+.btn-pc-danger.is-pressed {
+  background-color: var(--pc-critical-deep);
+  transform: scale(0.97);
+  box-shadow: none;
+  @media (prefers-reduced-motion: reduce) {
+    transform: none;
+  }
+}
+
+/* 4.5 On-Colour Button (.btn-pc-on) — White button placed on gradient or red alert bar */
+.btn-pc-on,
+.btn-on-colour {
+  background-color: #FFFFFF;
+  border: 1px solid transparent;
+  color: var(--pc-indigo-ink) !important;
+}
+
+.btn-pc-on:hover:not(:disabled, .disabled, .is-disabled),
+.btn-on-colour:hover:not(:disabled, .disabled, .is-disabled),
+.btn-pc-on.is-hover {
+  background-color: var(--pc-indigo-tint);
+  color: var(--pc-indigo-ink) !important;
+  transform: translateY(-2px);
+  @media (prefers-reduced-motion: reduce) {
+    transform: none;
+  }
+}
+
+.btn-pc-on:active:not(:disabled, .disabled, .is-disabled),
+.btn-on-colour:active:not(:disabled, .disabled, .is-disabled),
+.btn-pc-on.is-pressed {
+  background-color: var(--pc-indigo-tint-hover);
+  transform: scale(0.97);
+  @media (prefers-reduced-motion: reduce) {
+    transform: none;
+  }
+}
+
+/* Red Alert Bar variant of .btn-pc-on */
+.pc-alert-bar .btn-pc-on,
+.btn-pc-on.btn-pc-on-danger {
+  color: var(--pc-critical) !important;
+}
+
+.pc-alert-bar .btn-pc-on:hover:not(:disabled, .disabled, .is-disabled),
+.btn-pc-on.btn-pc-on-danger:hover:not(:disabled, .disabled, .is-disabled),
+.btn-pc-on.btn-pc-on-danger.is-hover {
+  background-color: var(--pc-critical-bg);
+  color: var(--pc-critical) !important;
+}
+
+/* Outline On-Colour Companion Button (e.g., "All incidents" on hero, "Open" on alert bar) */
+.btn-pc-on-ghost {
+  background-color: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  color: #FFFFFF !important;
+}
+
+.btn-pc-on-ghost:hover:not(:disabled, .disabled, .is-disabled),
+.btn-pc-on-ghost.is-hover {
+  background-color: rgba(255, 255, 255, 0.24);
+  border-color: #FFFFFF;
+  color: #FFFFFF !important;
+  transform: translateY(-1px);
+  @media (prefers-reduced-motion: reduce) {
+    transform: none;
+  }
+}
+
+.btn-pc-on-ghost:active:not(:disabled, .disabled, .is-disabled),
+.btn-pc-on-ghost.is-pressed {
+  background-color: rgba(255, 255, 255, 0.32);
+  transform: scale(0.97);
+  @media (prefers-reduced-motion: reduce) {
+    transform: none;
+  }
+}
+
+/* Armed Status Tinted Button (Topbar) */
+.btn-pc-armed {
+  min-block-size: 44px;
+  padding: 6px 14px;
+  border-radius: var(--pc-r-button);
+  background-color: var(--pc-cyan-tint);
+  border: 1px solid var(--pc-cyan-border);
+  color: var(--pc-cyan-ink) !important;
+  font-weight: 600;
+  font-size: 0.875rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   text-decoration: none;
 }
 
-.btn-pc {
-  background-image: var(--pc-grad-button);
-  background-size: 200% 100%;
-  color: #FFFFFF;
-  border: none;
+.btn-pc-armed:hover:not(:disabled, .disabled, .is-disabled) {
+  background-color: #D2EFF5;
+  border-color: var(--pc-scan-cyan);
 }
 
-.btn-pc:hover,
-.btn-pc:focus-visible {
-  color: #FFFFFF;
-  background-position: 100% 50%;
-  box-shadow: var(--pc-glow);
+.btn-pc-armed.is-disarmed {
+  background-color: var(--pc-low-bg);
+  border-color: var(--pc-line);
+  color: var(--pc-ink-secondary) !important;
 }
 
-.btn-pc-tint {
+/* Disabled State across all buttons */
+.btn-pc:disabled,
+.btn-pc.disabled,
+.btn-pc.is-disabled,
+.btn-pc-tint:disabled,
+.btn-pc-tint.disabled,
+.btn-pc-tint.is-disabled,
+.btn-pc-confirm:disabled,
+.btn-pc-confirm.disabled,
+.btn-pc-confirm.is-disabled,
+.btn-pc-danger:disabled,
+.btn-pc-danger.disabled,
+.btn-pc-danger.is-disabled,
+.btn-pc-on:disabled,
+.btn-pc-on.disabled,
+.btn-pc-on.is-disabled,
+.btn-pc-on-ghost:disabled,
+.btn-pc-on-ghost.is-disabled {
+  opacity: 0.5;
+  cursor: not-allowed !important;
+  pointer-events: none;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   5. Threat, Incident Status & Device Status Badges (Section 6.5)
+   Rule: Threat and status badges are ALWAYS flat, NEVER gradient, and ALWAYS
+         combine an icon/glyph, a word, and a colour.
+   -------------------------------------------------------------------------- */
+.pc-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--pc-r-pill);
+  font-family: var(--pc-font);
+  font-weight: 600;
+  font-size: 0.75rem; /* 12px */
+  line-height: 1.25;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  border: 1px solid transparent;
+}
+
+/* 5.1 Threat Level Badges (⬣ Critical, ▲ High, ◆ Medium, ● Low) */
+.pc-badge-critical {
+  background-color: var(--pc-critical-bg);
+  color: var(--pc-critical);
+}
+
+.pc-badge-critical-solid {
+  background-color: var(--pc-critical-deep);
+  color: #FFFFFF;
+}
+
+.pc-badge-high {
+  background-color: var(--pc-high-bg);
+  color: var(--pc-high);
+}
+
+.pc-badge-medium {
+  background-color: var(--pc-medium-bg);
+  color: var(--pc-medium);
+}
+
+.pc-badge-low {
+  background-color: var(--pc-low-bg);
+  color: var(--pc-low);
+}
+
+/* 5.2 Incident Status Badges */
+.pc-status-new {
+  background-color: var(--pc-indigo-tint);
+  color: var(--pc-indigo-ink);
+}
+
+.pc-status-acknowledged,
+.pc-status-resolved {
+  background-color: var(--pc-success-bg);
+  color: var(--pc-success-ink);
+}
+
+.pc-status-investigating {
+  background-color: var(--pc-cyan-tint);
+  color: var(--pc-cyan-ink);
+}
+
+.pc-status-confirmed {
+  background-color: var(--pc-critical-bg);
+  color: var(--pc-critical);
+}
+
+.pc-status-false_alarm,
+.pc-status-false-alarm {
+  background-color: var(--pc-low-bg);
+  color: var(--pc-low);
+}
+
+/* 5.3 Device / Camera / Agent Status Badges (Light Surfaces) */
+.pc-status-online {
+  background-color: var(--pc-success-bg);
+  color: var(--pc-success-ink);
+}
+
+.pc-status-offline {
+  background-color: var(--pc-critical-bg);
+  color: var(--pc-critical);
+}
+
+.pc-status-reconnecting,
+.pc-status-tampered {
+  background-color: var(--pc-medium-bg);
+  color: var(--pc-medium);
+}
+
+.pc-status-disabled {
+  background-color: var(--pc-low-bg);
+  color: var(--pc-low);
+}
+
+/* 5.4 Device Status Badges on Night Surfaces (Section 6.5) */
+.pc-night-surface .pc-status-online,
+.pc-status-online.on-night {
+  background-color: rgba(2, 122, 72, 0.35);
+  color: #A7F3D0;
+}
+
+.pc-night-surface .pc-status-offline,
+.pc-status-offline.on-night {
+  background-color: rgba(180, 35, 24, 0.35);
+  color: #FECDCA;
+}
+
+.pc-night-surface .pc-status-reconnecting,
+.pc-status-reconnecting.on-night {
+  background-color: rgba(181, 71, 8, 0.38);
+  color: #FDE68A;
+}
+
+.pc-night-surface .pc-badge-alert-solid {
+  background-color: var(--pc-critical);
+  color: #FFFFFF;
+}
+
+/* 5.5 Special Chips (AI-generated, Live dot, Armed state) */
+.pc-chip-ai {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: var(--pc-r-pill);
   background-color: var(--pc-indigo-tint);
   border: 1px solid var(--pc-indigo-border);
   color: var(--pc-indigo-ink);
+  font-weight: 600;
+  font-size: 0.75rem;
 }
 
-.btn-pc-tint:hover,
-.btn-pc-tint:focus-visible {
-  background-color: var(--pc-indigo-tint-hover);
+.pc-chip-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: var(--pc-r-pill);
+  background-color: var(--pc-cyan-tint);
+  color: var(--pc-cyan-ink);
+  font-weight: 600;
+  font-size: 0.75rem;
+}
+
+.pc-chip-live-red {
+  background-color: var(--pc-critical);
+  color: #FFFFFF;
+}
+
+.pc-pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: currentColor;
+  display: inline-block;
+  animation: pc-pulse 1.8s ease-in-out infinite;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@keyframes pc-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.85); }
+}
+
+/* --------------------------------------------------------------------------
+   6. Cards, KPI Tiles, Welcome Hero Banner & Camera Tiles (Sec 6.3, 6.6)
+   -------------------------------------------------------------------------- */
+.card,
+.pc-card {
+  background-color: var(--pc-surface);
+  border: 1px solid var(--pc-line);
+  border-radius: var(--pc-r-card);
+  padding: 20px;
+  box-shadow: var(--pc-shadow-card);
+}
+
+@media (max-width: 767.98px) {
+  .card,
+  .pc-card {
+    padding: 18px;
+  }
+}
+
+.pc-card-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+/* Dark Night Surface Card (Camera Wall, Dashboard Camera Grid) */
+.pc-card-night {
+  background-color: var(--pc-night);
+  border: 1px solid var(--pc-night-line);
+  border-radius: var(--pc-r-card);
+  padding: 20px;
+  color: #FFFFFF;
+}
+
+/* KPI Number Tile */
+.pc-kpi-tile {
+  background-color: var(--pc-surface);
+  border: 1px solid var(--pc-line);
+  border-radius: var(--pc-r-card);
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  height: 100%;
+  box-shadow: var(--pc-shadow-card);
+}
+
+.pc-kpi-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.pc-kpi-label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--pc-ink-secondary);
+}
+
+.pc-kpi-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--pc-r-button);
+  background-image: var(--pc-grad);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.125rem;
+  flex-shrink: 0;
+}
+
+/* Welcome Hero Gradient Banner */
+.pc-welcome-banner {
+  position: relative;
+  overflow: hidden;
+  background-image: var(--pc-grad-hero);
+  border-radius: var(--pc-r-hero);
+  padding: 24px 28px;
+  color: #FFFFFF;
+  box-shadow: 0 12px 28px -12px rgba(59, 79, 216, 0.55);
+}
+
+.pc-welcome-banner .pc-eyebrow {
+  color: var(--pc-on-gradient-eyebrow);
+}
+
+.pc-welcome-banner p {
+  color: var(--pc-on-gradient);
+}
+
+.pc-welcome-radar {
+  position: absolute;
+  inset-inline-end: -40px;
+  top: -50px;
+  width: 280px;
+  height: 280px;
+  pointer-events: none;
+  opacity: 0.18;
+}
+
+/* Camera Tile (on Night Surface) */
+.pc-camera-tile {
+  background-color: var(--pc-camera-tile);
+  border: 1px solid var(--pc-night-line);
+  border-radius: var(--pc-r-tile);
+  overflow: hidden;
+  position: relative;
+  color: #FFFFFF;
+  transition: border-color 0.2s ease, transform 0.15s ease;
+}
+
+.pc-camera-tile:hover {
   border-color: var(--pc-focus-ring);
-  color: var(--pc-indigo-ink);
 }
 
-:where(a:any-link, button, input, select, textarea):focus-visible {
-  outline: 3px solid var(--pc-focus-ring);
-  outline-offset: 2px;
+.pc-camera-tile.is-alerting {
+  border: 2px solid var(--pc-critical);
+  box-shadow: 0 0 0 2px rgba(180, 35, 24, 0.28);
+}
+
+.pc-camera-tile-Add {
+  background-color: rgba(20, 27, 46, 0.5);
+  border: 1px dashed var(--pc-night-line);
+  border-radius: var(--pc-r-tile);
+  color: var(--pc-night-muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 140px;
+  text-decoration: none;
+  gap: 6px;
+}
+
+.pc-camera-tile-add:hover {
+  border-color: var(--pc-sidebar-accent);
+  color: #FFFFFF;
+}
+
+/* Progress Bar with Night Scan Gradient */
+.pc-progress {
+  height: 8px;
+  background-color: var(--pc-divider);
+  border-radius: var(--pc-r-pill);
+  overflow: hidden;
+}
+
+.pc-progress-night {
+  background-color: var(--pc-night-line);
+}
+
+.pc-progress-bar {
+  height: 100%;
+  border-radius: var(--pc-r-pill);
+  background-image: var(--pc-grad);
+  transition: width 0.3s ease;
+}
+
+/* --------------------------------------------------------------------------
+   7. Tables & Responsive Stacked Cards (Section 6.3, 6.7)
+   -------------------------------------------------------------------------- */
+.pc-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.pc-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem; /* 14px */
+}
+
+.pc-table th {
+  font-family: var(--pc-font);
+  font-weight: 600;
+  font-size: 0.75rem; /* 12px */
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--pc-ink-secondary);
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--pc-line);
+  text-align: start;
+  white-space: nowrap;
+}
+
+.pc-table td {
+  padding: 14px 12px;
+  border-bottom: 1px solid var(--pc-divider);
+  vertical-align: middle;
+  color: var(--pc-ink);
+}
+
+.pc-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.pc-table tbody tr:hover {
+  background-color: var(--pc-row-hover);
+}
+
+/* Responsive Table -> Stacked Cards on Phones (<768px) */
+@media (max-width: 767.98px) {
+  .pc-table-stack thead {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .pc-table-stack tbody,
+  .pc-table-stack tr,
+  .pc-table-stack td {
+    display: block;
+    width: 100%;
+  }
+
+  .pc-table-stack tr {
+    border: 1px solid var(--pc-line);
+    border-radius: var(--pc-r-tile);
+    padding: 12px;
+    margin-bottom: 12px;
+    background-color: var(--pc-surface);
+  }
+
+  .pc-table-stack td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--pc-divider);
+    text-align: end;
+  }
+
+  .pc-table-stack td:last-child {
+    border-bottom: none;
+    padding-top: 10px;
+  }
+
+  .pc-table-stack td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--pc-ink-secondary);
+    text-align: start;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   8. Forms, Inputs, Validation States, Switches & Sliders (Section 6.3, 9.9)
+   -------------------------------------------------------------------------- */
+.pc-field-group {
+  margin-block-end: 20px;
+}
+
+.pc-label,
+.form-label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.875rem; /* 14px */
+  color: var(--pc-ink);
+  margin-block-end: 6px; /* Gestalt proximity: closer to input than next group */
+}
+
+.pc-input,
+.form-control,
+.form-select {
+  min-block-size: 44px;
+  padding: 9px 14px;
+  font-size: 0.9375rem; /* 15px */
+  font-family: var(--pc-font);
+  color: var(--pc-ink);
+  background-color: var(--pc-surface);
+  border: 1px solid #CBD5E1; /* > 3:1 UI boundary contrast */
+  border-radius: var(--pc-r-tile); /* 12px */
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.pc-input:hover:not(:disabled),
+.form-control:hover:not(:disabled),
+.form-select:hover:not(:disabled) {
+  border-color: #94A3B8;
+}
+
+.pc-input:focus,
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--pc-night-indigo);
+  box-shadow: none;
+}
+
+/* Invalid / Error State — Never colour alone (paired with .pc-field-error icon + text) */
+.pc-input.is-invalid,
+.form-control.is-invalid,
+.form-select.is-invalid,
+.pc-input:user-invalid,
+.form-control:user-invalid {
+  border-color: var(--pc-critical) !important;
+  background-color: #FFFBFB;
+}
+
+.pc-input.is-valid,
+.form-control.is-valid {
+  border-color: var(--pc-success) !important;
+}
+
+.pc-field-hint {
+  display: block;
+  font-size: 0.8125rem; /* 13px */
+  color: var(--pc-ink-muted);
+  margin-block-start: 4px;
+  margin-block-end: 6px;
+}
+
+.pc-field-error {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8125rem; /* 13px */
+  font-weight: 500;
+  color: var(--pc-critical);
+  margin-block-start: 6px;
+}
+
+/* Checkboxes, Radios & Toggle Switches */
+.form-check-input {
+  width: 1.15rem;
+  height: 1.15rem;
+  border-color: #94A3B8;
+  cursor: pointer;
+}
+
+.form-check-input:checked {
+  background-color: var(--pc-night-indigo);
+  border-color: var(--pc-night-indigo);
+}
+
+.form-switch .form-check-input {
+  width: 2.5rem;
+  height: 1.35rem;
+}
+
+/* Range Slider (Detector Sensitivity) */
+.pc-range,
+.form-range {
+  accent-color: var(--pc-night-indigo);
+  cursor: pointer;
+}
+
+/* Topbar Natural-Language AI Search Box */
+.pc-ai-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 540px;
+}
+
+.pc-ai-search-icon {
+  position: absolute;
+  inset-inline-start: 14px;
+  color: var(--pc-ink-muted);
+  pointer-events: none;
+}
+
+.pc-ai-search input {
+  width: 100%;
+  min-block-size: 44px;
+  padding-inline-start: 40px;
+  padding-inline-end: 92px;
+  border-radius: var(--pc-r-pill);
+  border: 1px solid var(--pc-line);
+  background-color: var(--pc-page);
+  font-size: 0.875rem;
+}
+
+.pc-ai-search input:focus {
+  background-color: var(--pc-surface);
+  border-color: var(--pc-indigo-border);
+}
+
+.pc-ai-search .pc-chip-ai {
+  position: absolute;
+  inset-inline-end: 8px;
+}
+
+/* --------------------------------------------------------------------------
+   9. Tabs, Modals, Alert Bar, Toasts, Empty State & Skeletons (Sec 6.6, 8.7)
+   -------------------------------------------------------------------------- */
+
+/* 9.1 Underline Tabs (Camera Detail, Model Lab) */
+.pc-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  border-bottom: 1px solid var(--pc-line);
+  margin-bottom: 20px;
+  padding: 0;
+  list-style: none;
+}
+
+.pc-tab-btn {
+  min-block-size: 44px;
+  padding: 10px 16px;
+  background: transparent;
+  border: none;
+  border-bottom: 3px solid transparent;
+  color: var(--pc-ink-secondary);
+  font-family: var(--pc-font);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.pc-tab-btn:hover {
+  color: var(--pc-ink);
+}
+
+.pc-tab-btn.active,
+.pc-tab-btn[aria-selected="true"] {
+  color: var(--pc-ink);
+  border-bottom-color: var(--pc-night-indigo);
+}
+
+/* 9.2 Critical Alert Bar (Section 6.6) — Flat Red (#B42318), Turns Green When Acked */
+.pc-alert-bar {
+  background-color: var(--pc-critical);
+  color: #FFFFFF;
+  padding: 10px 28px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+.pc-alert-bar.is-high {
+  background-color: var(--pc-high);
+}
+
+.pc-alert-bar.is-acknowledged {
+  background-color: var(--pc-success);
+}
+
+.pc-alert-bar-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--pc-r-pill);
+  background-color: var(--pc-critical-deep);
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.pc-alert-bar.is-acknowledged .pc-alert-bar-pill {
+  background-color: var(--pc-success-deep);
+}
+
+@media (max-width: 767.98px) {
+  .pc-alert-bar {
+    padding: 14px 16px;
+    border-radius: 0;
+  }
+
+  .pc-alert-bar-actions {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+}
+
+/* 9.3 Toasts */
+.pc-toast-stack {
+  position: fixed;
+  bottom: 24px;
+  inset-inline-end: 24px;
+  z-index: 1090;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 380px;
+  width: calc(100vw - 32px);
+  pointer-events: none;
+}
+
+.pc-toast {
+  pointer-events: auto;
+  background-color: var(--pc-surface);
+  border: 1px solid var(--pc-line);
+  border-inline-start: 4px solid var(--pc-night-indigo);
+  border-radius: var(--pc-r-tile);
+  padding: 14px 16px;
+  box-shadow: var(--pc-shadow-float);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.pc-toast.is-critical {
+  border-inline-start-color: var(--pc-critical);
+}
+
+.pc-toast.is-high {
+  border-inline-start-color: var(--pc-high);
+}
+
+.pc-toast.is-success {
+  border-inline-start-color: var(--pc-success);
+}
+
+/* 9.4 Modals & Native Dialogs */
+.modal-content,
+dialog.pc-dialog {
+  background-color: var(--pc-surface);
+  border: 1px solid var(--pc-line);
+  border-radius: var(--pc-r-card);
+  box-shadow: var(--pc-shadow-float);
+  color: var(--pc-ink);
+  padding: 0;
+}
+
+dialog.pc-dialog {
+  max-width: 520px;
+  width: calc(100vw - 32px);
+}
+
+dialog.pc-dialog::backdrop {
+  background-color: rgba(11, 16, 32, 0.65);
+}
+
+.modal-header,
+.pc-dialog-header {
+  padding: 18px 22px;
+  border-bottom: 1px solid var(--pc-divider);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.modal-body,
+.pc-dialog-body {
+  padding: 20px 22px;
+}
+
+.modal-footer,
+.pc-dialog-footer {
+  padding: 14px 22px;
+  border-top: 1px solid var(--pc-divider);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+/* 9.5 Empty State */
+.pc-empty-state {
+  text-align: center;
+  padding: 40px 24px;
+  max-width: 480px;
+  margin-inline: auto;
+}
+
+.pc-empty-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background-color: var(--pc-indigo-tint);
+  color: var(--pc-night-indigo);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  margin-bottom: 14px;
+}
+
+/* 9.6 Skeleton Loaders */
+.pc-skeleton {
+  display: block;
+  background: linear-gradient(90deg, #E2E6F0 25%, #EEF0F5 50%, #E2E6F0 75%);
+  background-size: 200% 100%;
+  border-radius: 8px;
+  animation: pc-shimmer 1.6s ease-in-out infinite;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+    background: #E2E6F0;
+  }
+}
+
+.pc-skeleton-title {
+  height: 24px;
+  width: 45%;
+  margin-bottom: 12px;
+}
+
+.pc-skeleton-line {
+  height: 14px;
+  width: 100%;
+  margin-bottom: 8px;
+}
+
+.pc-skeleton-box {
+  height: 120px;
+  width: 100%;
+  border-radius: var(--pc-r-tile);
+}
+
+@keyframes pc-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* --------------------------------------------------------------------------
+   10. App Shell Layout (Sidebar, Topbar, Bottom Nav, Dev Toolbar — Sec 6.6)
+   -------------------------------------------------------------------------- */
+.pc-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.pc-sidebar {
+  width: 248px;
+  flex-shrink: 0;
+  background-color: var(--pc-night);
+  color: var(--pc-night-text);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 20px 14px;
+  border-inline-end: 1px solid var(--pc-night-line);
+}
+
+.pc-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 6px 16px;
+  text-decoration: none;
+  color: #FFFFFF;
+}
+
+.pc-brand-mark {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background-image: var(--pc-grad);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  flex-shrink: 0;
+}
+
+.pc-brand-name {
+  font-family: var(--pc-font-display);
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: #FFFFFF;
+  line-height: 1.1;
+}
+
+.pc-brand-tagline {
+  font-size: 0.75rem;
+  color: var(--pc-sidebar-accent);
+  display: block;
+}
+
+.pc-branch-switcher {
+  width: 100%;
+  background-color: var(--pc-night-raised);
+  border: 1px solid var(--pc-night-line);
+  border-radius: var(--pc-r-tile);
+  padding: 10px 12px;
+  color: #FFFFFF;
+  text-align: start;
+  margin-bottom: 16px;
+  cursor: pointer;
+}
+
+.pc-nav-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pc-nav-link {
+  min-block-size: 44px;
+  padding: 10px 14px;
+  border-radius: var(--pc-r-button);
+  color: var(--pc-night-text);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.9375rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.pc-nav-link:hover {
+  background-color: var(--pc-night-raised);
+  color: #FFFFFF;
+}
+
+.pc-nav-link.active,
+.pc-nav-link[aria-current="page"] {
+  background-image: var(--pc-grad);
+  color: #FFFFFF;
+  font-weight: 600;
+  box-shadow: var(--pc-glow);
+}
+
+.pc-nav-count {
+  background-color: var(--pc-critical);
+  color: #FFFFFF;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: var(--pc-r-pill);
+  font-variant-numeric: tabular-nums;
+}
+
+.pc-plan-card {
+  background-color: var(--pc-night-raised);
+  border: 1px solid var(--pc-night-line);
+  border-radius: var(--pc-r-card);
+  padding: 14px;
+  color: #FFFFFF;
+  margin-top: 20px;
+}
+
+.pc-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.pc-topbar {
+  background-color: var(--pc-surface);
+  border-bottom: 1px solid var(--pc-line);
+  padding: 12px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.pc-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-image: var(--pc-grad);
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 0.875rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+}
+
+.pc-content {
+  width: 100%;
+  max-width: 1240px;
+  padding: 28px;
+  margin-inline: auto;
+}
+
+@media (max-width: 991.98px) {
+  .pc-sidebar {
+    display: none;
+  }
+
+  .pc-content {
+    padding: 16px;
+    padding-bottom: 88px;
+  }
+
+  .pc-topbar {
+    padding: 10px 16px;
+  }
+}
+
+/* Phone Bottom Navigation Bar (360px+) */
+.pc-bottom-nav {
+  display: none;
+}
+
+@media (max-width: 991.98px) {
+  .pc-bottom-nav {
+    position: fixed;
+    bottom: 0;
+    inset-inline: 0;
+    z-index: 1040;
+    background-color: var(--pc-surface);
+    border-top: 1px solid var(--pc-line);
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 4px;
+  }
+
+  .pc-bottom-nav-item {
+    min-block-size: 48px;
+    border-radius: var(--pc-r-button);
+    color: var(--pc-ink-secondary);
+    text-decoration: none;
+    font-size: 0.75rem;
+    font-weight: 600;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+  }
+
+  .pc-bottom-nav-item.active,
+  .pc-bottom-nav-item[aria-current="page"] {
+    background-image: var(--pc-grad);
+    color: #FFFFFF;
+  }
+}
+
+/* Mockup Dev Toolbar (Dashed Border, Bottom-Left — Section 5.5) */
+.pc-dev-fab {
+  position: fixed;
+  bottom: 20px;
+  inset-inline-start: 20px;
+  z-index: 1080;
+  min-block-size: 44px;
+  padding: 8px 14px;
+  border-radius: var(--pc-r-button);
+  background-color: var(--pc-night);
+  color: #FFFFFF;
+  border: 2px dashed var(--pc-sidebar-accent);
+  font-weight: 600;
+  font-size: 0.8125rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: var(--pc-shadow-float);
+}
+
+/* --------------------------------------------------------------------------
+   11. Style Guide Swatch Helpers (Zero inline style= attributes)
+   -------------------------------------------------------------------------- */
+.pc-swatch {
+  height: 64px;
+  border-radius: var(--pc-r-tile);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  margin-bottom: 8px;
+}
+
+.pc-swatch-scan-cyan     { background-color: var(--pc-scan-cyan); }
+.pc-swatch-night-indigo  { background-color: var(--pc-night-indigo); }
+.pc-swatch-gradient-mid  { background-color: var(--pc-gradient-mid); }
+.pc-swatch-indigo-ink    { background-color: var(--pc-indigo-ink); }
+.pc-swatch-indigo-tint   { background-color: var(--pc-indigo-tint); }
+.pc-swatch-indigo-border { background-color: var(--pc-indigo-border); }
+.pc-swatch-focus-ring    { background-color: var(--pc-focus-ring); }
+.pc-swatch-cyan-tint     { background-color: var(--pc-cyan-tint); }
+.pc-swatch-cyan-ink      { background-color: var(--pc-cyan-ink); }
+.pc-swatch-night         { background-color: var(--pc-night); }
+.pc-swatch-night-raised  { background-color: var(--pc-night-raised); }
+.pc-swatch-night-line    { background-color: var(--pc-night-line); }
+.pc-swatch-camera-tile   { background-color: var(--pc-camera-tile); }
+.pc-swatch-page          { background-color: var(--pc-page); }
+.pc-swatch-surface       { background-color: var(--pc-surface); }
+.pc-swatch-line          { background-color: var(--pc-line); }
+.pc-swatch-ink           { background-color: var(--pc-ink); }
+.pc-swatch-ink-secondary { background-color: var(--pc-ink-secondary); }
+.pc-swatch-ink-muted     { background-color: var(--pc-ink-muted); }
+.pc-swatch-critical      { background-color: var(--pc-critical); }
+.pc-swatch-critical-bg   { background-color: var(--pc-critical-bg); }
+.pc-swatch-high          { background-color: var(--pc-high); }
+.pc-swatch-high-bg       { background-color: var(--pc-high-bg); }
+.pc-swatch-medium        { background-color: var(--pc-medium); }
+.pc-swatch-medium-bg     { background-color: var(--pc-medium-bg); }
+.pc-swatch-low           { background-color: var(--pc-low); }
+.pc-swatch-low-bg        { background-color: var(--pc-low-bg); }
+.pc-swatch-success       { background-color: var(--pc-success); }
+.pc-swatch-success-bg    { background-color: var(--pc-success-bg); }
+.pc-swatch-grad          { background-image: var(--pc-grad); }
+.pc-swatch-grad-hero     { background-image: var(--pc-grad-hero); }
+.pc-swatch-grad-button   { background-image: var(--pc-grad-button); background-size: 200% 100%; }
+
+.pc-w-75 { width: 75%; }
+.pc-w-60 { width: 60%; }
+
+/* Forced Colors Mode (Windows High Contrast) Fallbacks */
+@media (forced-colors: active) {
+  .btn-pc,
+  .btn-perceptra,
+  .btn-pc-confirm,
+  .btn-pc-danger,
+  .btn-pc-on,
+  .pc-badge,
+  .pc-nav-link.active {
+    border: 1px solid ButtonText;
+  }
 }
