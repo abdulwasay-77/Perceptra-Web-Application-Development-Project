@@ -1,0 +1,764 @@
+<!doctype html>
+<html lang="en" data-root=".." data-layout="public" data-nav="styleguide">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Living Style Guide · Night Scan · Perceptra</title>
+  <link rel="icon" href="../static/img/favicon.svg">
+  <link rel="stylesheet" href="../static/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="../static/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../static/css/perceptra.css">
+</head>
+<body class="pc-public">
+  <a class="visually-hidden-focusable" href="#page-content">Skip to content</a>
+
+  <!-- Top Header -->
+  <header class="py-3 border-bottom bg-white sticky-top">
+    <div class="container d-flex flex-wrap align-items-center justify-content-between gap-3">
+      <div class="d-flex align-items-center gap-3">
+        <a href="../index.html" class="pc-brand p-0">
+          <span class="pc-brand-mark">
+            <img src="../static/img/logo.svg" alt="" width="22" height="22">
+          </span>
+          <span>
+            <span class="pc-brand-name text-dark d-block">Perceptra</span>
+            <span class="pc-small pc-text-secondary">Night Scan Design System · v1.1</span>
+          </span>
+        </a>
+      </div>
+      <nav aria-label="Style guide sections" class="d-flex flex-wrap align-items-center gap-2">
+        <a class="btn-pc-tint" href="#sec-tokens">Tokens</a>
+        <a class="btn-pc-tint" href="#sec-type">Typography</a>
+        <a class="btn-pc-tint" href="#sec-buttons">Buttons</a>
+        <a class="btn-pc-tint" href="#sec-badges">Badges</a>
+        <a class="btn-pc-tint" href="#sec-cards">Cards &amp; Tables</a>
+        <a class="btn-pc-tint" href="#sec-forms">Forms</a>
+        <a class="btn-pc-tint" href="#sec-feedback">Alerts &amp; Modals</a>
+        <a class="btn-pc" href="../index.html"><i class="bi bi-grid-fill" aria-hidden="true"></i> Mockup Hub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="page-content" class="pc-content" tabindex="-1">
+    <!-- Hero Intro -->
+    <div class="pc-welcome-banner mb-4">
+      <svg class="pc-welcome-radar" viewBox="0 0 280 280" fill="none" stroke="#FFFFFF" stroke-width="1.2" aria-hidden="true">
+        <circle cx="180" cy="120" r="50"/>
+        <circle cx="180" cy="120" r="95"/>
+        <circle cx="180" cy="120" r="140"/>
+        <line x1="40" y1="120" x2="280" y2="120"/>
+        <line x1="180" y1="0" x2="180" y2="260"/>
+      </svg>
+      <div class="position-relative">
+        <div class="pc-eyebrow mb-1">SPECIFICATION SECTION 12.2 &amp; 12.13 · APPROVED DESIGN SYSTEM</div>
+        <h1 class="pc-page-title text-white mb-2">Night Scan Living Style Guide</h1>
+        <p class="mb-3">
+          Scan cyan (<code>#0E7490</code>) meets night indigo (<code>#4F46E5</code>) for brand identity and primary actions,
+          while threat and status indicators stay strictly flat and combine an icon, a word, and a colour.
+        </p>
+        <div class="d-flex flex-wrap gap-2">
+          <button type="button" class="btn-pc-on" id="hero-open-dialog-btn">
+            <i class="bi bi-window" aria-hidden="true"></i> Open Sample Dialog
+          </button>
+          <button type="button" class="btn-pc-on-ghost" id="hero-trigger-toast-btn">
+            <i class="bi bi-bell" aria-hidden="true"></i> Trigger Sample Toast
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 1. Colour Tokens & Gradients -->
+    <div id="sec-tokens" class="pc-card mb-4">
+      <div class="pc-card-header">
+        <div>
+          <span class="pc-eyebrow d-block">SECTION 6.2</span>
+          <h2 class="pc-section-title pc-heading-underline mb-0">1. Colour Tokens &amp; Gradients</h2>
+        </div>
+        <span class="pc-badge pc-status-new"><i class="bi bi-palette" aria-hidden="true"></i> WCAG AA 4.5:1 Verified</span>
+      </div>
+
+      <!-- Brand & Gradients -->
+      <h3 class="h6 fw-bold mb-3">Brand &amp; Gradients</h3>
+      <div class="row g-3 mb-4">
+        <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+          <div class="pc-swatch pc-swatch-scan-cyan"></div>
+          <div class="fw-semibold small">--pc-scan-cyan</div>
+          <code class="pc-small pc-text-secondary">#0E7490</code>
+        </div>
+        <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+          <div class="pc-swatch pc-swatch-night-indigo"></div>
+          <div class="fw-semibold small">--pc-night-indigo</div>
+          <code class="pc-small pc-text-secondary">#4F46E5</code>
+        </div>
+        <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+          <div class="pc-swatch pc-swatch-gradient-mid"></div>
+          <div class="fw-semibold small">--pc-gradient-mid</div>
+          <code class="pc-small pc-text-secondary">#3B4FD8</code>
+        </div>
+        <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+          <div class="pc-swatch pc-swatch-indigo-ink"></div>
+          <div class="fw-semibold small">--pc-indigo-ink</div>
+          <code class="pc-small pc-text-secondary">#3730A3</code>
+        </div>
+        <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+          <div class="pc-swatch pc-swatch-indigo-tint"></div>
+          <div class="fw-semibold small">--pc-indigo-tint</div>
+          <code class="pc-small pc-text-secondary">#EEF0FF</code>
+        </div>
+        <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+          <div class="pc-swatch pc-swatch-focus-ring"></div>
+          <div class="fw-semibold small">--pc-focus-ring</div>
+          <code class="pc-small pc-text-secondary">#A5B4FC</code>
+        </div>
+        <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+          <div class="pc-swatch pc-swatch-cyan-tint"></div>
+          <div class="fw-semibold small">--pc-cyan-tint</div>
+          <code class="pc-small pc-text-secondary">#E6F6F9</code>
+        </div>
+        <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+          <div class="pc-swatch pc-swatch-cyan-ink"></div>
+          <div class="fw-semibold small">--pc-cyan-ink</div>
+          <code class="pc-small pc-text-secondary">#0E5566</code>
+        </div>
+        <div class="col-12 col-sm-6 col-md-4">
+          <div class="pc-swatch pc-swatch-grad"></div>
+          <div class="fw-semibold small">--pc-grad (Night Scan)</div>
+          <code class="pc-small pc-text-secondary">linear-gradient(120deg, #0E7490, #4F46E5)</code>
+        </div>
+        <div class="col-12 col-sm-6 col-md-4">
+          <div class="pc-swatch pc-swatch-grad-hero"></div>
+          <div class="fw-semibold small">--pc-grad-hero (Welcome Banner)</div>
+          <code class="pc-small pc-text-secondary">120deg, #0E7490 0%, #3B4FD8 60%, #4F46E5 100%</code>
+        </div>
+        <div class="col-12 col-sm-6 col-md-4">
+          <div class="pc-swatch pc-swatch-grad-button"></div>
+          <div class="fw-semibold small">--pc-grad-button (Primary Action)</div>
+          <code class="pc-small pc-text-secondary">120deg, #0E7490 0%, #4F46E5 50%, #0E7490 100%</code>
+        </div>
+      </div>
+
+      <!-- Night & Light Surfaces -->
+      <h3 class="h6 fw-bold mb-3">Night Surfaces, Light Surfaces &amp; Ink</h3>
+      <div class="row g-3 mb-4">
+        <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+          <div class="pc-swatch pc-swatch-night"></div>
+          <div class="fw-semibold small">--pc-night</div>
+          <code class="pc-small pc-text-secondary">#0B1020</code>
+        </div>
+        <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+          <div class="pc-swatch pc-swatch-night-raised"></div>
+          <div class="fw-semibold small">--pc-night-raised</div>
+          <code class="pc-small pc-text-secondary">#111830</code>
+        </div>
+        <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+          <div class="pc-swatch pc-swatch-night-line"></div>
+          <div class="fw-semibold small">--pc-night-line</div>
+          <code class="pc-small pc-text-secondary">#1E2740</code>
+        </div>
+        <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+          <div class="pc-swatch pc-swatch-camera-tile"></div>
+          <div class="fw-semibold small">--pc-camera-tile</div>
+          <code class="pc-small pc-text-secondary">#141B2E</code>
+        </div>
+        <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+          <div class="pc-swatch pc-swatch-page"></div>
+          <div class="fw-semibold small">--pc-page</div>
+          <code class="pc-small pc-text-secondary">#F4F6FB</code>
+        </div>
+        <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+          <div class="pc-swatch pc-swatch-surface"></div>
+          <div class="fw-semibold small">--pc-surface</div>
+          <code class="pc-small pc-text-secondary">#FFFFFF</code>
+        </div>
+        <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+          <div class="pc-swatch pc-swatch-line"></div>
+          <div class="fw-semibold small">--pc-line</div>
+          <code class="pc-small pc-text-secondary">#E2E6F0</code>
+        </div>
+        <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+          <div class="pc-swatch pc-swatch-ink"></div>
+          <div class="fw-semibold small">--pc-ink</div>
+          <code class="pc-small pc-text-secondary">#0F172A</code>
+        </div>
+        <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+          <div class="pc-swatch pc-swatch-ink-secondary"></div>
+          <div class="fw-semibold small">--pc-ink-secondary</div>
+          <code class="pc-small pc-text-secondary">#475467</code>
+        </div>
+        <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+          <div class="pc-swatch pc-swatch-ink-muted"></div>
+          <div class="fw-semibold small">--pc-ink-muted</div>
+          <code class="pc-small pc-text-secondary">#64748B</code>
+        </div>
+      </div>
+
+      <!-- Threat & Status Flat Colours -->
+      <h3 class="h6 fw-bold mb-3">Threat &amp; Status Tokens (Strictly Flat — Never Gradient)</h3>
+      <div class="row g-3">
+        <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+          <div class="pc-swatch pc-swatch-critical"></div>
+          <div class="fw-semibold small">--pc-critical</div>
+          <code class="pc-small pc-text-secondary">#B42318</code>
+        </div>
+        <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+          <div class="pc-swatch pc-swatch-critical-bg"></div>
+          <div class="fw-semibold small">--pc-critical-bg</div>
+          <code class="pc-small pc-text-secondary">#FEE4E2</code>
+        </div>
+        <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+          <div class="pc-swatch pc-swatch-high"></div>
+          <div class="fw-semibold small">--pc-high</div>
+          <code class="pc-small pc-text-secondary">#C4320A</code>
+        </div>
+        <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+          <div class="pc-swatch pc-swatch-high-bg"></div>
+          <div class="fw-semibold small">--pc-high-bg</div>
+          <code class="pc-small pc-text-secondary">#FFEAD5</code>
+        </div>
+        <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+          <div class="pc-swatch pc-swatch-medium"></div>
+          <div class="fw-semibold small">--pc-medium</div>
+          <code class="pc-small pc-text-secondary">#B54708</code>
+        </div>
+        <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+          <div class="pc-swatch pc-swatch-medium-bg"></div>
+          <div class="fw-semibold small">--pc-medium-bg</div>
+          <code class="pc-small pc-text-secondary">#FEF0C7</code>
+        </div>
+        <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+          <div class="pc-swatch pc-swatch-low"></div>
+          <div class="fw-semibold small">--pc-low</div>
+          <code class="pc-small pc-text-secondary">#475467</code>
+        </div>
+        <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+          <div class="pc-swatch pc-swatch-low-bg"></div>
+          <div class="fw-semibold small">--pc-low-bg</div>
+          <code class="pc-small pc-text-secondary">#F2F4F7</code>
+        </div>
+        <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+          <div class="pc-swatch pc-swatch-success"></div>
+          <div class="fw-semibold small">--pc-success</div>
+          <code class="pc-small pc-text-secondary">#027A48</code>
+        </div>
+        <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+          <div class="pc-swatch pc-swatch-success-bg"></div>
+          <div class="fw-semibold small">--pc-success-bg</div>
+          <code class="pc-small pc-text-secondary">#D1FADF</code>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Typography Scale -->
+    <div id="sec-type" class="pc-card mb-4">
+      <div class="pc-card-header">
+        <div>
+          <span class="pc-eyebrow d-block">SECTION 6.3</span>
+          <h2 class="pc-section-title pc-heading-underline mb-0">2. Typography &amp; Tabular Figures</h2>
+        </div>
+        <span class="pc-small pc-text-secondary">Self-hosted <code>Space Grotesk</code> &amp; <code>Inter</code> (<code>.woff2</code>)</span>
+      </div>
+
+      <div class="pc-table-wrap">
+        <table class="pc-table">
+          <caption>Typography scale and specifications</caption>
+          <thead>
+            <tr>
+              <th scope="col">Element</th>
+              <th scope="col">Font &amp; Size</th>
+              <th scope="col">Live Specimen</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Page title (<code>.pc-page-title</code>)</th>
+              <td class="pc-text-secondary">Space Grotesk 700 · 30 px (24 px phone) · -0.02em</td>
+              <td><span class="pc-page-title">Good evening, Hina</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Big number (<code>.pc-kpi-value</code>)</th>
+              <td class="pc-text-secondary">Space Grotesk 700 · 34 px · <code>tabular-nums</code></td>
+              <td><span class="pc-kpi-value">97.9% · 3 / 3 · 48 s</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Section title (<code>.pc-section-title</code>)</th>
+              <td class="pc-text-secondary">Space Grotesk 700 · 18 px</td>
+              <td><span class="pc-section-title">Open incidents at Saddar branch</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Body text</th>
+              <td class="pc-text-secondary">Inter 400 · 15 px · line-height 1.5</td>
+              <td>At 21:42:07 Perceptra detected a person holding a pistol in the Cash counter zone, with 2 people in view (critical, 81%).</td>
+            </tr>
+            <tr>
+              <th scope="row">Table / list text</th>
+              <td class="pc-text-secondary">Inter 400/500 · 14 px · <code>tabular-nums</code></td>
+              <td class="pc-tabular">INC-0042 · Cash counter · 21:42:07 · SHA-256 <code class="pc-mono-hash">9c0e4f28...41b2</code></td>
+            </tr>
+            <tr>
+              <th scope="row">Small / helper (<code>.pc-small</code>)</th>
+              <td class="pc-text-secondary">Inter 400 · 13 px</td>
+              <td><span class="pc-small pc-text-secondary">AI-generated from the detections. Check it against the clip before sharing.</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Eyebrow / table header (<code>.pc-eyebrow</code>)</th>
+              <td class="pc-text-secondary">Inter 600 · 12 px · uppercase · 0.04em</td>
+              <td><span class="pc-eyebrow">FRIDAY 4 DEC 2026 · 21:44 PKT</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 3. Buttons Matrix (All 5 Kinds × All States) -->
+    <div id="sec-buttons" class="pc-card mb-4">
+      <div class="pc-card-header">
+        <div>
+          <span class="pc-eyebrow d-block">SECTION 6.4</span>
+          <h2 class="pc-section-title pc-heading-underline mb-0">3. Buttons (All Five Kinds &amp; States)</h2>
+        </div>
+        <span class="pc-small pc-text-secondary">Min height 44 px · 10 px radius · 3 px <code>#A5B4FC</code> focus ring · Zero grey buttons</span>
+      </div>
+
+      <div class="pc-table-wrap mb-3">
+        <table class="pc-table">
+          <caption>Static state replicas and interactive buttons for all five Night Scan button classes</caption>
+          <thead>
+            <tr>
+              <th scope="col">Kind &amp; Class</th>
+              <th scope="col">Live Interactive</th>
+              <th scope="col">Hover (<code>.is-hover</code>)</th>
+              <th scope="col">Pressed (<code>.is-pressed</code>)</th>
+              <th scope="col">Focus (<code>.is-focus</code>)</th>
+              <th scope="col">Disabled</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">
+                <div>Primary</div>
+                <code class="pc-small">.btn-pc</code>
+              </th>
+              <td><button type="button" class="btn-pc"><i class="bi bi-check2-circle" aria-hidden="true"></i> Acknowledge</button></td>
+              <td><button type="button" class="btn-pc is-hover">Acknowledge</button></td>
+              <td><button type="button" class="btn-pc is-pressed">Acknowledge</button></td>
+              <td><button type="button" class="btn-pc is-focus">Acknowledge</button></td>
+              <td><button type="button" class="btn-pc" disabled>Acknowledge</button></td>
+            </tr>
+            <tr>
+              <th scope="row">
+                <div>Secondary Tint</div>
+                <code class="pc-small">.btn-pc-tint</code>
+              </th>
+              <td><button type="button" class="btn-pc-tint"><i class="bi bi-download" aria-hidden="true"></i> Export CSV</button></td>
+              <td><button type="button" class="btn-pc-tint is-hover">Export CSV</button></td>
+              <td><button type="button" class="btn-pc-tint is-pressed">Export CSV</button></td>
+              <td><button type="button" class="btn-pc-tint is-focus">Export CSV</button></td>
+              <td><button type="button" class="btn-pc-tint" disabled>Export CSV</button></td>
+            </tr>
+            <tr>
+              <th scope="row">
+                <div>Confirm</div>
+                <code class="pc-small">.btn-pc-confirm</code>
+              </th>
+              <td><button type="button" class="btn-pc-confirm"><i class="bi bi-shield-check" aria-hidden="true"></i> Confirm incident</button></td>
+              <td><button type="button" class="btn-pc-confirm is-hover">Confirm incident</button></td>
+              <td><button type="button" class="btn-pc-confirm is-pressed">Confirm incident</button></td>
+              <td><button type="button" class="btn-pc-confirm is-focus">Confirm incident</button></td>
+              <td><button type="button" class="btn-pc-confirm" disabled>Confirm incident</button></td>
+            </tr>
+            <tr>
+              <th scope="row">
+                <div>Danger</div>
+                <code class="pc-small">.btn-pc-danger</code>
+              </th>
+              <td><button type="button" class="btn-pc-danger"><i class="bi bi-trash3" aria-hidden="true"></i> Revoke agent</button></td>
+              <td><button type="button" class="btn-pc-danger is-hover">Revoke agent</button></td>
+              <td><button type="button" class="btn-pc-danger is-pressed">Revoke agent</button></td>
+              <td><button type="button" class="btn-pc-danger is-focus">Revoke agent</button></td>
+              <td><button type="button" class="btn-pc-danger" disabled>Revoke agent</button></td>
+            </tr>
+            <tr class="pc-swatch-grad">
+              <th scope="row" class="text-white">
+                <div>On Brand Gradient</div>
+                <code class="pc-small text-white">.btn-pc-on</code>
+              </th>
+              <td><button type="button" class="btn-pc-on"><i class="bi bi-play-fill" aria-hidden="true"></i> Open live view</button></td>
+              <td><button type="button" class="btn-pc-on is-hover">Open live view</button></td>
+              <td><button type="button" class="btn-pc-on is-pressed">Open live view</button></td>
+              <td><button type="button" class="btn-pc-on is-focus">Open live view</button></td>
+              <td><button type="button" class="btn-pc-on" disabled>Open live view</button></td>
+            </tr>
+            <tr class="pc-swatch-critical">
+              <th scope="row" class="text-white">
+                <div>On Red Alert Bar</div>
+                <code class="pc-small text-white">.btn-pc-on-danger</code>
+              </th>
+              <td><button type="button" class="btn-pc-on btn-pc-on-danger">Acknowledge</button></td>
+              <td><button type="button" class="btn-pc-on btn-pc-on-danger is-hover">Acknowledge</button></td>
+              <td><button type="button" class="btn-pc-on btn-pc-on-danger is-pressed">Acknowledge</button></td>
+              <td><button type="button" class="btn-pc-on btn-pc-on-danger is-focus">Acknowledge</button></td>
+              <td><button type="button" class="btn-pc-on btn-pc-on-danger" disabled>Acknowledge</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 4. Badges (Threat Level, Incident Status, Device Status) -->
+    <div id="sec-badges" class="pc-card mb-4">
+      <div class="pc-card-header">
+        <div>
+          <span class="pc-eyebrow d-block">SECTION 6.5</span>
+          <h2 class="pc-section-title pc-heading-underline mb-0">4. Badges &amp; Status Chips</h2>
+        </div>
+        <span class="pc-small pc-text-secondary">Never colour alone: always icon/glyph + word + flat colour</span>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-12 col-md-6">
+          <h3 class="h6 fw-bold mb-2">Threat Level Badges (Glyphs: ⬣ ▲ ◆ ●)</h3>
+          <div class="d-flex flex-wrap gap-2 mb-4">
+            <span class="pc-badge pc-badge-critical"><span aria-hidden="true">⬣</span> Critical</span>
+            <span class="pc-badge pc-badge-high"><span aria-hidden="true">▲</span> High</span>
+            <span class="pc-badge pc-badge-medium"><span aria-hidden="true">◆</span> Medium</span>
+            <span class="pc-badge pc-badge-low"><span aria-hidden="true">●</span> Low</span>
+          </div>
+
+          <h3 class="h6 fw-bold mb-2">Incident Status Badges (Section 6.5 &amp; 7.2)</h3>
+          <div class="d-flex flex-wrap gap-2">
+            <span class="pc-badge pc-status-new"><i class="bi bi-bell" aria-hidden="true"></i> New</span>
+            <span class="pc-badge pc-status-acknowledged"><i class="bi bi-check2" aria-hidden="true"></i> Acknowledged by Hina</span>
+            <span class="pc-badge pc-status-investigating"><i class="bi bi-search" aria-hidden="true"></i> Investigating</span>
+            <span class="pc-badge pc-status-confirmed"><i class="bi bi-shield-exclamation" aria-hidden="true"></i> Confirmed</span>
+            <span class="pc-badge pc-status-false_alarm"><i class="bi bi-bell-slash" aria-hidden="true"></i> False alarm</span>
+            <span class="pc-badge pc-status-resolved"><i class="bi bi-check2-all" aria-hidden="true"></i> Resolved</span>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-6">
+          <h3 class="h6 fw-bold mb-2">Device &amp; Camera Badges (Light Surface)</h3>
+          <div class="d-flex flex-wrap gap-2 mb-3">
+            <span class="pc-badge pc-status-online"><span aria-hidden="true">●</span> Online</span>
+            <span class="pc-badge pc-status-offline"><span aria-hidden="true">●</span> Offline since 21:40</span>
+            <span class="pc-badge pc-status-reconnecting"><i class="bi bi-arrow-repeat" aria-hidden="true"></i> Reconnecting</span>
+            <span class="pc-badge pc-status-tampered"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i> Tampered</span>
+            <span class="pc-badge pc-status-disabled"><i class="bi bi-slash-circle" aria-hidden="true"></i> Disabled</span>
+            <span class="pc-chip-ai">AI-generated</span>
+            <span class="pc-chip-live"><span class="pc-pulse-dot" aria-hidden="true"></span> Live</span>
+          </div>
+
+          <h3 class="h6 fw-bold mb-2">Device &amp; Camera Badges (Night Surface)</h3>
+          <div class="pc-card-night pc-night-surface p-3 d-flex flex-wrap gap-2">
+            <span class="pc-badge pc-status-online on-night"><span aria-hidden="true">●</span> Online</span>
+            <span class="pc-badge pc-status-offline on-night"><span aria-hidden="true">●</span> Offline</span>
+            <span class="pc-badge pc-status-reconnecting on-night"><i class="bi bi-arrow-repeat" aria-hidden="true"></i> Reconnecting</span>
+            <span class="pc-badge pc-badge-alert-solid"><span aria-hidden="true">⬣</span> Alert</span>
+            <span class="pc-chip-live pc-chip-live-red"><span class="pc-pulse-dot" aria-hidden="true"></span> LIVE</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. Cards, KPI Tiles & Tables -->
+    <div id="sec-cards" class="pc-card mb-4">
+      <div class="pc-card-header">
+        <div>
+          <span class="pc-eyebrow d-block">SECTION 6.3 &amp; 6.6</span>
+          <h2 class="pc-section-title pc-heading-underline mb-0">5. KPI Tiles, Cards &amp; Responsive Tables</h2>
+        </div>
+      </div>
+
+      <!-- KPI Tiles Preview -->
+      <div class="row g-3 mb-4">
+        <div class="col-6 col-lg-3">
+          <div class="pc-kpi-tile">
+            <div class="pc-kpi-top">
+              <span class="pc-kpi-label">Open incidents</span>
+              <span class="pc-kpi-icon" aria-hidden="true"><i class="bi bi-exclamation-triangle"></i></span>
+            </div>
+            <div class="pc-kpi-value">3</div>
+            <div class="d-flex flex-wrap gap-1">
+              <span class="pc-badge pc-badge-critical"><span aria-hidden="true">⬣</span> 1</span>
+              <span class="pc-badge pc-badge-high"><span aria-hidden="true">▲</span> 1</span>
+              <span class="pc-badge pc-badge-medium"><span aria-hidden="true">◆</span> 1</span>
+            </div>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="pc-kpi-tile">
+            <div class="pc-kpi-top">
+              <span class="pc-kpi-label">Alerts today</span>
+              <span class="pc-kpi-icon" aria-hidden="true"><i class="bi bi-bell"></i></span>
+            </div>
+            <div class="pc-kpi-value">14</div>
+            <div class="pc-small pc-text-secondary">incl. 1 critical, 1 high</div>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="pc-kpi-tile">
+            <div class="pc-kpi-top">
+              <span class="pc-kpi-label">Cameras online</span>
+              <span class="pc-kpi-icon" aria-hidden="true"><i class="bi bi-camera-video"></i></span>
+            </div>
+            <div class="pc-kpi-value">3 / 3</div>
+            <div class="pc-small text-success fw-semibold">Agent online · 38% CPU</div>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="pc-kpi-tile">
+            <div class="pc-kpi-top">
+              <span class="pc-kpi-label">Time to acknowledge</span>
+              <span class="pc-kpi-icon" aria-hidden="true"><i class="bi bi-clock"></i></span>
+            </div>
+            <div class="pc-kpi-value">48 s</div>
+            <div class="pc-small pc-text-secondary">Median, last 7 days</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Responsive Table (Stacks into cards at <768px) -->
+      <h3 class="h6 fw-bold mb-2">Responsive Data Table (Stacks on 360 px Phone Viewport)</h3>
+      <div class="pc-table-wrap">
+        <table class="pc-table pc-table-stack">
+          <caption>Sample open incidents at Saddar branch</caption>
+          <thead>
+            <tr>
+              <th scope="col">Incident</th>
+              <th scope="col">Level</th>
+              <th scope="col">Event</th>
+              <th scope="col">Camera</th>
+              <th scope="col">Time</th>
+              <th scope="col">Status</th>
+              <th scope="col">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Incident"><a href="incidents/incident_detail.html" class="fw-bold text-decoration-none">INC-0042</a></td>
+              <td data-label="Level"><span class="pc-badge pc-badge-critical"><span aria-hidden="true">⬣</span> Critical</span></td>
+              <td data-label="Event">Possible robbery</td>
+              <td data-label="Camera">Cash counter</td>
+              <td data-label="Time" class="pc-tabular">21:42:07</td>
+              <td data-label="Status"><span class="pc-badge pc-status-new"><i class="bi bi-bell" aria-hidden="true"></i> New</span></td>
+              <td data-label="Action"><a href="incidents/incident_detail.html" class="btn-pc">Open</a></td>
+            </tr>
+            <tr>
+              <td data-label="Incident"><a href="incidents/incident_detail.html" class="fw-bold text-decoration-none">INC-0041</a></td>
+              <td data-label="Level"><span class="pc-badge pc-badge-high"><span aria-hidden="true">▲</span> High</span></td>
+              <td data-label="Event">Weapon detected (knife)</td>
+              <td data-label="Camera">Entrance</td>
+              <td data-label="Time" class="pc-tabular">19:05:41</td>
+              <td data-label="Status"><span class="pc-badge pc-status-investigating"><i class="bi bi-search" aria-hidden="true"></i> Investigating · Ali</span></td>
+              <td data-label="Action"><a href="incidents/incident_detail.html" class="btn-pc-tint">Open</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 6. Forms & Validation -->
+    <div id="sec-forms" class="pc-card mb-4">
+      <div class="pc-card-header">
+        <div>
+          <span class="pc-eyebrow d-block">SECTION 9.9</span>
+          <h2 class="pc-section-title pc-heading-underline mb-0">6. Forms, Inputs &amp; Blur/Submit Validation</h2>
+        </div>
+        <span class="pc-small pc-text-secondary">Visible labels · <code>aria-describedby</code> hints &amp; errors · Never colour alone</span>
+      </div>
+
+      <form id="sg-demo-form" novalidate>
+        <div class="row g-4">
+          <div class="col-12 col-md-6">
+            <div class="pc-field-group">
+              <label for="sg-site-name" class="pc-label">Site name <span class="text-danger" aria-hidden="true">*</span></label>
+              <span id="sg-site-hint" class="pc-field-hint">Unique within your organisation (max 80 characters).</span>
+              <input
+                type="text"
+                id="sg-site-name"
+                name="site_name"
+                class="form-control pc-input"
+                value="Saddar branch"
+                required
+                maxlength="80"
+                aria-describedby="sg-site-hint sg-site-error">
+              <div id="sg-site-error" class="pc-field-error" hidden>
+                <i class="bi bi-exclamation-circle-fill" aria-hidden="true"></i>
+                <span>Please enter a site name.</span>
+              </div>
+            </div>
+
+            <div class="pc-field-group">
+              <label for="sg-camera-ip" class="pc-label">Recorder IP address <span class="text-danger" aria-hidden="true">*</span></label>
+              <span id="sg-ip-hint" class="pc-field-hint">Example: 192.168.1.64 on the local shop network.</span>
+              <input
+                type="text"
+                id="sg-camera-ip"
+                name="camera_ip"
+                class="form-control pc-input is-invalid"
+                value="192.168.1.64"
+                autocorrect="off"
+                autocapitalize="off"
+                spellcheck="false"
+                aria-invalid="true"
+                aria-describedby="sg-ip-hint sg-ip-error"
+                required>
+              <div id="sg-ip-error" class="pc-field-error">
+                <i class="bi bi-exclamation-octagon-fill" aria-hidden="true"></i>
+                <span>The agent can't reach 192.168.1.64. Is the camera on the same network as the agent PC?</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-md-6">
+            <div class="pc-field-group">
+              <label for="sg-brand-preset" class="pc-label">Camera brand preset</label>
+              <select id="sg-brand-preset" name="brand_preset" class="form-select pc-input">
+                <option value="hikvision" selected>Hikvision DVR / NVR (rtsp://host:554/Streams/Channels/202)</option>
+                <option value="dahua">Dahua Recorder</option>
+                <option value="tapo">TP-Link Tapo IP Camera</option>
+                <option value="generic">Generic RTSP URL</option>
+              </select>
+            </div>
+
+            <div class="pc-field-group">
+              <label for="sg-sensitivity" class="pc-label d-flex justify-content-between">
+                <span>Weapon detector sensitivity</span>
+                <span id="sg-sensitivity-val" class="pc-tabular pc-text-secondary">0.55 (Default)</span>
+              </label>
+              <input
+                type="range"
+                id="sg-sensitivity"
+                name="sensitivity"
+                class="form-range pc-range"
+                min="0.40"
+                max="0.80"
+                step="0.05"
+                value="0.55">
+            </div>
+
+            <div class="form-check form-switch mb-3">
+              <input class="form-check-input" type="checkbox" role="switch" id="sg-armed-switch" checked>
+              <label class="form-check-label fw-medium" for="sg-armed-switch">Run intrusion detector when site is armed (22:30 to 10:30)</label>
+            </div>
+
+            <div class="d-flex flex-wrap gap-2">
+              <button type="submit" class="btn-pc">Validate &amp; Save</button>
+              <button type="reset" class="btn-pc-tint">Reset Form</button>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <!-- 7. Alert Bar, Tabs, Empty State & Skeletons -->
+    <div id="sec-feedback" class="pc-card mb-4">
+      <div class="pc-card-header">
+        <div>
+          <span class="pc-eyebrow d-block">SECTION 6.6 &amp; 8.7</span>
+          <h2 class="pc-section-title pc-heading-underline mb-0">7. Alert Bar, Tabs, Modals, Empty State &amp; Skeletons</h2>
+        </div>
+      </div>
+
+      <!-- Live Alert Bar Preview -->
+      <h3 class="h6 fw-bold mb-2">Critical Alert Bar (Click Acknowledge to Toggle State)</h3>
+      <div id="sg-alert-bar" class="pc-alert-bar rounded-3 mb-4" role="alert" aria-live="assertive">
+        <div class="d-flex flex-wrap align-items-center gap-2">
+          <span class="pc-alert-bar-pill" id="sg-alert-pill"><span aria-hidden="true">⬣</span> CRITICAL</span>
+          <span class="fw-bold" id="sg-alert-text">Possible robbery · Cash counter · 21:42:07</span>
+          <span class="pc-small opacity-75 pc-tabular" id="sg-alert-meta">INC-0042 · Saddar branch · escalates in 2:41</span>
+        </div>
+        <div class="pc-alert-bar-actions d-flex gap-2">
+          <a href="incidents/incident_detail.html" class="btn-pc-on-ghost">Open</a>
+          <button type="button" class="btn-pc-on btn-pc-on-danger" id="sg-ack-btn">Acknowledge</button>
+        </div>
+      </div>
+
+      <!-- Tabs Preview -->
+      <h3 class="h6 fw-bold mb-2">Accessible Underline Tabs</h3>
+      <div class="pc-tabs" role="tablist" aria-label="Sample camera tabs">
+        <button type="button" class="pc-tab-btn active" role="tab" aria-selected="true" aria-controls="sg-tab-1" id="sg-tab-btn-1">
+          <i class="bi bi-bounding-box" aria-hidden="true"></i> Zones
+        </button>
+        <button type="button" class="pc-tab-btn" role="tab" aria-selected="false" aria-controls="sg-tab-2" id="sg-tab-btn-2" tabindex="-1">
+          <i class="bi bi-sliders" aria-hidden="true"></i> Detectors
+        </button>
+        <button type="button" class="pc-tab-btn" role="tab" aria-selected="false" aria-controls="sg-tab-3" id="sg-tab-btn-3" tabindex="-1">
+          <i class="bi bi-heart-pulse" aria-hidden="true"></i> Health (24h)
+        </button>
+      </div>
+
+      <div id="sg-tab-1" role="tabpanel" aria-labelledby="sg-tab-btn-1" class="p-3 border rounded-3 mb-4 bg-light">
+        <strong>Zones Tab Panel:</strong> Polygon coordinates are stored as normalised fractions <code>0–1</code> and validated against self-intersecting edges.
+      </div>
+      <div id="sg-tab-2" role="tabpanel" aria-labelledby="sg-tab-btn-2" class="p-3 border rounded-3 mb-4 bg-light" hidden>
+        <strong>Detectors Tab Panel:</strong> Configure Always / When armed / When disarmed modes and sensitivity bounds per camera.
+      </div>
+      <div id="sg-tab-3" role="tabpanel" aria-labelledby="sg-tab-btn-3" class="p-3 border rounded-3 mb-4 bg-light" hidden>
+        <strong>Health Tab Panel:</strong> 24-hour uptime bar with online, reconnecting, and offline timestamps.
+      </div>
+
+      <!-- Empty State & Loading Skeletons Side-by-Side -->
+      <div class="row g-4">
+        <div class="col-12 col-md-6">
+          <h3 class="h6 fw-bold mb-2">Empty State (New Organisation Onboarding)</h3>
+          <div class="border rounded-4 bg-white">
+            <div class="pc-empty-state">
+              <div class="pc-empty-icon" aria-hidden="true">
+                <i class="bi bi-shield-check"></i>
+              </div>
+              <h4 class="h6 fw-bold mb-2">Welcome to Perceptra</h4>
+              <p class="pc-small pc-text-secondary mb-3">
+                Welcome to Perceptra. Four steps to your first alert: create a site, connect a camera (webcam or agent), draw zones, check your alert email.
+              </p>
+              <a href="sites/site_new.html" class="btn-pc">Create your first site</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-6">
+          <h3 class="h6 fw-bold mb-2">Loading Skeletons (<code>.pc-skeleton</code>)</h3>
+          <div class="pc-card">
+            <span class="pc-skeleton pc-skeleton-title"></span>
+            <span class="pc-skeleton pc-skeleton-line"></span>
+            <span class="pc-skeleton pc-skeleton-line pc-w-75"></span>
+            <div class="row g-2 mt-2">
+              <div class="col-6"><span class="pc-skeleton pc-skeleton-box"></span></div>
+              <div class="col-6"><span class="pc-skeleton pc-skeleton-box"></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Native Modal Dialog Demo -->
+  <dialog id="sg-sample-dialog" class="pc-dialog" aria-labelledby="sg-dialog-title">
+    <div class="pc-dialog-header">
+      <h2 id="sg-dialog-title" class="pc-section-title mb-0">Generate Agent Pairing Code</h2>
+      <button type="button" class="btn-pc-tint" id="sg-dialog-close-top" aria-label="Close dialog">
+        <i class="bi bi-x-lg" aria-hidden="true"></i>
+      </button>
+    </div>
+    <div class="pc-dialog-body">
+      <p class="mb-3">
+        Enter this code in the Perceptra Agent on the shop PC within 15 minutes:
+        <strong class="pc-mono-hash fs-5 text-dark">K7Q4-M2XD</strong>. It works once.
+      </p>
+      <div class="p-3 rounded-3 bg-light border d-flex align-items-center justify-content-between">
+        <code class="fs-5 fw-bold text-dark pc-tabular">K7Q4-M2XD</code>
+        <span class="pc-badge pc-status-investigating"><i class="bi bi-hourglass-split" aria-hidden="true"></i> Expires in 14:52</span>
+      </div>
+    </div>
+    <div class="pc-dialog-footer">
+      <button type="button" class="btn-pc-tint" id="sg-dialog-close-btn">Close</button>
+      <button type="button" class="btn-pc" id="sg-dialog-copy-btn"><i class="bi bi-clipboard" aria-hidden="true"></i> Copy code</button>
+    </div>
+  </dialog>
+
+  <!-- Toast Container -->
+  <div id="sg-toast-stack" class="pc-toast-stack" aria-live="polite"></div>
+
+  <script src="../static/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script type="module" src="../static/js/pages/styleguide.js"></script>
+</body>
+</html>
