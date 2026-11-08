@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Grid · Perceptra</title>
+  <link rel="stylesheet" href="../../static/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="../../static/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../../static/css/perceptra.css">
+</head>
+<body data-page="live-grid" data-root="../../" data-nav="cameras">
+  <a href="#main-content" class="pc-skip-link">Skip to main content</a>
+
+  <div data-include="../../templates/partials/alert_bar.html"></div>
+
+  <div class="pc-shell">
+    <div data-include="../../templates/partials/sidebar.html"></div>
+
+    <div class="pc-main">
+      <div data-include="../../templates/partials/topbar.html"></div>
+
+      <main id="main-content" class="pc-content" tabindex="-1">
+        <!-- Header & Controls -->
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3">
+          <div>
+            <nav aria-label="Breadcrumb" class="small text-secondary mb-1">
+              <a href="camera_wall.html" class="text-secondary text-decoration-none">Cameras</a>
+              <span class="mx-1">/</span>
+              <span class="text-body fw-medium">Live Grid</span>
+            </nav>
+            <div class="d-flex align-items-center gap-2">
+              <h1 class="mb-0">Multi-Camera Live Grid</h1>
+              <span id="streamQuotaBadge" class="pc-badge pc-badge--armed">
+                <span class="pc-pulsing-dot" aria-hidden="true"></span>
+                <span id="streamQuotaText">2 / 4 streams active</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="d-flex flex-wrap align-items-center gap-2">
+            <!-- Plan Limit Simulator -->
+            <div class="d-flex align-items-center gap-1 bg-body-tertiary border rounded-2 px-2 py-1">
+              <label for="planLimitSelect" class="small text-secondary mb-0">Plan limit:</label>
+              <select id="planLimitSelect" class="form-select form-select-sm border-0 bg-transparent py-0 fw-semibold" style="width: auto;">
+                <option value="2" selected>Starter (2 streams)</option>
+                <option value="4">Business (4 streams)</option>
+              </select>
+            </div>
+
+            <!-- Grid Layout -->
+            <div class="btn-group btn-group-sm" role="group" aria-label="Grid layout">
+              <button type="button" class="pc-btn pc-btn--ghost pc-btn--sm is-active" data-grid-layout="2x2" aria-pressed="true">
+                <i class="bi bi-grid" aria-hidden="true"></i> 2×2
+              </button>
+              <button type="button" class="pc-btn pc-btn--ghost pc-btn--sm" data-grid-layout="3x3" aria-pressed="false">
+                <i class="bi bi-grid-3x3-gap" aria-hidden="true"></i> 3×3
+              </button>
+            </div>
+
+            <a href="camera_wall.html" class="pc-btn pc-btn--secondary pc-btn--sm text-decoration-none">
+              <i class="bi bi-camera-video" aria-hidden="true"></i> Snapshot Wall
+            </a>
+          </div>
+        </div>
+
+        <!-- Viewer Role Restriction Notice -->
+        <div id="viewerRestrictBanner" class="pc-card p-4 mb-4 border-warning d-none" role="region" aria-label="Role restriction">
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+            <div class="d-flex align-items-start gap-3">
+              <i class="bi bi-lock-fill text-warning fs-3" aria-hidden="true"></i>
+              <div>
+                <h2 class="h3 mb-1">Live streaming requires Operator or Owner access</h2>
+                <p class="small text-secondary mb-0">
+                  Your current role (<strong>Viewer</strong>) can inspect 30-second snapshots on the Camera Wall, but cannot open continuous live streams.
+                </p>
+              </div>
+            </div>
+            <a href="camera_wall.html" class="pc-btn pc-btn--primary pc-btn--sm text-decoration-none">
+              Return to Snapshot Wall
+            </a>
+          </div>
+        </div>
+
+        <!-- Camera Picker Strip -->
+        <section class="pc-card p-3 mb-3" aria-label="Select cameras for live grid">
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+            <div class="small fw-semibold">
+              <i class="bi bi-check2-square text-primary me-1" aria-hidden="true"></i>
+              Select cameras to include in the grid:
+            </div>
+            <div class="d-flex flex-wrap gap-2">
+              <button type="button" id="selectAllOnlineBtn" class="pc-btn pc-btn--ghost pc-btn--sm py-0 px-2">
+                Select all online
+              </button>
+              <button type="button" id="stopAllStreamsBtn" class="pc-btn pc-btn--ghost pc-btn--sm py-0 px-2">
+                Stop all streams
+              </button>
+            </div>
+          </div>
+          <div id="cameraPickerChips" class="d-flex flex-wrap gap-2"></div>
+        </section>
+
+        <!-- Night Surface Live Stream Grid -->
+        <section class="pc-night-surface" aria-label="Multi-camera live streams">
+          <div id="liveGridContainer" class="pc-camera-grid" data-cols="2"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div data-include="../../templates/partials/bottom_nav.html"></div>
+  <div data-include="../../templates/partials/dev_toolbar.html"></div>
+
+  <script type="module" src="../../static/js/app.js"></script>
+  <script type="module" src="../../static/js/pages/live-grid.js"></script>
+</body>
+</html>
