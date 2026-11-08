@@ -1,0 +1,167 @@
+/**
+ * Perceptra Phase 1 — Safe DOM Template Cloner, Field Binder & Badge Builders (F-05)
+ * Zero innerHTML for user/mock strings: uses <template> cloning and textContent.
+ */
+
+const THREAT_META = {
+  critical: { glyph: '⬣', label: 'Critical', cls: 'pc-threat-critical' },
+  high: { glyph: '▲', label: 'High', cls: 'pc-threat-high' },
+  medium: { glyph: '◆', label: 'Medium', cls: 'pc-threat-medium' },
+  low: { glyph: '●', label: 'Low', cls: 'pc-threat-low' }
+};
+
+const STATUS_META = {
+  new: { icon: 'bi-bell-fill', label: 'New', cls: 'pc-status-new' },
+  acknowledged: { icon: 'bi-check-lg', label: 'Acknowledged', cls: 'pc-status-acknowledged' },
+  investigating: { icon: 'bi-search', label: 'Investigating', cls: 'pc-status-investigating' },
+  confirmed: { icon: 'bi-shield-fill-exclamation', label: 'Confirmed', cls: 'pc-status-confirmed' },
+  false_alarm: { icon: 'bi-bell-slash', label: 'False alarm', cls: 'pc-status-false-alarm' },
+  resolved: { icon: 'bi-check2-all', label: 'Resolved', cls: 'pc-status-resolved' }
+};
+
+/**
+ * Resolve a dot-separated path (e.g., "org.name") on an object.
+ * @param {object} obj
+ * @param {string} path
+ * @returns {*}
+ */
+export function getByPath(obj, path) {
+  if (!obj || !path) return undefined;
+  return path.split('.').reduce((acc, key) => (acc != null ? acc[key] : undefined), obj);
+}
+
+/**
+ * Populate [data-field="..."] elements inside rootEl with textContent.
+ * @param {ParentNode} rootEl
+ * @param {object} data
+ */
+export function bindFields(rootEl, data) {
+  if (!rootEl || !data) return;
+  rootEl.querySelectorAll('[data-field]').forEach((el) => {
+    const key = el.getAttribute('data-field');
+    const val = getByPath(data, key);
+    if (val !== undefined && val !== null) {
+      el.textContent = String(val);
+    }
+  });
+}
+
+/**
+ * Clone a <template> for each item in items, bind [data-field], and run customizeFn(fragment, item, index).
+ * @param {Element} containerEl
+ * @param {HTMLTemplateElement} templateEl
+ * @param {Array<any>} items
+ * @param {(frag: DocumentFragment, item: any, idx: number) => void} [customizeFn]
+ */
+export function renderList(containerEl, templateEl, items, customizeFn) {
+  if (!containerEl || !templateEl) return;
+  const fragment = document.createDocumentFragment();
+
+  (items || []).forEach((item, index) => {
+    const clone = templateEl.content.cloneNode(true);
+    bindFields(clone, item);
+    if (typeof customizeFn === 'function') {
+      customizeFn(clone, item, index);
+    }
+    fragment.appendChild(clone);
+  });
+
+  containerEl.replaceChildren(fragment);
+}
+
+/**
+ * Build a flat semantic Threat Level badge (<span class="pc-badge ...">) with glyph + text.
+ * @param {'critical'|'high'|'medium'|'low'} level
+ * @returns {HTMLSpanElement}
+ */
+export function createThreatBadge(level) {
+  const key = String(level || 'low').toLowerCase();
+  const meta = THREAT_META[key] || THREAT_META.low;
+
+  const badge = document.createElement('span');
+  badge.className = `pc-badge ${meta.cls}`;
+
+  const glyph = document.createElement('span');
+  glyph.setAttribute('aria-hidden', 'true');
+  glyph.textContent = meta.glyph;
+
+  const text = document.createElement('span');
+  text.textContent = meta.label;
+
+  badge.append(glyph, ' ', text);
+  return badge;
+}
+
+/**
+ * Build an Incident Lifecycle Status badge (<span class="pc-badge ...">) with icon + text.
+ * @param {string} status
+ * @param {string} [actor]
+ * @returns {HTMLSpanElement}
+ */
+export function createStatusBadge(status, actor) {
+  const key = String(status || 'new').toLowerCase();
+  const meta = STATUS_META[key] || STATUS_META.new;
+
+  const badge = document.createElement('span');
+  badge.className = `pc-badge ${meta.cls}`;
+
+  const icon = document.createElement('i');
+  icon.className = `bi ${meta.icon}`;
+  icon.setAttribute('aria-hidden', 'true');
+
+  const text = document.createElement('span');
+  if (key === 'acknowledged' && actor) {
+    const firstName = String(actor).split(' ')[0];
+    text.textContent = `Acknowledged by ${firstName}`;
+  } else if (key === 'investigating' && actor && actor !== 'Unassigned') {
+    const firstName = String(actor).split(' ')[0];
+    text.textContent = `Investigating · ${firstName}`;
+  } else {
+    text.textContent = meta.label;
+  }
+
+  badge.append(icon, ' ', text);
+  return badge;
+}
+
+/**
+ * Build an Online / Offline / Reconnecting device badge.
+ * @param {'online'|'offline'|'reconnecting'|'tampered'|'disabled'} status
+ * @param {boolean} [nightSurface=false]
+ * @param {string} [customLabel]
+ * @returns {HTMLSpanElement}
+ */
+export function createDeviceBadge(status, nightSurface = false, customLabel = '') {
+  const key = String(status || 'online').toLowerCase();
+  const badge = document.createElement('span');
+
+  let glyphChar = '●';
+  let label = customLabel || 'Online';
+  let cls = nightSurface ? 'pc-device-night-online' : 'pc-device-online';
+
+  if (key === 'offline') {
+    glyphChar = '○';
+    label = customLabel || 'Offline';
+    cls = nightSurface ? 'pc-device-night-offline' : 'pc-device-offline';
+  } else if (key === 'reconnecting' || key === 'tampered') {
+    glyphChar = '◐';
+    label = customLabel || (key === 'tampered' ? 'Tampered' : 'Reconnecting');
+    cls = 'pc-device-reconnecting';
+  } else if (key === 'disabled') {
+    glyphChar = '—';
+    label = customLabel || 'Disabled';
+    cls = 'pc-device-disabled';
+  }
+
+  badge.className = `pc-badge ${cls}`;
+
+  const glyph = document.createElement('span');
+  glyph.setAttribute('aria-hidden', 'true');
+  glyph.textContent = glyphChar;
+
+  const text = document.createElement('span');
+  text.textContent = label;
+
+  badge.append(glyph, ' ', text);
+  return badge;
+}
