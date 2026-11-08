@@ -1,0 +1,102 @@
+<aside class="pc-sidebar" aria-label="Platform administration sidebar">
+  <div>
+    <!-- Brand Mark & Wordmark -->
+    <a data-href="templates/ops/platform.html" href="#" class="pc-brand">
+      <span class="pc-brand-mark" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/>
+          <circle cx="12" cy="11" r="3"/>
+        </svg>
+      </span>
+      <span>
+        <span class="pc-brand-name d-block">Perceptra</span>
+        <span class="pc-brand-tagline">Platform Ops</span>
+      </span>
+    </a>
+
+    <!-- Platform Administration Header Badge (replaces branch switcher per Sec 6.6) -->
+    <div class="pc-branch-switcher mb-3">
+      <span class="d-block pc-small text-white-50">Environment</span>
+      <span class="fw-semibold d-flex align-items-center gap-2 text-info">
+        <i class="bi bi-cpu-fill" aria-hidden="true"></i>
+        <span>Platform administration</span>
+      </span>
+    </div>
+
+    <!-- Platform Administration Navigation -->
+    <nav aria-label="Platform administration">
+      <ul class="pc-nav-list" role="list">
+        <li>
+          <a class="pc-nav-link" data-nav-item="platform" data-href="templates/ops/platform.html" href="#">
+            <span class="d-inline-flex align-items-center gap-2">
+              <i class="bi bi-speedometer2" aria-hidden="true"></i>
+              <span>Platform</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="pc-nav-link" data-nav-item="model-lab" data-href="templates/ops/model_lab.html" href="#">
+            <span class="d-inline-flex align-items-center gap-2">
+              <i class="bi bi-boxes" aria-hidden="true"></i>
+              <span>Model Lab</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="pc-nav-link" data-nav-item="labelling" data-href="templates/ops/labelling.html" href="#">
+            <span class="d-inline-flex align-items-center gap-2">
+              <i class="bi bi-tags" aria-hidden="true"></i>
+              <span>Labelling</span>
+            </span>
+            <span class="pc-nav-count" aria-label="14 clips queued">14</span>
+          </a>
+        </li>
+        <li>
+          <a class="pc-nav-link" data-nav-item="organisations" data-href="templates/ops/platform.html#orgs-section" href="#">
+            <span class="d-inline-flex align-items-center gap-2">
+              <i class="bi bi-buildings" aria-hidden="true"></i>
+              <span>Organisations</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="pc-nav-link" data-nav-item="ai-usage" data-href="templates/ops/ai_usage.html" href="#">
+            <span class="d-inline-flex align-items-center gap-2">
+              <i class="bi bi-stars" aria-hidden="true"></i>
+              <span>AI usage</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="pc-nav-link" data-nav-item="health" data-href="templates/ops/platform.html#health-section" href="#">
+            <span class="d-inline-flex align-items-center gap-2">
+              <i class="bi bi-heart-pulse" aria-hidden="true"></i>
+              <span>Health</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="pc-nav-link" data-nav-item="django-admin" data-href="templates/ops/django_admin.html" href="#">
+            <span class="d-inline-flex align-items-center gap-2">
+              <i class="bi bi-terminal" aria-hidden="true"></i>
+              <span>Django admin</span>
+            </span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+
+  <!-- Ops Footer Card -->
+  <div class="pc-plan-card">
+    <div class="d-flex align-items-center justify-content-between mb-2">
+      <span class="fw-bold pc-small text-white">Inference Cluster</span>
+      <span class="pc-badge pc-device-night-online">● 99.94%</span>
+    </div>
+    <p class="pc-small text-white-50 mb-3">Active action model: <code>1.0.0 BiGRU</code> · Shadow: <code>2.0.0-rc1</code></p>
+    <a data-href="templates/monitoring/dashboard.html" href="#" class="btn-pc-on w-100">
+      <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+      <span>Tenant dashboard</span>
+    </a>
+  </div>
+</aside>
