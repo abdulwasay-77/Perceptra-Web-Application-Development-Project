@@ -169,6 +169,8 @@
 
 html {
   font-size: 16px;
+  max-width: 100%;
+  overflow-x: hidden;
   scroll-behavior: smooth;
   @media (prefers-reduced-motion: reduce) {
     scroll-behavior: auto;
@@ -182,6 +184,8 @@ body {
   font-size: 0.9375rem; /* 15px */
   line-height: 1.5;
   margin: 0;
+  max-width: 100%;
+  overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -863,6 +867,19 @@ small {
 
 .pc-welcome-banner p {
   color: var(--pc-on-gradient);
+}
+
+.pc-welcome-banner code,
+.pc-card-night code {
+  color: var(--pc-on-gradient-eyebrow);
+  background-color: rgba(255, 255, 255, 0.14);
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+
+.pc-swatch + .fw-semibold + code {
+  display: block;
+  overflow-wrap: anywhere;
 }
 
 .pc-welcome-radar {
