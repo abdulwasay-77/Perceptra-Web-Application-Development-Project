@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Browser Webcam Broadcast — Perceptra</title>
+  <link rel="icon" href="../../static/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../static/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="../../static/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../../static/css/perceptra.css">
+</head>
+<body data-root="../.." data-layout="app" data-nav="cameras" data-perm="site.manage">
+  <a class="pc-skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="pc-shell">
+    <!-- Night Scan Sidebar Partial -->
+    <div data-include="partials/sidebar.html"></div>
+
+    <div class="pc-main">
+      <!-- Topbar Partial -->
+      <div data-include="partials/topbar.html"></div>
+
+      <!-- Sticky Critical Alert Bar Partial -->
+      <div data-include="partials/alert_bar.html"></div>
+
+      <!-- Main Webcam Broadcast Content -->
+      <main id="main-content" class="pc-content" tabindex="-1">
+        <!-- Page Header -->
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3">
+          <div>
+            <nav aria-label="Breadcrumb" class="pc-small mb-1">
+              <a href="../monitoring/camera_wall.html" class="text-decoration-none pc-text-secondary">Cameras</a>
+              <span class="mx-1 pc-text-muted">/</span>
+              <a href="../sites/camera_detail.html?id=cam-5" class="text-decoration-none pc-text-secondary">Counter webcam</a>
+              <span class="mx-1 pc-text-muted">/</span>
+              <span class="fw-semibold text-dark">Browser Broadcast</span>
+            </nav>
+            <div class="d-flex flex-wrap align-items-center gap-2">
+              <h1 class="pc-page-title mb-0">Counter webcam (Browser Mode)</h1>
+              <span class="pc-badge pc-device-online" id="wb-status-badge">
+                <span class="pc-pulsing-dot me-1" id="wb-pulsing-dot" aria-hidden="true"></span>
+                <span id="wb-status-text" class="pc-tabular">Sending · 8 fps</span>
+              </span>
+              <span class="pc-badge pc-status-investigating">
+                <i class="bi bi-webcam me-1" aria-hidden="true"></i>
+                <span>Browser webcam</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Interactive State Simulator Pills -->
+          <div class="d-flex flex-wrap align-items-center gap-1" role="group" aria-label="Simulate webcam state">
+            <span class="pc-small pc-text-secondary me-1">Simulate state:</span>
+            <button type="button" class="btn-pc py-1 px-3 pc-small" data-sim-webcam="sending">
+              Sending · 8 fps
+            </button>
+            <button type="button" class="btn-pc-tint py-1 px-3 pc-small" data-sim-webcam="https">
+              HTTPS Warning
+            </button>
+            <button type="button" class="btn-pc-tint py-1 px-3 pc-small" data-sim-webcam="denied">
+              Permission Denied
+            </button>
+            <button type="button" class="btn-pc-tint py-1 px-3 pc-small" data-sim-webcam="limit">
+              Webcam Limit
+            </button>
+          </div>
+        </div>
+
+        <!-- Keep-Tab-Open Notice (Exact copy from Section 8.3 #20) -->
+        <div class="pc-card mb-3 py-3 border-primary border-opacity-25 bg-light">
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+            <div class="d-flex align-items-center gap-2 pc-small">
+              <i class="bi bi-info-circle-fill text-primary fs-5" aria-hidden="true"></i>
+              <div>
+                <strong class="text-dark">Keep this tab open while the camera should be watched.</strong>
+                <span class="pc-text-secondary ms-1">
+                  Nothing is uploaded in Phase 1. Capture stops automatically when Stopped or when this tab stays hidden for more than 5 minutes.
+                </span>
+              </div>
+            </div>
+            <span class="pc-badge pc-status-investigating pc-tabular">Phase 1 Local Preview</span>
+          </div>
+        </div>
+
+        <!-- 1. HTTPS Required State Banner (Exact copy from Section 7.3) -->
+        <section id="wb-https-banner" class="pc-state-banner is-expired mb-3" role="alert" hidden>
+          <div class="d-flex align-items-center gap-3">
+            <span class="pc-badge pc-threat-critical">⬣ HTTPS REQUIRED</span>
+            <div>
+              <strong class="d-block">Your browser only allows camera access on secure pages. Open Perceptra over HTTPS, or on this computer at localhost.</strong>
+              <span class="pc-small pc-text-secondary">Browser security policies block <code>navigator.mediaDevices.getUserMedia</code> on plain HTTP origins.</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Permission Denied State Banner (Exact copy from Section 7.3) -->
+        <section id="wb-denied-banner" class="pc-state-banner is-trial mb-3" role="alert" hidden>
+          <div class="d-flex align-items-center gap-3">
+            <span class="pc-badge pc-threat-high">▲ PERMISSION DENIED</span>
+            <div>
+              <strong class="d-block">Perceptra can't see your camera. Allow camera access in the browser's address bar, then try again.</strong>
+              <span class="pc-small pc-text-secondary">Click the camera or lock icon beside the URL bar to grant access to this tab.</span>
+            </div>
+          </div>
+          <button type="button" class="btn-pc" id="wb-retry-perm-btn">
+            <i class="bi bi-arrow-clockwise" aria-hidden="true"></i>
+            <span>Try again</span>
+          </button>
+        </section>
+
+        <!-- 3. Webcam Limit Reached State Banner (Exact copy from Section 7.3) -->
+        <section id="wb-limit-banner" class="pc-state-banner is-trial mb-3" role="alert" hidden>
+          <div class="d-flex align-items-center gap-3">
+            <span class="pc-badge pc-threat-medium">◆ WEBCAM LIMIT</span>
+            <div>
+              <strong class="d-block">Your plan allows 1 browser webcam. Upgrade to add more.</strong>
+              <span class="pc-small pc-text-secondary">Business allows 2 browser webcams across your branches.</span>
+            </div>
+          </div>
+          <a href="../settings/billing.html" class="btn-pc">Upgrade plan</a>
+        </section>
+
+        <!-- 4. Hidden Tab Auto-Stop Banner -->
+        <section id="wb-hidden-banner" class="pc-state-banner mb-3" role="status" hidden>
+          <div class="d-flex align-items-center gap-3">
+            <span class="pc-badge pc-threat-low">● AUTO-PAUSED</span>
+            <div>
+              <strong class="d-block">Webcam broadcast stopped automatically after 5 minutes in a hidden tab.</strong>
+              <span class="pc-small pc-text-secondary">All camera tracks were released to save battery and bandwidth.</span>
+            </div>
+          </div>
+          <button type="button" class="btn-pc" id="wb-resume-hidden-btn">Resume broadcast</button>
+        </section>
+
+        <div class="row g-4">
+          <!-- Left 8 cols: Dark Camera Viewport & Controls -->
+          <div class="col-12 col-xl-8">
+            <section class="pc-card pc-card-night" aria-labelledby="wb-viewport-heading">
+              <h2 id="wb-viewport-heading" class="visually-hidden">Live browser webcam preview</h2>
+
+              <div class="pc-camera-tile position-relative mb-3" style="aspect-ratio: 16 / 9;">
+                <!-- Real HTML5 Video Element for getUserMedia -->
+                <video id="wb-video-el" class="w-100 h-100 object-fit-cover" playsinline muted hidden></video>
+
+                <!-- Synthetic Canvas Fallback when no physical webcam is attached -->
+                <canvas
+                  id="wb-fallback-canvas"
+                  class="pc-camera-canvas"
+                  width="640"
+                  height="360"
+                  role="img"
+                  aria-label="Counter webcam live preview"></canvas>
+
+                <!-- Top Overlay -->
+                <div class="pc-camera-overlay-top">
+                  <div class="d-flex flex-wrap align-items-center gap-2">
+                    <span class="pc-badge pc-device-night-online" id="wb-hud-badge">
+                      <span class="pc-pulsing-dot me-1" aria-hidden="true"></span>
+                      <span id="wb-hud-status">Sending · 8 fps</span>
+                    </span>
+                    <span class="pc-badge pc-status-investigating" id="wb-hud-source">
+                      Synthetic counter webcam (640×360)
+                    </span>
+                  </div>
+                  <span class="pc-badge pc-device-night-online pc-tabular">640×360 · 8 fps</span>
+                </div>
+
+                <!-- Blocked / Stopped Overlay -->
+                <div
+                  id="wb-blocked-overlay"
+                  class="position-absolute top-0 start-0 w-100 h-100 d-none flex-column align-items-center justify-content-center text-center p-4"
+                  style="background: rgba(11, 16, 32, 0.92); backdrop-filter: blur(6px); z-index: 5;">
+                  <i id="wb-blocked-icon" class="bi bi-camera-video-off text-warning display-5 mb-2" aria-hidden="true"></i>
+                  <h3 id="wb-blocked-title" class="h5 fw-bold text-white mb-2">Webcam Stopped</h3>
+                  <p id="wb-blocked-copy" class="pc-small text-white-50 mb-0" style="max-width: 44ch;">
+                    Click Start below to begin sampling frames from this device's camera.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Control Bar -->
+              <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 pt-2 border-top border-secondary border-opacity-25">
+                <div class="d-flex flex-wrap align-items-center gap-2">
+                  <button type="button" class="btn-pc-confirm" id="wb-start-btn" hidden>
+                    <i class="bi bi-play-fill" aria-hidden="true"></i>
+                    <span>Start</span>
+                  </button>
+                  <button type="button" class="btn-pc-danger" id="wb-stop-btn">
+                    <i class="bi bi-stop-fill" aria-hidden="true"></i>
+                    <span>Stop</span>
+                  </button>
+
+                  <div class="d-flex align-items-center gap-2 ms-sm-2">
+                    <label for="wb-facing-select" class="pc-small text-white-50 mb-0">Camera:</label>
+                    <select id="wb-facing-select" class="form-select form-select-sm bg-dark text-white border-secondary" style="width: auto;">
+                      <option value="user">Front camera (User-facing)</option>
+                      <option value="environment">Rear camera (Phone environment)</option>
+                      <option value="simulated">Synthetic demo feed (640×360)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="d-flex align-items-center gap-3 pc-small text-white-50 pc-tabular">
+                  <span>Camera FPS: <strong id="wb-metric-cam-fps" class="text-white">8</strong></span>
+                  <span>Sending: <strong id="wb-metric-send-fps" class="text-info">8 fps</strong></span>
+                  <span>Frames sampled: <strong id="wb-metric-frames" class="text-white">24</strong></span>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <!-- Right 4 cols: Telemetry & Instructions -->
+          <div class="col-12 col-xl-4">
+            <section class="pc-card mb-4" aria-labelledby="wb-telemetry-heading">
+              <h2 id="wb-telemetry-heading" class="pc-section-title pc-heading-underline mb-3">
+                Webcam Telemetry
+              </h2>
+              <dl class="row pc-small mb-0 g-2">
+                <dt class="col-5 pc-text-secondary">Site</dt>
+                <dd class="col-7 mb-0 fw-semibold">Saddar branch</dd>
+
+                <dt class="col-5 pc-text-secondary">Camera</dt>
+                <dd class="col-7 mb-0 fw-semibold">5. Counter webcam</dd>
+
+                <dt class="col-5 pc-text-secondary">Stream Spec</dt>
+                <dd class="col-7 mb-0 fw-semibold pc-tabular">640×360 · 8 fps</dd>
+
+                <dt class="col-5 pc-text-secondary">FPS Counter API</dt>
+                <dd class="col-7 mb-0 fw-semibold pc-tabular" id="wb-timer-api">requestVideoFrameCallback</dd>
+
+                <dt class="col-5 pc-text-secondary">Hidden Auto-Stop</dt>
+                <dd class="col-7 mb-0 fw-semibold">5 min (15 s in fast mode)</dd>
+
+                <dt class="col-5 pc-text-secondary">Active Detectors</dt>
+                <dd class="col-7 mb-0 fw-semibold">Weapon, Robbery, Hands-up</dd>
+              </dl>
+            </section>
+
+            <section class="pc-card" aria-labelledby="wb-guide-heading">
+              <h2 id="wb-guide-heading" class="pc-section-title pc-heading-underline mb-3">
+                Browser Webcam Mode
+              </h2>
+              <ul class="pc-small pc-text-secondary ps-3 mb-3 d-flex flex-column gap-2">
+                <li>
+                  Uses <code>navigator.mediaDevices.getUserMedia({ video: true })</code> to turn any shop laptop or spare phone into a watched camera.
+                </li>
+                <li>
+                  Computes live frame rate with <code>requestVideoFrameCallback</code> and displays the <strong>Sending · 8 fps</strong> status indicator.
+                </li>
+                <li>
+                  Stops all media tracks immediately on <strong>Stop</strong> or when the tab is hidden for more than 5 minutes.
+                </li>
+              </ul>
+              <a href="../sites/camera_detail.html?id=cam-5" class="btn-pc-tint w-100 justify-content-center">
+                <i class="bi bi-sliders" aria-hidden="true"></i>
+                <span>Configure Zones &amp; Detectors</span>
+              </a>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Phone Bottom Navigation Partial -->
+  <div data-include="partials/bottom_nav.html"></div>
+
+  <!-- Mockup Controls Dev Toolbar Partial -->
+  <div data-include="partials/dev_toolbar.html"></div>
+
+  <script src="../../static/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script type="module" src="../../static/js/pages/webcam-broadcast.js"></script>
+</body>
+</html>
