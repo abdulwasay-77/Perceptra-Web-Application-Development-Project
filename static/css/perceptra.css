@@ -1,0 +1,98 @@
+/* ==========================================================================
+   Perceptra — Night Scan Design System (static/css/perceptra.css)
+   Initial token seed (F-00); full component system added in F-02.
+   ========================================================================== */
+
+:root {
+  /* brand */
+  --pc-scan-cyan: #0E7490;  --pc-night-indigo: #4F46E5;  --pc-gradient-mid: #3B4FD8;
+  --pc-indigo-ink: #3730A3;  --pc-indigo-tint: #EEF0FF;  --pc-indigo-tint-hover: #E0E4FF;
+  --pc-indigo-border: #C7CDFE;  --pc-focus-ring: #A5B4FC;
+  --pc-cyan-tint: #E6F6F9;  --pc-cyan-ink: #0E5566;  --pc-cyan-border: #A5DCE6;
+  --pc-on-gradient: #E0F2FE;  --pc-on-gradient-eyebrow: #CFFAFE;  --pc-sidebar-accent: #7DD3FC;
+  /* night surfaces */
+  --pc-night: #0B1020;  --pc-night-raised: #111830;  --pc-night-line: #1E2740;
+  --pc-night-text: #A9B4C8;  --pc-night-muted: #94A3B8;  --pc-camera-tile: #141B2E;
+  /* light surfaces and text */
+  --pc-page: #F4F6FB;  --pc-surface: #FFFFFF;  --pc-line: #E2E6F0;  --pc-divider: #EEF0F5;
+  --pc-row-hover: #F7F8FE;  --pc-ink: #0F172A;  --pc-ink-secondary: #475467;  --pc-ink-muted: #64748B;
+  /* threat and status (flat, fixed) */
+  --pc-critical: #B42318;  --pc-critical-bg: #FEE4E2;  --pc-critical-hover: #912018;  --pc-critical-deep: #7A1A12;
+  --pc-high: #C4320A;  --pc-high-bg: #FFEAD5;
+  --pc-medium: #B54708;  --pc-medium-bg: #FEF0C7;
+  --pc-low: #475467;  --pc-low-bg: #F2F4F7;
+  --pc-success: #027A48;  --pc-success-bg: #D1FADF;  --pc-success-ink: #05603A;  --pc-success-deep: #054F31;
+  /* gradients */
+  --pc-grad: linear-gradient(120deg, #0E7490, #4F46E5);
+  --pc-grad-hero: linear-gradient(120deg, #0E7490 0%, #3B4FD8 60%, #4F46E5 100%);
+  --pc-grad-button: linear-gradient(120deg, #0E7490 0%, #4F46E5 50%, #0E7490 100%);
+  /* shape and type */
+  --pc-r-button: 10px;  --pc-r-tile: 12px;  --pc-r-card: 16px;  --pc-r-hero: 20px;  --pc-r-pill: 999px;
+  --pc-font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --pc-font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --pc-glow: 0 10px 22px -10px rgba(79, 70, 229, .85);
+
+  /* Bootstrap mapping */
+  --bs-primary: #4F46E5;  --bs-primary-rgb: 79, 70, 229;
+  --bs-link-color: #4F46E5;  --bs-link-hover-color: #3730A3;
+  --bs-body-bg: #F4F6FB;  --bs-body-color: #0F172A;  --bs-border-color: #E2E6F0;
+  --bs-danger: #B42318;  --bs-success: #027A48;  --bs-body-font-family: var(--pc-font);
+}
+
+body {
+  background-color: var(--pc-page);
+  color: var(--pc-ink);
+  font-family: var(--pc-font);
+}
+
+.card {
+  background-color: var(--pc-surface);
+  border: 1px solid var(--pc-line);
+  border-radius: var(--pc-r-card);
+}
+
+.btn-pc,
+.btn-pc-tint {
+  min-height: 44px;
+  border-radius: var(--pc-r-button);
+  font-weight: 600;
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 18px;
+  text-decoration: none;
+}
+
+.btn-pc {
+  background-image: var(--pc-grad-button);
+  background-size: 200% 100%;
+  color: #FFFFFF;
+  border: none;
+}
+
+.btn-pc:hover,
+.btn-pc:focus-visible {
+  color: #FFFFFF;
+  background-position: 100% 50%;
+  box-shadow: var(--pc-glow);
+}
+
+.btn-pc-tint {
+  background-color: var(--pc-indigo-tint);
+  border: 1px solid var(--pc-indigo-border);
+  color: var(--pc-indigo-ink);
+}
+
+.btn-pc-tint:hover,
+.btn-pc-tint:focus-visible {
+  background-color: var(--pc-indigo-tint-hover);
+  border-color: var(--pc-focus-ring);
+  color: var(--pc-indigo-ink);
+}
+
+:where(a:any-link, button, input, select, textarea):focus-visible {
+  outline: 3px solid var(--pc-focus-ring);
+  outline-offset: 2px;
+}

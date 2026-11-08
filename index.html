@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en" data-root="." data-layout="public" data-nav="hub">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Perceptra · Phase 1 Mockup Hub</title>
+  <link rel="icon" href="static/img/favicon.svg">
+  <link rel="stylesheet" href="static/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="static/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="static/css/perceptra.css">
+</head>
+<body class="pc-public">
+  <a class="visually-hidden-focusable" href="#page-content">Skip to content</a>
+
+  <header class="py-4 border-bottom bg-white">
+    <div class="container d-flex flex-wrap align-items-center justify-content-between gap-3">
+      <div class="d-flex align-items-center gap-3">
+        <img src="static/img/favicon.svg" alt="" width="36" height="36">
+        <div>
+          <h1 class="h4 mb-0 fw-bold">Perceptra · Phase 1 Mockup Hub</h1>
+          <p class="text-secondary small mb-0">AI-Powered CCTV &amp; Webcam Threat Detection · Night Scan Design System (v1.1)</p>
+        </div>
+      </div>
+      <div class="d-flex flex-wrap gap-2">
+        <a class="btn btn-pc-tint" href="templates/styleguide.html">Living Style Guide</a>
+        <a class="btn btn-pc" href="templates/monitoring/dashboard.html">Open Dashboard</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="page-content" class="container py-4" tabindex="-1">
+    <div class="card p-4 mb-4">
+      <h2 class="h5 fw-bold mb-2">Milestone M0 Setup Active</h2>
+      <p class="mb-2">
+        This hub indexes all <strong>34 custom pages</strong>, extra templates (print report, 5 emails, 404/500), screen states, and role views for Phase 1.
+        Serve from the repository root with <code>python -m http.server 8000</code> and open <code>http://localhost:8000/</code>.
+      </p>
+      <p class="small text-secondary mb-0">
+        Sample Organisation: <strong>Al-Noor Mobile &amp; Electronics</strong> (Saddar, Karachi · Demo Clock: Friday 4 Dec 2026, 21:44 PKT).
+      </p>
+    </div>
+
+    <div class="row g-4">
+      <!-- 1. Public & Accounts -->
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="card h-100 p-4">
+          <h2 class="h6 text-uppercase fw-semibold mb-3">1. Public &amp; Accounts (9)</h2>
+          <ul class="list-unstyled mb-0 d-grid gap-2 small" role="list">
+            <li><a href="templates/public/landing.html">1. Landing (<code>/</code>)</a></li>
+            <li><a href="templates/public/pricing.html">2. Pricing (<code>/pricing/</code>)</a></li>
+            <li><a href="templates/accounts/signup.html">3. Sign up (<code>/accounts/signup/</code>)</a></li>
+            <li><a href="templates/accounts/verify_email.html">4. Verify email (<code>?state=verified</code> | <code>?state=expired</code>)</a></li>
+            <li><a href="templates/accounts/login.html">5. Log in (<code>/accounts/login/</code> | <code>?2fa=1</code>)</a></li>
+            <li><a href="templates/accounts/password_reset_request.html">6a. Password reset request</a></li>
+            <li><a href="templates/accounts/password_reset_sent.html">6b. Password reset sent</a></li>
+            <li><a href="templates/accounts/password_reset_confirm.html">6c. Password reset confirm</a></li>
+            <li><a href="templates/accounts/password_reset_done.html">6d. Password reset done</a></li>
+            <li><a href="templates/accounts/accept_invite.html">7. Accept invitation</a></li>
+            <li><a href="templates/accounts/lockout.html">— Account lockout (15 min)</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 2. Member App: Monitoring & Incidents -->
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="card h-100 p-4">
+          <h2 class="h6 text-uppercase fw-semibold mb-3">2. Monitoring &amp; Incidents (7)</h2>
+          <ul class="list-unstyled mb-0 d-grid gap-2 small" role="list">
+            <li><a href="templates/monitoring/dashboard.html">8. Operations dashboard (<code>/app/</code>)</a></li>
+            <li><a href="templates/monitoring/camera_wall.html">9. Camera wall (<code>/app/cameras/</code>)</a></li>
+            <li><a href="templates/monitoring/live_view.html">10. Live view (<code>/app/cameras/2/live/</code>)</a></li>
+            <li><a href="templates/monitoring/live_grid.html">11. Live grid (<code>/app/cameras/grid/</code>)</a></li>
+            <li><a href="templates/incidents/incident_list.html">12. Incidents list (<code>/app/incidents/</code>)</a></li>
+            <li><a href="templates/incidents/incident_detail.html">13. Incident detail (<code>INC-0042</code>)</a></li>
+            <li><a href="templates/incidents/report.html">— Printable A4 incident report</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 3. Member App: Sites, Cameras, Webcam, Analytics -->
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="card h-100 p-4">
+          <h2 class="h6 text-uppercase fw-semibold mb-3">3. Sites, Cameras &amp; Analytics (8)</h2>
+          <ul class="list-unstyled mb-0 d-grid gap-2 small" role="list">
+            <li><a href="templates/sites/site_list.html">14. Sites list (<code>/app/sites/</code>)</a></li>
+            <li><a href="templates/sites/site_new.html">15. New site (<code>/app/sites/new/</code>)</a></li>
+            <li><a href="templates/sites/site_detail.html">16. Site detail (<code>Saddar branch</code>)</a></li>
+            <li><a href="templates/sites/discovery.html">17. ONVIF camera discovery</a></li>
+            <li><a href="templates/sites/camera_new.html">18. Add camera (CCTV / Webcam)</a></li>
+            <li><a href="templates/sites/camera_detail.html">19. Camera detail &amp; Zone editor</a></li>
+            <li><a href="templates/webcam/broadcast.html">20. Browser webcam broadcast</a></li>
+            <li><a href="templates/analytics/analytics.html">21. Analytics &amp; reports</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 4. Settings -->
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="card h-100 p-4">
+          <h2 class="h6 text-uppercase fw-semibold mb-3">4. Settings (6)</h2>
+          <ul class="list-unstyled mb-0 d-grid gap-2 small" role="list">
+            <li><a href="templates/settings/profile.html">22. Profile &amp; 2FA</a></li>
+            <li><a href="templates/settings/notifications.html">23. Notification preferences</a></li>
+            <li><a href="templates/settings/organisation.html">24. Organisation settings (Owner)</a></li>
+            <li><a href="templates/settings/team.html">25. Team &amp; invitations</a></li>
+            <li><a href="templates/settings/billing.html">26. Billing &amp; plans (Owner)</a></li>
+            <li><a href="templates/settings/audit.html">27. Hash-chained audit log (Owner)</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 5. Public Links & Verification -->
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="card h-100 p-4">
+          <h2 class="h6 text-uppercase fw-semibold mb-3">5. Public Evidence &amp; Email Links (3)</h2>
+          <ul class="list-unstyled mb-0 d-grid gap-2 small" role="list">
+            <li><a href="templates/public/share_portal.html">28. Evidence share portal (PIN <code>4826</code>)</a></li>
+            <li><a href="templates/public/verify.html">29. Public SHA-256 file verifier</a></li>
+            <li><a href="templates/public/email_ack.html">30. One-tap email acknowledge</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 6. Platform Admin, Emails, Errors -->
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="card h-100 p-4">
+          <h2 class="h6 text-uppercase fw-semibold mb-3">6. Platform Admin, Emails &amp; Design</h2>
+          <ul class="list-unstyled mb-0 d-grid gap-2 small" role="list">
+            <li><a href="templates/ops/platform.html">31. Platform dashboard (<code>/ops/</code>)</a></li>
+            <li><a href="templates/ops/ai_usage.html">32. AI usage &amp; cost log</a></li>
+            <li><a href="templates/ops/model_lab.html">33. Model Lab &amp; shadow mode</a></li>
+            <li><a href="templates/ops/labelling.html">34. Labelling queue</a></li>
+            <li><a href="templates/styleguide.html">— Living Style Guide (Night Scan)</a></li>
+            <li><a href="templates/emails/alert.html">— Alert email (HTML)</a> · <a href="templates/emails/alert.txt">(.txt)</a></li>
+            <li><a href="templates/errors/404.html">— 404 Not Found</a> · <a href="templates/errors/500.html">500 Error</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
