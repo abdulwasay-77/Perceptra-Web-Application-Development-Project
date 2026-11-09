@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Incidents — Perceptra</title>
+  <link rel="icon" href="../../static/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../static/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="../../static/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../../static/css/perceptra.css">
+</head>
+<body data-root="../.." data-layout="app" data-nav="incidents" data-perm="incident.view">
+  <a class="pc-skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="pc-shell">
+    <!-- Night Scan Sidebar Partial -->
+    <div data-include="partials/sidebar.html"></div>
+
+    <div class="pc-main">
+      <!-- Topbar Partial -->
+      <div data-include="partials/topbar.html"></div>
+
+      <!-- Sticky Critical Alert Bar Partial -->
+      <div data-include="partials/alert_bar.html"></div>
+
+      <!-- Main Incidents List Content -->
+      <main id="main-content" class="pc-content" tabindex="-1">
+        <!-- Page Header -->
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+          <div>
+            <span class="pc-eyebrow d-block">SADDAR &amp; TARIQ ROAD · INCIDENT TRIAGE</span>
+            <div class="d-flex flex-wrap align-items-center gap-2">
+              <h1 class="pc-page-title mb-0">Incidents</h1>
+              <span class="pc-badge pc-threat-critical pc-tabular" id="inc-open-summary-pill">4 Open</span>
+              <span class="pc-badge pc-status-resolved pc-tabular" id="inc-total-summary-pill">35 Total (30d)</span>
+            </div>
+          </div>
+
+          <div class="d-flex flex-wrap align-items-center gap-2">
+            <button type="button" class="btn-pc-tint" id="inc-toggle-loading-btn" aria-pressed="false">
+              <i class="bi bi-hourglass-split" aria-hidden="true"></i>
+              <span>Preview loading state</span>
+            </button>
+            <button type="button" class="btn-pc-tint" id="inc-export-csv-btn">
+              <i class="bi bi-download" aria-hidden="true"></i>
+              <span>Export CSV (<span id="inc-export-count" class="pc-tabular">35</span>)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Natural-Language Search & Structured Filters Card -->
+        <section class="pc-card mb-4" aria-labelledby="inc-search-heading">
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+            <h2 id="inc-search-heading" class="pc-section-title mb-0">
+              <i class="bi bi-stars text-primary me-1" aria-hidden="true"></i>
+              Natural-Language Incident Search &amp; Filters
+            </h2>
+            <span class="pc-small pc-text-secondary">
+              Default sort: <strong>Open first</strong>, then <strong>Highest threat level</strong>
+            </span>
+          </div>
+
+          <!-- Natural Language Query Input -->
+          <search aria-label="Natural language incident query">
+            <form id="inc-nl-form" class="row g-2 align-items-center mb-2" novalidate>
+              <div class="col-12 col-lg">
+                <label for="inc-nl-input" class="visually-hidden">
+                  Describe the incidents you want to find in plain English
+                </label>
+                <div class="input-group">
+                  <span class="input-group-text bg-white border-end-0 text-primary">
+                    <i class="bi bi-search" aria-hidden="true"></i>
+                  </span>
+                  <input
+                    type="search"
+                    id="inc-nl-input"
+                    class="form-control pc-input border-start-0"
+                    placeholder="Ask e.g. 'fights at Saddar last week after 10 pm' or 'critical robbery at cash counter'">
+                </div>
+              </div>
+              <div class="col-12 col-lg-auto d-flex gap-2">
+                <button type="submit" class="btn-pc">
+                  <i class="bi bi-magic" aria-hidden="true"></i>
+                  <span>Parse into filter chips</span>
+                </button>
+                <button type="button" class="btn-pc-tint" id="inc-reset-all-btn">
+                  Reset
+                </button>
+              </div>
+            </form>
+          </search>
+
+          <!-- Canned NL Query Examples (Section 8.3 #12) -->
+          <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+            <span class="pc-small pc-text-secondary">Try query:</span>
+            <button
+              type="button"
+              class="btn-pc-tint py-1 px-2 pc-small"
+              data-nl-preset="fights at Saddar last week after 10 pm">
+              “fights at Saddar last week after 10 pm”
+            </button>
+            <button
+              type="button"
+              class="btn-pc-tint py-1 px-2 pc-small"
+              data-nl-preset="critical robbery or weapon at cash counter">
+              “critical robbery or weapon at cash counter”
+            </button>
+            <button
+              type="button"
+              class="btn-pc-tint py-1 px-2 pc-small"
+              data-nl-preset="unacknowledged alerts today">
+              “unacknowledged alerts today”
+            </button>
+            <button
+              type="button"
+              class="btn-pc-tint py-1 px-2 pc-small"
+              data-nl-preset="false alarms on entrance camera">
+              “false alarms on entrance camera”
+            </button>
+          </div>
+
+          <!-- Active Removable & Editable Filter Chips Bar -->
+          <div
+            id="inc-chips-bar"
+            class="d-flex flex-wrap align-items-center gap-2 p-2 mb-3 rounded-3 bg-light border"
+            aria-live="polite"
+            hidden>
+            <span class="pc-small fw-semibold text-secondary me-1">
+              <i class="bi bi-funnel-fill text-primary me-1" aria-hidden="true"></i>Active chips:
+            </span>
+            <div id="inc-chips-list" class="d-flex flex-wrap align-items-center gap-2"></div>
+            <button type="button" class="btn btn-link btn-sm text-decoration-none ms-auto pc-small fw-semibold" id="inc-clear-chips-btn">
+              Clear all chips
+            </button>
+          </div>
+
+          <!-- Structured 6-Column Filter Bar -->
+          <div class="row g-3 pt-2 border-top">
+            <div class="col-12 col-sm-6 col-lg-2">
+              <label for="inc-filter-status" class="pc-label">Status</label>
+              <select id="inc-filter-status" class="form-select pc-input">
+                <option value="all" selected>All statuses</option>
+                <option value="open">Open (New / Ack / Inv / Conf)</option>
+                <option value="new">New (Unacknowledged)</option>
+                <option value="acknowledged">Acknowledged</option>
+                <option value="investigating">Investigating</option>
+                <option value="confirmed">Confirmed</option>
+                <option value="false_alarm">False alarm</option>
+                <option value="resolved">Resolved</option>
+              </select>
+            </div>
+
+            <div class="col-12 col-sm-6 col-lg-2">
+              <label for="inc-filter-level" class="pc-label">Threat level</label>
+              <select id="inc-filter-level" class="form-select pc-input">
+                <option value="all" selected>All levels</option>
+                <option value="critical">⬣ Critical</option>
+                <option value="high">▲ High</option>
+                <option value="medium">◆ Medium</option>
+                <option value="low">● Low</option>
+              </select>
+            </div>
+
+            <div class="col-12 col-sm-6 col-lg-2">
+              <label for="inc-filter-event" class="pc-label">Event type</label>
+              <select id="inc-filter-event" class="form-select pc-input">
+                <option value="all" selected>All event types</option>
+                <option value="robbery">Robbery</option>
+                <option value="weapon">Weapon</option>
+                <option value="fight">Fight</option>
+                <option value="intrusion">Intrusion</option>
+                <option value="loitering">Loitering</option>
+                <option value="tamper">Tamper</option>
+                <option value="camera offline">Camera offline</option>
+                <option value="agent offline">Agent offline</option>
+              </select>
+            </div>
+
+            <div class="col-12 col-sm-6 col-lg-2">
+              <label for="inc-filter-site" class="pc-label">Site</label>
+              <select id="inc-filter-site" class="form-select pc-input">
+                <option value="all" selected>All sites</option>
+                <option value="site-saddar">Saddar branch</option>
+                <option value="site-tariq">Tariq Road kiosk</option>
+              </select>
+            </div>
+
+            <div class="col-12 col-sm-6 col-lg-2">
+              <label for="inc-filter-camera" class="pc-label">Camera</label>
+              <select id="inc-filter-camera" class="form-select pc-input">
+                <option value="all" selected>All cameras</option>
+                <option value="Entrance">1. Entrance</option>
+                <option value="Cash counter">2. Cash counter</option>
+                <option value="Storeroom">3. Storeroom</option>
+                <option value="Back door">4. Back door</option>
+                <option value="Counter webcam">5. Counter webcam</option>
+                <option value="Kiosk counter">6. Kiosk counter</option>
+              </select>
+            </div>
+
+            <div class="col-12 col-sm-6 col-lg-2">
+              <label for="inc-filter-date" class="pc-label">Date &amp; Time window</label>
+              <select id="inc-filter-date" class="form-select pc-input">
+                <option value="all" selected>Last 30 days (All)</option>
+                <option value="today">Today (4 Dec 2026)</option>
+                <option value="last_week">Last 7 days</option>
+                <option value="after_22">After 22:00 (10 pm)</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <!-- Bulk Action Bar (Manager & Owner only: incident.assign) -->
+        <section
+          id="inc-bulk-bar"
+          class="pc-card mb-3 py-3 border-primary bg-light"
+          data-perm="incident.assign"
+          aria-label="Bulk incident actions"
+          hidden>
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+            <div class="d-flex align-items-center gap-2">
+              <span class="pc-badge pc-status-new pc-tabular" id="inc-bulk-count-badge">0 selected</span>
+              <span class="pc-small fw-semibold text-dark">
+                Select incidents in the table below to bulk-close false alarms or assign an investigator.
+              </span>
+            </div>
+
+            <div class="d-flex flex-wrap align-items-center gap-2">
+              <button type="button" class="btn-pc-tint py-1 px-3 pc-small" id="inc-bulk-false-alarm-btn">
+                <i class="bi bi-bell-slash" aria-hidden="true"></i>
+                <span>Bulk close false alarms</span>
+              </button>
+
+              <div class="d-flex align-items-center gap-1">
+                <label for="inc-bulk-assign-select" class="visually-hidden">Assign selected incidents to</label>
+                <select id="inc-bulk-assign-select" class="form-select form-select-sm pc-input py-1" style="width: auto;">
+                  <option value="">Assign selected to…</option>
+                  <option value="Ali Raza">Ali Raza (Manager)</option>
+                  <option value="Bilal Ahmed">Bilal Ahmed (Operator)</option>
+                  <option value="Hina Khan">Hina Khan (Owner)</option>
+                </select>
+              </div>
+
+              <button type="button" class="btn-pc-tint py-1 px-2 pc-small" id="inc-bulk-clear-btn">
+                Clear selection
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Incidents Table Card -->
+        <section class="pc-card p-0 overflow-hidden" aria-labelledby="inc-table-heading">
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 p-3 border-bottom">
+            <div>
+              <h2 id="inc-table-heading" class="pc-section-title mb-0">
+                Incident Log (<span id="inc-showing-count" class="pc-tabular">35</span> results)
+              </h2>
+            </div>
+
+            <div class="d-flex flex-wrap align-items-center gap-2" data-perm="incident.assign">
+              <button type="button" class="btn-pc-tint py-1 px-3 pc-small" id="inc-select-open-btn">
+                <i class="bi bi-check2-square" aria-hidden="true"></i>
+                <span>Select open incidents</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Skeleton Loading State -->
+          <div id="inc-loading-skeleton" class="p-4" hidden aria-busy="true" aria-label="Loading incidents">
+            <div class="pc-skeleton mb-3" style="height: 52px; border-radius: 10px;"></div>
+            <div class="pc-skeleton mb-3" style="height: 52px; border-radius: 10px;"></div>
+            <div class="pc-skeleton mb-3" style="height: 52px; border-radius: 10px;"></div>
+            <div class="pc-skeleton mb-3" style="height: 52px; border-radius: 10px;"></div>
+            <div class="pc-skeleton" style="height: 52px; border-radius: 10px;"></div>
+          </div>
+
+          <!-- Responsive Table Container (Stacks to cards below 600px) -->
+          <div class="table-container" id="inc-table-wrapper">
+            <table class="pc-table mb-0" aria-describedby="inc-table-heading">
+              <thead>
+                <tr>
+                  <th scope="col" style="width: 44px;" data-perm="incident.assign">
+                    <input
+                      type="checkbox"
+                      class="form-check-input"
+                      id="inc-select-all-checkbox"
+                      aria-label="Select all visible incidents">
+                  </th>
+                  <th scope="col">Incident &amp; Scene</th>
+                  <th scope="col">Event &amp; Rule</th>
+                  <th scope="col">Camera &amp; Site</th>
+                  <th scope="col">Time (PKT)</th>
+                  <th scope="col">Level</th>
+                  <th scope="col">Status &amp; Assignee</th>
+                  <th scope="col" class="text-end">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="inc-tbody"></tbody>
+            </table>
+          </div>
+
+          <!-- Empty State -->
+          <div id="inc-empty-state" class="pc-empty-state my-4" hidden>
+            <div class="pc-empty-icon" aria-hidden="true">
+              <i class="bi bi-shield-check"></i>
+            </div>
+            <h3 class="h6 fw-bold mb-1">No incidents match your active filters</h3>
+            <p class="pc-small pc-text-secondary mb-3">
+              Try removing one of the filter chips above or resetting to the full 30-day log.
+            </p>
+            <button type="button" class="btn-pc" id="inc-empty-reset-btn">
+              Show all incidents
+            </button>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Bulk False-Alarm Reason Modal (Exact copy from Section 7.3) -->
+  <dialog id="inc-bulk-fa-dialog" class="pc-dialog" aria-labelledby="inc-bulk-fa-title">
+    <form id="inc-bulk-fa-form" method="dialog" novalidate>
+      <div class="pc-dialog-header">
+        <div>
+          <span class="pc-eyebrow d-block">BULK FALSE ALARM CLOSURE</span>
+          <h2 id="inc-bulk-fa-title" class="pc-section-title mb-0">
+            Mark Selected Incidents as False Alarm
+          </h2>
+        </div>
+        <button type="button" class="btn-pc-tint" id="inc-bulk-fa-close-btn" aria-label="Close dialog">
+          <i class="bi bi-x-lg" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div class="pc-dialog-body">
+        <p class="fw-semibold text-dark mb-3">
+          What caused this? Your answer helps Perceptra make fewer mistakes.
+        </p>
+
+        <fieldset class="mb-3">
+          <legend class="pc-label mb-2">Select false-alarm reason (required)</legend>
+          <div class="d-flex flex-column gap-2" id="inc-bulk-fa-reasons">
+            <label class="d-flex align-items-center gap-2 p-2 border rounded-3 cursor-pointer">
+              <input type="radio" name="faReason" value="shadow or reflection" class="form-check-input mt-0" checked>
+              <span>Shadow or reflection</span>
+            </label>
+            <label class="d-flex align-items-center gap-2 p-2 border rounded-3 cursor-pointer">
+              <input type="radio" name="faReason" value="object misread" class="form-check-input mt-0">
+              <span>Object misread (e.g. phone, scanner, tool)</span>
+            </label>
+            <label class="d-flex align-items-center gap-2 p-2 border rounded-3 cursor-pointer">
+              <input type="radio" name="faReason" value="play or sport" class="form-check-input mt-0">
+              <span>Play or sport</span>
+            </label>
+            <label class="d-flex align-items-center gap-2 p-2 border rounded-3 cursor-pointer">
+              <input type="radio" name="faReason" value="staff activity" class="form-check-input mt-0">
+              <span>Staff activity (restocking / cleaning)</span>
+            </label>
+            <label class="d-flex align-items-center gap-2 p-2 border rounded-3 cursor-pointer">
+              <input type="radio" name="faReason" value="test" class="form-check-input mt-0">
+              <span>Test or drill</span>
+            </label>
+            <label class="d-flex align-items-center gap-2 p-2 border rounded-3 cursor-pointer">
+              <input type="radio" name="faReason" value="other" class="form-check-input mt-0">
+              <span>Other</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div>
+          <label for="inc-bulk-fa-note" class="pc-label">Optional note</label>
+          <textarea
+            id="inc-bulk-fa-note"
+            class="form-control pc-input"
+            rows="2"
+            placeholder="Add context for audit log (optional)"></textarea>
+        </div>
+      </div>
+
+      <div class="pc-dialog-footer">
+        <button type="button" class="btn-pc-tint" id="inc-bulk-fa-cancel-btn">Cancel</button>
+        <button type="submit" class="btn-pc">Confirm &amp; Close False Alarms</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Phone Bottom Navigation Partial -->
+  <div data-include="partials/bottom_nav.html"></div>
+
+  <!-- Mockup Controls Dev Toolbar Partial -->
+  <div data-include="partials/dev_toolbar.html"></div>
+
+  <script src="../../static/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script type="module" src="../../static/js/pages/incident-list.js"></script>
+</body>
+</html>
