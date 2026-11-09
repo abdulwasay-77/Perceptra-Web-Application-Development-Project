@@ -2082,3 +2082,122 @@ dialog::backdrop {
     border: 1px solid ButtonText;
   }
 }
+
+/* ==========================================================================
+   Arming Schedule Visual Editor (Section 9.5)
+   ========================================================================== */
+.pc-schedule-wrapper {
+  background: var(--pc-surface, #ffffff);
+  border: 1px solid var(--pc-border, #e2e8f0);
+  border-radius: var(--pc-radius-md, 8px);
+  padding: 16px;
+  overflow: hidden;
+}
+
+.pc-schedule-grid-container {
+  overflow-x: auto;
+  user-select: none;
+  -webkit-user-select: none;
+  padding-bottom: 8px;
+}
+
+.pc-schedule-header-row {
+  display: flex;
+  align-items: center;
+  min-width: 640px;
+  margin-bottom: 6px;
+}
+
+.pc-schedule-day-label {
+  width: 44px;
+  flex-shrink: 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--pc-ink-muted, #64748b);
+  text-align: left;
+}
+
+.pc-schedule-hours-axis {
+  display: flex;
+  flex-grow: 1;
+  position: relative;
+  font-size: 0.75rem;
+  color: var(--pc-ink-muted, #64748b);
+  font-family: var(--pc-font-mono, monospace);
+}
+
+.pc-schedule-axis-mark {
+  flex: 1;
+  text-align: left;
+  border-left: 1px solid var(--pc-border, #e2e8f0);
+  padding-left: 2px;
+  font-size: 0.6875rem;
+}
+
+.pc-schedule-day-row {
+  display: flex;
+  align-items: center;
+  min-width: 640px;
+  margin-bottom: 4px;
+}
+
+.pc-schedule-slots-strip {
+  display: flex;
+  flex-grow: 1;
+  gap: 1px;
+  background: var(--pc-border, #e2e8f0);
+  border: 1px solid var(--pc-border, #e2e8f0);
+  border-radius: 4px;
+  overflow: hidden;
+  height: 28px;
+}
+
+.pc-schedule-slot {
+  flex: 1;
+  height: 100%;
+  cursor: pointer;
+  background: #f8fafc;
+  transition: background-color 0.1s ease;
+  position: relative;
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+.pc-schedule-slot:hover {
+  filter: brightness(0.92);
+}
+
+.pc-schedule-slot:focus-visible {
+  outline: 2px solid var(--pc-brand, #2563eb);
+  outline-offset: -2px;
+  z-index: 2;
+}
+
+.pc-schedule-slot.is-armed {
+  background: var(--pc-brand, #2563eb);
+}
+
+.pc-schedule-slot.is-armed:hover {
+  background: #1d4ed8;
+}
+
+.pc-schedule-slot.is-disarmed {
+  background: #f8fafc;
+}
+
+.pc-schedule-slot.is-disarmed:hover {
+  background: #e2e8f0;
+}
+
+/* 3-hour column line visual indicator */
+.pc-schedule-slot[data-hour-start="0"],
+.pc-schedule-slot[data-hour-start="3"],
+.pc-schedule-slot[data-hour-start="6"],
+.pc-schedule-slot[data-hour-start="9"],
+.pc-schedule-slot[data-hour-start="12"],
+.pc-schedule-slot[data-hour-start="15"],
+.pc-schedule-slot[data-hour-start="18"],
+.pc-schedule-slot[data-hour-start="21"] {
+  border-left: 1px solid rgba(0, 0, 0, 0.15);
+}
