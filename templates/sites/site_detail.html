@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Site Detail — Perceptra</title>
+  <link rel="icon" href="../../static/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../static/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="../../static/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../../static/css/perceptra.css">
+</head>
+<body data-root="../.." data-layout="app" data-nav="sites" data-perm="dashboard.view">
+  <a class="pc-skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="pc-shell">
+    <!-- Night Scan Sidebar Partial -->
+    <div data-include="partials/sidebar.html"></div>
+
+    <div class="pc-main">
+      <!-- Topbar Partial -->
+      <div data-include="partials/topbar.html"></div>
+
+      <!-- Sticky Critical Alert Bar Partial -->
+      <div data-include="partials/alert_bar.html"></div>
+
+      <!-- Main Site Detail Content -->
+      <main id="main-content" class="pc-content" tabindex="-1">
+        <!-- Breadcrumb & Header -->
+        <nav aria-label="Breadcrumb" class="mb-3">
+          <ol class="breadcrumb pc-breadcrumb mb-0">
+            <li class="breadcrumb-item"><a href="site_list.html">Sites</a></li>
+            <li class="breadcrumb-item active" id="site-breadcrumb-name" aria-current="page">Saddar branch</li>
+          </ol>
+        </nav>
+
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+          <div>
+            <span class="pc-eyebrow d-block">PHYSICAL PREMISES &amp; AGENT CONTROLLER</span>
+            <div class="d-flex flex-wrap align-items-center gap-2">
+              <h1 class="pc-page-title mb-0" id="site-heading-name">Saddar branch</h1>
+              <span class="pc-badge pc-threat-low pc-tabular" id="site-armed-pill">
+                <i class="bi bi-shield-check text-success" aria-hidden="true"></i>
+                <span id="site-armed-pill-text">Armed · Until 10:30</span>
+              </span>
+              <span class="pc-badge pc-badge-neutral pc-tabular" id="site-city-badge">Karachi</span>
+            </div>
+            <p class="pc-text-secondary pc-small mb-0 mt-1" id="site-address-text">
+              Shop 14, Abdullah Haroon Road, Saddar, Karachi · Asia/Karachi (PKT UTC+5)
+            </p>
+          </div>
+
+          <div class="d-flex flex-wrap align-items-center gap-2">
+            <button
+              type="button"
+              class="btn-pc-tint"
+              id="site-arm-toggle-btn"
+              data-perm="site.manage">
+              <i class="bi bi-shield-slash" id="site-arm-icon" aria-hidden="true"></i>
+              <span id="site-arm-text">Disarm now</span>
+            </button>
+            <a href="discovery.html?site=site-saddar" class="btn-pc-tint" id="site-discover-link" data-perm="site.manage">
+              <i class="bi bi-radar me-1" aria-hidden="true"></i>
+              <span>Discover Cameras</span>
+            </a>
+            <a href="camera_new.html?site=site-saddar" class="btn-pc" id="site-add-camera-link" data-perm="site.manage">
+              <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>
+              <span>Add Camera</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <!-- Left Column: Agent Card & Cameras Table -->
+          <div class="col-12 col-xl-8">
+            <!-- Edge Agent Card -->
+            <section class="pc-card mb-4" aria-labelledby="agent-card-title">
+              <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 pb-3 border-bottom mb-3">
+                <div class="d-flex align-items-center gap-2">
+                  <div class="pc-avatar bg-primary bg-opacity-10 text-primary" style="width: 38px; height: 38px;">
+                    <i class="bi bi-cpu fs-5" aria-hidden="true"></i>
+                  </div>
+                  <div>
+                    <h2 class="h5 mb-0" id="agent-card-title">Perceptra Edge Agent</h2>
+                    <span class="pc-small pc-text-secondary">Local shop computer daemon</span>
+                  </div>
+                </div>
+
+                <div class="d-flex align-items-center gap-2">
+                  <span class="pc-badge pc-threat-low pc-tabular" id="agent-status-badge">
+                    <span class="pc-dot-pulse bg-success me-1"></span>
+                    <span id="agent-status-text">Agent online</span>
+                  </span>
+                  <button type="button" class="btn-pc-tint btn-sm" id="btn-manual-heartbeat" title="Refresh heartbeat">
+                    <i class="bi bi-arrow-repeat" aria-hidden="true"></i>
+                    <span class="d-none d-sm-inline">15s Heartbeat</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Offline Banner (conditional) -->
+              <div id="agent-offline-alert" class="alert alert-danger d-none align-items-start gap-2 mb-3" role="alert">
+                <i class="bi bi-exclamation-triangle-fill fs-5 mt-0.5" aria-hidden="true"></i>
+                <div>
+                  <strong>The agent at <span id="agent-offline-site-name">Saddar branch</span> has been offline since <span id="agent-offline-time">21:40</span>.</strong>
+                  <div>Check that the shop PC is on and connected to the internet.</div>
+                </div>
+              </div>
+
+              <!-- Online Agent Specs & Meters -->
+              <div id="agent-metrics-panel">
+                <div class="row g-3 mb-3">
+                  <div class="col-12 col-sm-6 col-md-3">
+                    <div class="p-2.5 rounded-3 bg-light-subtle">
+                      <span class="pc-small pc-text-secondary d-block">Last Heartbeat</span>
+                      <strong class="pc-tabular fs-6" id="agent-heartbeat-val">21:43:54</strong>
+                      <span class="pc-small text-muted d-block">Auto-updates 15s</span>
+                    </div>
+                  </div>
+                  <div class="col-12 col-sm-6 col-md-3">
+                    <div class="p-2.5 rounded-3 bg-light-subtle">
+                      <span class="pc-small pc-text-secondary d-block">Agent Version</span>
+                      <strong class="pc-tabular fs-6" id="agent-version-val">v1.0.0</strong>
+                      <span class="pc-small text-success d-block">Up to date</span>
+                    </div>
+                  </div>
+                  <div class="col-12 col-sm-6 col-md-3">
+                    <div class="p-2.5 rounded-3 bg-light-subtle">
+                      <span class="pc-small pc-text-secondary d-block">Local IP Address</span>
+                      <strong class="pc-tabular fs-6" id="agent-ip-val">192.168.1.10</strong>
+                      <span class="pc-small text-muted d-block" id="agent-hostname-val">ALNOOR-SADDAR-PC</span>
+                    </div>
+                  </div>
+                  <div class="col-12 col-sm-6 col-md-3">
+                    <div class="p-2.5 rounded-3 bg-light-subtle">
+                      <span class="pc-small pc-text-secondary d-block">Disk Free</span>
+                      <strong class="pc-tabular fs-6" id="agent-disk-val">18.4 GB free</strong>
+                      <span class="pc-small text-muted d-block">128 GB SSD</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Resource Meters -->
+                <div class="row g-3 mb-3">
+                  <div class="col-12 col-md-6">
+                    <div class="d-flex justify-content-between pc-small mb-1">
+                      <span>CPU Utilization</span>
+                      <strong class="pc-tabular" id="agent-cpu-val">38%</strong>
+                    </div>
+                    <div class="progress" style="height: 8px;">
+                      <div class="progress-bar bg-primary" id="agent-cpu-bar" style="width: 38%;" role="progressbar" aria-valuenow="38" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                  </div>
+                  <div class="col-12 col-md-6">
+                    <div class="d-flex justify-content-between pc-small mb-1">
+                      <span>RAM Utilization</span>
+                      <strong class="pc-tabular" id="agent-ram-val">44% (3.5 / 8.0 GB)</strong>
+                    </div>
+                    <div class="progress" style="height: 8px;">
+                      <div class="progress-bar bg-info" id="agent-ram-bar" style="width: 44%;" role="progressbar" aria-valuenow="44" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Per-camera FPS summary -->
+                <div class="p-2 rounded-2 bg-light-subtle pc-small pc-tabular d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+                  <span class="pc-text-secondary">Capture Rate:</span>
+                  <span id="agent-fps-summary">Cam 1: 15 fps · Cam 2: 15 fps · Cam 3: 15 fps (Total 45 fps)</span>
+                </div>
+              </div>
+
+              <!-- Agent Action Buttons -->
+              <div class="d-flex flex-wrap align-items-center gap-2 pt-2 border-top">
+                <button type="button" class="btn-pc btn-sm" id="btn-open-pairing-modal" data-perm="site.manage">
+                  <i class="bi bi-key me-1" aria-hidden="true"></i>
+                  <span>Generate Pairing Code</span>
+                </button>
+                <button type="button" class="btn-pc-tint btn-sm" id="btn-download-agent">
+                  <i class="bi bi-download me-1" aria-hidden="true"></i>
+                  <span>Download Agent (v1.0.0)</span>
+                </button>
+                <button type="button" class="btn-pc-tint btn-sm text-danger ms-auto" id="btn-open-revoke-modal" data-perm="site.manage">
+                  <i class="bi bi-slash-circle me-1" aria-hidden="true"></i>
+                  <span>Revoke Agent</span>
+                </button>
+              </div>
+            </section>
+
+            <!-- Cameras for this Site Table -->
+            <section class="pc-card mb-4" aria-labelledby="cameras-table-title">
+              <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 pb-3 border-bottom mb-3">
+                <div>
+                  <h2 class="h5 mb-0" id="cameras-table-title">Connected Cameras</h2>
+                  <span class="pc-small pc-text-secondary" id="cameras-table-subtitle">3 cameras linked to this site</span>
+                </div>
+
+                <div class="d-flex align-items-center gap-2">
+                  <a href="discovery.html?site=site-saddar" class="btn-pc-tint btn-sm" id="cameras-discover-btn" data-perm="site.manage">
+                    <i class="bi bi-radar me-1" aria-hidden="true"></i>
+                    <span>Discover ONVIF</span>
+                  </a>
+                  <a href="camera_new.html?site=site-saddar" class="btn-pc btn-sm" id="cameras-add-btn" data-perm="site.manage">
+                    <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>
+                    <span>Add Camera</span>
+                  </a>
+                </div>
+              </div>
+
+              <!-- Responsive Table -->
+              <div class="table-responsive">
+                <table class="pc-table w-100" id="site-cameras-table">
+                  <thead>
+                    <tr>
+                      <th scope="col" style="width: 50px;">#</th>
+                      <th scope="col">Camera Name</th>
+                      <th scope="col">Type / Stream</th>
+                      <th scope="col">Status</th>
+                      <th scope="col">24h Uptime</th>
+                      <th scope="col" class="text-end">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="site-cameras-tbody">
+                    <!-- Populated dynamically by site-detail.js -->
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <!-- Arming Schedule Preview Card (Mount point for F-15) -->
+            <section class="pc-card mb-4" aria-labelledby="schedule-card-title">
+              <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 pb-3 border-bottom mb-3">
+                <div>
+                  <h2 class="h5 mb-0" id="schedule-card-title">Arming Schedule</h2>
+                  <span class="pc-small pc-text-secondary" id="schedule-next-change">Next change: disarms at 10:30</span>
+                </div>
+
+                <div class="d-flex align-items-center gap-2">
+                  <span class="pc-badge pc-threat-low pc-tabular" id="schedule-status-badge">
+                    <i class="bi bi-shield-check text-success me-1" aria-hidden="true"></i>
+                    Armed Schedule Active
+                  </span>
+                </div>
+              </div>
+
+              <div class="p-3 rounded-3 bg-light-subtle mb-3">
+                <div class="d-flex align-items-center gap-2 mb-2">
+                  <i class="bi bi-clock-history text-primary fs-5" aria-hidden="true"></i>
+                  <strong class="fs-6" id="schedule-summary-text">Every day 22:30 to 10:30; escalation 3 min</strong>
+                </div>
+                <p class="pc-small pc-text-secondary mb-0">
+                  Perceptra arms intrusion, robbery, and loitering detectors automatically during closed hours. Overnight ranges wrap across midnight seamlessly.
+                </p>
+              </div>
+
+              <!-- Interactive Schedule Grid Mount Point (Task F-15) -->
+              <div id="schedule-editor-mount">
+                <!-- Fallback / Preview 7-day visual bar until F-15 component is loaded -->
+                <div class="d-flex flex-column gap-2" id="schedule-preview-bars">
+                  <!-- Generated by script -->
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <!-- Right Column: Site Settings & Danger Zone -->
+          <div class="col-12 col-xl-4">
+            <!-- Site Configuration Card -->
+            <section class="pc-card mb-4" aria-labelledby="settings-card-title">
+              <h2 class="h5 mb-3" id="settings-card-title">Site Settings</h2>
+
+              <form id="site-settings-form">
+                <div class="mb-3">
+                  <label for="detail-site-name" class="pc-label">Site Name</label>
+                  <input
+                    type="text"
+                    id="detail-site-name"
+                    class="form-control pc-input"
+                    value="Saddar branch"
+                    required>
+                </div>
+
+                <div class="mb-3">
+                  <label for="detail-site-city" class="pc-label">City</label>
+                  <select id="detail-site-city" class="form-select pc-input">
+                    <option value="Karachi" selected>Karachi</option>
+                    <option value="Lahore">Lahore</option>
+                    <option value="Islamabad">Islamabad</option>
+                    <option value="Rawalpindi">Rawalpindi</option>
+                    <option value="Faisalabad">Faisalabad</option>
+                    <option value="Peshawar">Peshawar</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+
+                <div class="mb-3">
+                  <label for="detail-site-address" class="pc-label">Street Address</label>
+                  <textarea
+                    id="detail-site-address"
+                    class="form-control pc-input"
+                    rows="2">Shop 14, Abdullah Haroon Road, Saddar, Karachi</textarea>
+                </div>
+
+                <div class="mb-3">
+                  <label for="detail-site-escalation" class="pc-label">
+                    Escalation Window
+                  </label>
+                  <div class="input-group">
+                    <input
+                      type="number"
+                      id="detail-site-escalation"
+                      class="form-control pc-input pc-tabular"
+                      value="3"
+                      min="1"
+                      max="10">
+                    <span class="input-group-text bg-light-subtle">minutes</span>
+                  </div>
+                  <span class="pc-field-hint">Before critical alerts escalate to SMS/email dispatch.</span>
+                </div>
+
+                <button type="submit" class="btn-pc w-100" id="btn-save-settings" data-perm="site.manage">
+                  <i class="bi bi-save me-1" aria-hidden="true"></i>
+                  <span>Save Site Settings</span>
+                </button>
+              </form>
+            </section>
+
+            <!-- Danger Zone: Delete Site -->
+            <section class="pc-card border-danger mb-4" aria-labelledby="danger-zone-title" data-perm="site.manage">
+              <div class="d-flex align-items-center gap-2 text-danger mb-2">
+                <i class="bi bi-exclamation-octagon-fill fs-5" aria-hidden="true"></i>
+                <h2 class="h6 mb-0 text-danger" id="danger-zone-title">Danger Zone</h2>
+              </div>
+              <p class="pc-small pc-text-secondary mb-3">
+                Deleting this site permanently unlinks its edge agent and removes all connected camera feeds. Historical incident clips remain archived in audit records.
+              </p>
+              <button
+                type="button"
+                class="btn btn-outline-danger btn-sm w-100"
+                id="btn-open-delete-site-modal">
+                <i class="bi bi-trash me-1" aria-hidden="true"></i>
+                <span>Delete Site Permanently</span>
+              </button>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Pairing Code Dialog Modal (Section 7.3 & 8.3 #16) -->
+  <dialog id="pairing-code-dialog" class="pc-dialog" aria-labelledby="pairing-dialog-title">
+    <div class="pc-dialog-header">
+      <div class="d-flex align-items-center gap-2">
+        <div class="pc-avatar bg-primary bg-opacity-10 text-primary" style="width: 32px; height: 32px;">
+          <i class="bi bi-key-fill" aria-hidden="true"></i>
+        </div>
+        <h2 class="h5 mb-0" id="pairing-dialog-title">Agent Pairing Code</h2>
+      </div>
+      <button type="button" class="btn-close" id="btn-close-pairing-dialog" aria-label="Close"></button>
+    </div>
+
+    <div class="pc-dialog-body text-center py-4">
+      <p class="pc-text-secondary mb-3" id="pairing-dialog-copy">
+        Enter this code in the Perceptra Agent on the shop PC within 15 minutes: <strong>K7Q4-M2XD</strong>. It works once.
+      </p>
+
+      <!-- Prominent Monospace Code Display -->
+      <div class="p-3 rounded-3 bg-light-subtle d-inline-flex align-items-center gap-3 border mb-3" style="font-size: 2rem; font-family: var(--pc-font-mono); letter-spacing: 0.2em;">
+        <span class="text-primary fw-bold" id="pairing-code-display">K7Q4-M2XD</span>
+        <button type="button" class="btn-pc-tint btn-sm py-1 px-2" id="btn-copy-pairing-code" title="Copy code to clipboard">
+          <i class="bi bi-clipboard" id="btn-copy-pairing-icon" aria-hidden="true"></i>
+          <span class="pc-small" id="btn-copy-pairing-label">Copy</span>
+        </button>
+      </div>
+
+      <!-- 15-Minute Countdown Timer -->
+      <div class="d-flex align-items-center justify-content-center gap-2 pc-small pc-text-secondary mb-3">
+        <i class="bi bi-hourglass-split text-warning" aria-hidden="true"></i>
+        <span>Expires in: <strong class="pc-tabular text-warning" id="pairing-countdown-timer">14:59</strong></span>
+      </div>
+
+      <div class="text-start bg-light-subtle p-3 rounded-3 pc-small pc-text-secondary">
+        <strong class="d-block pc-text-primary mb-1">How to connect:</strong>
+        <ol class="ps-3 mb-0 d-flex flex-column gap-1">
+          <li>Launch <strong>Perceptra Agent</strong> on the shop computer.</li>
+          <li>Paste or type this 8-character pairing code when prompted.</li>
+          <li>The agent will automatically authenticate and begin streaming local camera telemetry.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="pc-dialog-footer">
+      <button type="button" class="btn-pc-tint" id="btn-done-pairing">Done</button>
+    </div>
+  </dialog>
+
+  <!-- Revoke Agent Confirmation Dialog -->
+  <dialog id="revoke-agent-dialog" class="pc-dialog" aria-labelledby="revoke-dialog-title">
+    <div class="pc-dialog-header">
+      <div class="d-flex align-items-center gap-2 text-danger">
+        <i class="bi bi-slash-circle fs-5" aria-hidden="true"></i>
+        <h2 class="h5 mb-0 text-danger" id="revoke-dialog-title">Revoke Agent Connection?</h2>
+      </div>
+      <button type="button" class="btn-close" id="btn-close-revoke-dialog" aria-label="Close"></button>
+    </div>
+    <div class="pc-dialog-body">
+      <p class="mb-2">
+        Are you sure you want to revoke the Perceptra Agent connection for <strong id="revoke-site-name">Saddar branch</strong>?
+      </p>
+      <p class="pc-small pc-text-secondary mb-0">
+        This will immediately disconnect the edge PC. Video inference and threat alerts from connected CCTV cameras will pause until a new pairing code is entered.
+      </p>
+    </div>
+    <div class="pc-dialog-footer">
+      <button type="button" class="btn-pc-tint" id="btn-cancel-revoke">Cancel</button>
+      <button type="button" class="btn btn-danger" id="btn-confirm-revoke">Revoke Agent</button>
+    </div>
+  </dialog>
+
+  <!-- Delete Site Confirmation Dialog (Type-name required) -->
+  <dialog id="delete-site-dialog" class="pc-dialog" aria-labelledby="delete-site-dialog-title">
+    <div class="pc-dialog-header">
+      <div class="d-flex align-items-center gap-2 text-danger">
+        <i class="bi bi-trash-fill fs-5" aria-hidden="true"></i>
+        <h2 class="h5 mb-0 text-danger" id="delete-site-dialog-title">Delete Site Permanently</h2>
+      </div>
+      <button type="button" class="btn-close" id="btn-close-delete-dialog" aria-label="Close"></button>
+    </div>
+    <form id="delete-site-form">
+      <div class="pc-dialog-body">
+        <p class="mb-2">
+          This action cannot be undone. This will permanently delete <strong id="delete-site-target-name">Saddar branch</strong>, unlink its agent, and disconnect all attached cameras.
+        </p>
+        <div class="mb-3">
+          <label for="delete-site-confirm-input" class="pc-label">
+            Type the site name to confirm: <span class="fw-bold pc-text-primary" id="delete-site-confirm-prompt">Saddar branch</span>
+          </label>
+          <input
+            type="text"
+            id="delete-site-confirm-input"
+            class="form-control pc-input"
+            autocomplete="off"
+            placeholder="Type exact site name">
+          <div id="delete-site-error" class="pc-field-error d-none">
+            Name does not match. Please type the exact site name.
+          </div>
+        </div>
+      </div>
+      <div class="pc-dialog-footer">
+        <button type="button" class="btn-pc-tint" id="btn-cancel-delete">Cancel</button>
+        <button type="submit" class="btn btn-danger" id="btn-confirm-delete" disabled>
+          I understand, delete this site
+        </button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Phone Bottom Navigation Partial -->
+  <div data-include="partials/bottom_nav.html"></div>
+
+  <!-- Mockup Controls Dev Toolbar Partial -->
+  <div data-include="partials/dev_toolbar.html"></div>
+
+  <script src="../../static/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script type="module" src="../../static/js/pages/site-detail.js"></script>
+</body>
+</html>
