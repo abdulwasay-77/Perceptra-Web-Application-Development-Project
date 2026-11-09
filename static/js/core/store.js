@@ -230,6 +230,22 @@ export function updateIncident(incidentId, updaterFn) {
   return currentState.incidents[idx];
 }
 
+export function addShareLink(linkObj) {
+  currentState.shareLinks.unshift(linkObj);
+  saveToStorage();
+  notifyListeners();
+  return linkObj;
+}
+
+export function revokeShareLink(linkId) {
+  const link = currentState.shareLinks.find((l) => l.id === linkId);
+  if (!link) return null;
+  link.status = 'revoked';
+  saveToStorage();
+  notifyListeners();
+  return link;
+}
+
 export function addAuditLogEntry({ action, target }) {
   const actor = getCurrentMember();
   currentState.auditLogs.unshift({
@@ -262,3 +278,4 @@ window.addEventListener('storage', (event) => {
     notifyListeners();
   }
 });
+
