@@ -192,6 +192,196 @@ export function getIncidentById(incidentId) {
   return currentState.incidents.find((inc) => inc.id === incidentId) || null;
 }
 
+export function getSiteById(siteId) {
+  return currentState.sites.find((s) => s.id === siteId) || null;
+}
+
+export function addSite(siteData) {
+  const slug = (siteData.name || 'new-site').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+  const newSite = {
+    id: `site-${slug}-${Date.now().toString(36).slice(-4)}`,
+    name: siteData.name,
+    city: siteData.city || 'Karachi',
+    address: siteData.address || '',
+    timezone: siteData.timezone || 'Asia/Karachi',
+    agentStatus: 'unlinked',
+    agentStatusLabel: 'Agent not linked',
+    agentVersion: '—',
+    agentCpuPct: 0,
+    agentRamPct: 0,
+    agentDiskFreeGb: 0,
+    agentIp: '—',
+    agentHostname: '—',
+    lastHeartbeat: '—',
+    camerasOnline: 0,
+    camerasTotal: 0,
+    armed: false,
+    armedUntil: '—',
+    scheduleSummary: 'Every day 22:30 to 10:30; escalation 3 min',
+    escalationMinutes: Number(siteData.escalationMinutes) || 3,
+    ...siteData
+  };
+  currentState.sites.push(newSite);
+  addAuditLogEntry({ action: 'Site created', target: newSite.name });
+  saveToStorage();
+  notifyListeners();
+  return newSite;
+}
+
+export function updateSite(siteId, partial) {
+  const site = currentState.sites.find((s) => s.id === siteId);
+  if (!site) return null;
+  Object.assign(site, partial);
+  addAuditLogEntry({ action: 'Site updated', target: site.name });
+  saveToStorage();
+  notifyListeners();
+  return site;
+}
+
+export function deleteSite(siteId) {
+  const idx = currentState.sites.findIndex((s) => s.id === siteId);
+  if (idx === -1) return false;
+  const siteName = currentState.sites[idx].name;
+  currentState.sites.splice(idx, 1);
+  currentState.cameras = currentState.cameras.filter((c) => c.siteId !== siteId);
+  addAuditLogEntry({ action: 'Site deleted', target: siteName });
+  saveToStorage();
+  notifyListeners();
+  return true;
+}
+
+export function generatePairingCode(siteId) {
+  const code = 'K7Q4-M2XD';
+  const site = currentState.sites.find((s) => s.id === siteId);
+  if (site) {
+    site.pairingCode = code;
+    site.pairingCodeExpires = Date.now() + 15 * 60 * 1000;
+  }
+  addAuditLogEntry({ action: 'Agent pairing code generated', target: site ? site.name : siteId });
+  saveToStorage();
+  notifyListeners();
+  return { code, expiresSeconds: 900 };
+}
+
+export function revokeAgent(siteId) {
+  const site = currentState.sites.find((s) => s.id === siteId);
+  if (!site) return null;
+  site.agentStatus = 'unlinked';
+  site.agentStatusLabel = 'Agent unlinked';
+  site.agentVersion = '—';
+  site.agentCpuPct = 0;
+  site.agentRamPct = 0;
+  site.lastHeartbeat = '—';
+  addAuditLogEntry({ action: 'Agent revoked', target: site.name });
+  saveToStorage();
+  notifyListeners();
+  return site;
+}
+
+export function getCameraById(cameraId) {
+  return currentState.cameras.find((c) => c.id === cameraId) || null;
+}
+
+export function getCamerasForSite(siteId) {
+  return currentState.cameras.filter((c) => c.siteId === siteId);
+}
+
+export function addCamera(cameraData) {
+  const newNum = currentState.cameras.length + 1;
+  const newId = `cam-${newNum}`;
+  const newCamera = {
+    id: newId,
+    number: newNum,
+    name: cameraData.name || `Camera ${newNum}`,
+    siteId: cameraData.siteId || 'site-saddar',
+    siteName: cameraData.siteName || 'Saddar branch',
+    sourceType: cameraData.sourceType || 'rtsp',
+    brand: cameraData.brand || 'Generic',
+    channel: cameraData.channel || 1,
+    ip: cameraData.ip || '192.168.1.65',
+    port: cameraData.port || 554,
+    rtspUrl: cameraData.rtspUrl || '',
+    resolution: cameraData.resolution || '1920×1080',
+    fps: 15,
+    latencyMs: 120,
+    uptime24hPct: 100.0,
+    status: 'online',
+    statusText: 'Online · 15 fps',
+    alerting: false,
+    scenePreset: cameraData.scenePreset || 'entrance',
+    zones: cameraData.zones || [],
+    detectors: cameraData.detectors || {
+      weapon: { enabled: true, mode: 'always', sensitivity: 80 },
+      robbery: { enabled: true, mode: 'always', sensitivity: 85 },
+      fighting: { enabled: true, mode: 'always', sensitivity: 75 },
+      intrusion: { enabled: true, mode: 'when_armed', sensitivity: 70 },
+      loitering: { enabled: true, mode: 'when_armed', sensitivity: 65, dwellSeconds: 120 },
+      tamper: { enabled: true, mode: 'always', sensitivity: 90 },
+      falldown: { enabled: false, mode: 'when_armed', sensitivity: 60 },
+      crowd: { enabled: false, mode: 'always', sensitivity: 50 }
+    },
+    ...cameraData
+  };
+  currentState.cameras.push(newCamera);
+  const site = currentState.sites.find((s) => s.id === newCamera.siteId);
+  if (site) {
+    site.camerasTotal = (site.camerasTotal || 0) + 1;
+    site.camerasOnline = (site.camerasOnline || 0) + 1;
+  }
+  addAuditLogEntry({ action: 'Camera added', target: newCamera.name });
+  saveToStorage();
+  notifyListeners();
+  return newCamera;
+}
+
+export function updateCamera(cameraId, partial) {
+  const camera = currentState.cameras.find((c) => c.id === cameraId);
+  if (!camera) return null;
+  Object.assign(camera, partial);
+  addAuditLogEntry({ action: 'Camera updated', target: camera.name });
+  saveToStorage();
+  notifyListeners();
+  return camera;
+}
+
+export function deleteCamera(cameraId) {
+  const idx = currentState.cameras.findIndex((c) => c.id === cameraId);
+  if (idx === -1) return false;
+  const camera = currentState.cameras[idx];
+  currentState.cameras.splice(idx, 1);
+  const site = currentState.sites.find((s) => s.id === camera.siteId);
+  if (site) {
+    site.camerasTotal = Math.max(0, (site.camerasTotal || 1) - 1);
+    if (camera.status === 'online') {
+      site.camerasOnline = Math.max(0, (site.camerasOnline || 1) - 1);
+    }
+  }
+  addAuditLogEntry({ action: 'Camera removed', target: camera.name });
+  saveToStorage();
+  notifyListeners();
+  return true;
+}
+
+export function updateCameraZones(cameraId, zones) {
+  const camera = currentState.cameras.find((c) => c.id === cameraId);
+  if (!camera) return null;
+  camera.zones = zones;
+  addAuditLogEntry({ action: 'Camera zones updated', target: camera.name });
+  saveToStorage();
+  notifyListeners();
+  return camera;
+}
+
+export function updateCameraDetectors(cameraId, detectors) {
+  const camera = currentState.cameras.find((c) => c.id === cameraId);
+  if (!camera) return null;
+  camera.detectors = detectors;
+  addAuditLogEntry({ action: 'Camera detectors updated', target: camera.name });
+  saveToStorage();
+  notifyListeners();
+  return camera;
+}
+
 export function getOpenIncidentsCount() {
   if (currentState.scenarioState === 'new_org') return 0;
   return currentState.incidents.filter((inc) =>
@@ -272,10 +462,12 @@ export function subscribe(listener) {
 }
 
 // Listen for cross-tab storage updates
-window.addEventListener('storage', (event) => {
-  if (event.key === STORAGE_KEY) {
-    currentState = loadFromStorage();
-    notifyListeners();
-  }
-});
+if (typeof window !== 'undefined') {
+  window.addEventListener('storage', (event) => {
+    if (event.key === STORAGE_KEY) {
+      currentState = loadFromStorage();
+      notifyListeners();
+    }
+  });
+}
 
