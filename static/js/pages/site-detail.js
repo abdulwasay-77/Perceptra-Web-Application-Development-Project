@@ -16,11 +16,13 @@ import * as store from '../core/store.js';
 import { escapeHtml } from '../core/format.js';
 import { canUser } from '../core/permissions.js';
 import { showToast } from '../core/toast.js';
+import { mountScheduleEditor } from '../components/schedule-editor.js';
 
 let currentSiteId = null;
 let heartbeatTimer = null;
 let countdownTimer = null;
 let countdownSeconds = 15 * 60; // 15 minutes
+let scheduleEditorInstance = null;
 
 export function initSiteDetail() {
   const params = new URLSearchParams(window.location.search);
@@ -345,31 +347,12 @@ function renderCamerasTable(site) {
 }
 
 function renderSchedulePreview(site) {
-  const barsContainer = document.getElementById('schedule-preview-bars');
-  const summaryText = document.getElementById('schedule-summary-text');
-  const nextChangeText = document.getElementById('schedule-next-change');
-
-  if (summaryText) summaryText.textContent = site.scheduleSummary || 'Every day 22:30 to 10:30; escalation 3 min';
-  if (nextChangeText) nextChangeText.textContent = site.armed ? 'Next change: disarms at 10:30' : 'Next change: arms at 22:30';
-
-  if (!barsContainer) return;
-
-  const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-
-  barsContainer.innerHTML = days.map((day) => `
-    <div class="d-flex align-items-center gap-2 pc-small">
-      <span style="width: 36px;" class="fw-semibold pc-text-secondary">${day}</span>
-      <div class="flex-grow-1 d-flex rounded overflow-hidden" style="height: 18px; background: #e2e8f0;">
-        <!-- 00:00 to 10:30 (Armed: 10.5h / 24h = ~43.75%) -->
-        <div style="width: 43.75%; background: var(--pc-brand);" title="${day} 00:00 - 10:30: Armed"></div>
-        <!-- 10:30 to 22:30 (Disarmed: 12h / 24h = 50%) -->
-        <div style="width: 50%; background: #e2e8f0;" title="${day} 10:30 - 22:30: Disarmed (Shop Open)"></div>
-        <!-- 22:30 to 24:00 (Armed: 1.5h / 24h = ~6.25%) -->
-        <div style="width: 6.25%; background: var(--pc-brand);" title="${day} 22:30 - 24:00: Armed"></div>
-      </div>
-      <span class="pc-tabular pc-text-secondary pc-small" style="width: 80px; text-align: right;">22:30–10:30</span>
-    </div>
-  `).join('');
+  const mountEl = document.getElementById('schedule-editor-mount');
+  if (mountEl && (!mountEl.dataset.initialized || mountEl.dataset.siteId !== site.id)) {
+    mountEl.dataset.initialized = 'true';
+    mountEl.dataset.siteId = site.id;
+    scheduleEditorInstance = mountScheduleEditor(mountEl, site.id);
+  }
 }
 
 function setupEventListeners() {
