@@ -469,8 +469,8 @@ boot(({ store, render, permissions, incidentState, modal, toast }) => {
       thumbCanvas.width = 96;
       thumbCanvas.height = 54;
       thumbCanvas.className = 'rounded-2 border flex-shrink-0';
-      thumbCanvas.style.width = '72px';
-      thumbCanvas.style.height = '40px';
+      thumbCanvas.style.width = '56px';
+      thumbCanvas.style.height = '32px';
       thumbCanvas.style.background = '#0B1020';
       thumbCanvas.setAttribute('role', 'img');
       thumbCanvas.setAttribute('aria-label', `${inc.event} scene thumbnail`);
@@ -482,7 +482,7 @@ boot(({ store, render, permissions, incidentState, modal, toast }) => {
 
       const idLink = document.createElement('a');
       idLink.href = `incident_detail.html?id=${encodeURIComponent(inc.id)}`;
-      idLink.className = 'fw-bold text-decoration-none pc-tabular text-dark';
+      idLink.className = 'fw-bold text-decoration-none pc-tabular text-dark text-nowrap';
       idLink.textContent = inc.id;
       idWrap.appendChild(idLink);
 
@@ -527,7 +527,7 @@ boot(({ store, render, permissions, incidentState, modal, toast }) => {
       // 5. Time (PKT)
       const tdTime = document.createElement('td');
       tdTime.setAttribute('data-label', 'Time (PKT)');
-      tdTime.className = 'pc-tabular';
+      tdTime.className = 'pc-tabular text-nowrap';
       tdTime.innerHTML = `
         <div class="fw-semibold text-dark">${inc.time}</div>
         <div class="pc-small pc-text-secondary">${inc.date}</div>

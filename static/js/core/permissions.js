@@ -22,6 +22,7 @@ const ROLE_PERMISSIONS = {
     'incidents.assign',
     'incident.bulk_close',
     'incident.ai_summary',
+    'incident.summary',
     'incident.report',
     'incident.share',
     'incidents.share',
@@ -54,6 +55,7 @@ const ROLE_PERMISSIONS = {
     'incidents.assign',
     'incident.bulk_close',
     'incident.ai_summary',
+    'incident.summary',
     'incident.report',
     'incident.share',
     'incidents.share',
@@ -240,3 +242,4 @@ export function renderAccessDenied(mainEl, role, requiredPerm) {
   card.append(iconWrap, badge, title, desc, btnGroup);
   mainEl.replaceChildren(card);
 }
+
