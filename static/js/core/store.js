@@ -15,8 +15,12 @@ import {
   SITES,
   CAMERAS,
   INCIDENTS,
+  PAYMENTS,
   SHARE_LINKS,
-  AUDIT_LOGS
+  AUDIT_LOGS,
+  PENDING_INVITES,
+  ACTIVE_SESSIONS,
+  USER_ORGANISATIONS
 } from '../mock/data.js';
 
 const STORAGE_KEY = 'perceptra.phase1.store.v1';
@@ -40,8 +44,20 @@ function buildDefaultState() {
     sites: cloneDeep(SITES),
     cameras: cloneDeep(CAMERAS),
     incidents: cloneDeep(INCIDENTS),
+    payments: cloneDeep(PAYMENTS),
     shareLinks: cloneDeep(SHARE_LINKS),
-    auditLogs: cloneDeep(AUDIT_LOGS)
+    auditLogs: cloneDeep(AUDIT_LOGS),
+    pendingInvites: cloneDeep(PENDING_INVITES),
+    sessions: cloneDeep(ACTIVE_SESSIONS),
+    userOrganisations: cloneDeep(USER_ORGANISATIONS),
+    notificationPrefs: {
+      verifiedEmail: true,
+      quietHoursEnabled: false,
+      quietFrom: '11:00',
+      quietTo: '21:00',
+      channelEmail: true,
+      channelBrowser: true
+    }
   };
 }
 
@@ -58,9 +74,14 @@ function loadFromStorage() {
       ...defaults,
       ...parsed,
       organisation: { ...defaults.organisation, ...(parsed.organisation || {}) },
+      notificationPrefs: { ...defaults.notificationPrefs, ...(parsed.notificationPrefs || {}) },
       incidents: Array.isArray(parsed.incidents) && parsed.incidents.length > 0 ? parsed.incidents : defaults.incidents,
       sites: Array.isArray(parsed.sites) && parsed.sites.length > 0 ? parsed.sites : defaults.sites,
-      cameras: Array.isArray(parsed.cameras) && parsed.cameras.length > 0 ? parsed.cameras : defaults.cameras
+      cameras: Array.isArray(parsed.cameras) && parsed.cameras.length > 0 ? parsed.cameras : defaults.cameras,
+      payments: Array.isArray(parsed.payments) && parsed.payments.length > 0 ? parsed.payments : defaults.payments,
+      pendingInvites: Array.isArray(parsed.pendingInvites) ? parsed.pendingInvites : defaults.pendingInvites,
+      sessions: Array.isArray(parsed.sessions) && parsed.sessions.length > 0 ? parsed.sessions : defaults.sessions,
+      userOrganisations: Array.isArray(parsed.userOrganisations) && parsed.userOrganisations.length > 0 ? parsed.userOrganisations : defaults.userOrganisations
     };
   } catch (err) {
     console.warn('[Perceptra store.js] Failed to read localStorage, using defaults:', err);
@@ -434,6 +455,218 @@ export function revokeShareLink(linkId) {
   saveToStorage();
   notifyListeners();
   return link;
+}
+
+export function updateCurrentMemberProfile(partial) {
+  const member = getCurrentMember();
+  if (!member) return null;
+  Object.assign(member, partial);
+  if (partial.name) {
+    const parts = String(partial.name).trim().split(/\s+/);
+    member.initials = parts.length > 1
+      ? `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase()
+      : parts[0].slice(0, 2).toUpperCase();
+  }
+  addAuditLogEntry({ action: 'profile.updated', target: `${member.name} (${member.email})` });
+  saveToStorage();
+  notifyListeners();
+  return member;
+}
+
+export function switchUserOrganisation(orgId) {
+  const target = (currentState.userOrganisations || []).find((o) => o.id === orgId);
+  if (!target) return null;
+  currentState.userOrganisations.forEach((o) => {
+    o.active = o.id === orgId;
+  });
+  currentState.organisation.id = target.id;
+  currentState.organisation.name = target.name;
+  currentState.organisation.location = target.city;
+  addAuditLogEntry({ action: 'organisation.switched', target: target.name });
+  saveToStorage();
+  notifyListeners();
+  return target;
+}
+
+export function revokeSession(sessionId) {
+  const before = currentState.sessions.length;
+  const removed = currentState.sessions.find((s) => s.id === sessionId);
+  currentState.sessions = currentState.sessions.filter((s) => s.id !== sessionId || s.isCurrent);
+  if (currentState.sessions.length !== before && removed) {
+    addAuditLogEntry({ action: 'session.revoked', target: `${removed.device} (${removed.ip})` });
+    saveToStorage();
+    notifyListeners();
+    return true;
+  }
+  return false;
+}
+
+export function updateNotificationPrefs(partialMemberPrefs, partialOrgPrefs = {}) {
+  const member = getCurrentMember();
+  if (member && partialMemberPrefs) {
+    Object.assign(member, partialMemberPrefs);
+    if (typeof partialMemberPrefs.soundEnabled === 'boolean') {
+      currentState.soundEnabled = partialMemberPrefs.soundEnabled;
+    }
+  }
+  if (partialOrgPrefs) {
+    Object.assign(currentState.notificationPrefs, partialOrgPrefs);
+  }
+  addAuditLogEntry({ action: 'notifications.updated', target: member ? member.email : 'Preferences' });
+  saveToStorage();
+  notifyListeners();
+  return { member, notificationPrefs: currentState.notificationPrefs };
+}
+
+export function updateOrganisation(partial) {
+  Object.assign(currentState.organisation, partial);
+  const activeOrgEntry = (currentState.userOrganisations || []).find((o) => o.id === currentState.organisation.id);
+  if (activeOrgEntry && partial.name) {
+    activeOrgEntry.name = partial.name;
+  }
+  addAuditLogEntry({ action: 'organisation.updated', target: currentState.organisation.name });
+  saveToStorage();
+  notifyListeners();
+  return currentState.organisation;
+}
+
+export function updateMemberRole(memberId, newRole) {
+  const member = currentState.members.find((m) => m.id === memberId);
+  if (!member) return { ok: false, error: 'Member not found.' };
+
+  const activeOwners = currentState.members.filter((m) => m.role === 'owner' && m.status === 'active');
+  if (member.role === 'owner' && newRole !== 'owner' && activeOwners.length <= 1) {
+    return {
+      ok: false,
+      error: "This is the only owner. Transfer ownership to someone else before changing their role."
+    };
+  }
+
+  const labelMap = { owner: 'Owner', manager: 'Manager', operator: 'Operator', viewer: 'Viewer' };
+  member.role = newRole;
+  member.roleLabel = labelMap[newRole] || newRole;
+  addAuditLogEntry({ action: 'member.role_changed', target: `${member.name} -> ${member.roleLabel}` });
+  saveToStorage();
+  notifyListeners();
+  return { ok: true, member };
+}
+
+export function toggleMemberActive(memberId) {
+  const member = currentState.members.find((m) => m.id === memberId);
+  if (!member) return { ok: false, error: 'Member not found.' };
+
+  const activeOwners = currentState.members.filter((m) => m.role === 'owner' && m.status === 'active');
+  if (member.role === 'owner' && member.status === 'active' && activeOwners.length <= 1) {
+    return {
+      ok: false,
+      error: "This is the only owner. Transfer ownership to someone else before removing them."
+    };
+  }
+
+  member.status = member.status === 'active' ? 'inactive' : 'active';
+  addAuditLogEntry({
+    action: member.status === 'active' ? 'member.reactivated' : 'member.deactivated',
+    target: member.email
+  });
+  saveToStorage();
+  notifyListeners();
+  return { ok: true, member };
+}
+
+export function addPendingInvite({ email, role }) {
+  if (currentState.role === 'manager' && role === 'owner') {
+    return { ok: false, error: 'Managers cannot invite Owners.' };
+  }
+  const cleanEmail = String(email || '').trim().toLowerCase();
+  if (!cleanEmail) return { ok: false, error: 'Email address is required.' };
+  if (currentState.members.some((m) => m.email.toLowerCase() === cleanEmail)) {
+    return { ok: false, error: `${cleanEmail} is already a team member.` };
+  }
+  if (currentState.pendingInvites.some((i) => i.email.toLowerCase() === cleanEmail)) {
+    return { ok: false, error: `An active invitation was already sent to ${cleanEmail}.` };
+  }
+
+  const labelMap = { owner: 'Owner', manager: 'Manager', operator: 'Operator', viewer: 'Viewer' };
+  const actor = getCurrentMember();
+  const invite = {
+    id: `inv-${Date.now().toString(36)}`,
+    email: cleanEmail,
+    role,
+    roleLabel: labelMap[role] || role,
+    invitedBy: actor ? actor.name : 'Owner',
+    sentAt: '2026-12-04 21:45',
+    expiresAt: '2026-12-11 21:45',
+    status: 'pending'
+  };
+  currentState.pendingInvites.unshift(invite);
+  addAuditLogEntry({ action: 'member.invited', target: `${cleanEmail} (${invite.roleLabel})` });
+  saveToStorage();
+  notifyListeners();
+  return { ok: true, invite };
+}
+
+export function resendPendingInvite(inviteId) {
+  const invite = currentState.pendingInvites.find((i) => i.id === inviteId);
+  if (!invite) return null;
+  invite.sentAt = '2026-12-04 21:46';
+  addAuditLogEntry({ action: 'invite.resent', target: invite.email });
+  saveToStorage();
+  notifyListeners();
+  return invite;
+}
+
+export function cancelPendingInvite(inviteId) {
+  const idx = currentState.pendingInvites.findIndex((i) => i.id === inviteId);
+  if (idx === -1) return false;
+  const [removed] = currentState.pendingInvites.splice(idx, 1);
+  addAuditLogEntry({ action: 'invite.cancelled', target: removed.email });
+  saveToStorage();
+  notifyListeners();
+  return true;
+}
+
+export function changeOrganisationPlan(planObj, options = {}) {
+  if (!planObj) return null;
+  const org = currentState.organisation;
+  org.planId = planObj.id;
+  org.planName = planObj.name;
+  org.planPricePkr = planObj.pricePkr;
+  org.retentionDays = planObj.retentionDays;
+  org.sitesLimit = typeof planObj.sites === 'number' ? planObj.sites : 25;
+  org.camerasLimit = typeof planObj.cameras === 'number' ? planObj.cameras : 50;
+  org.liveStreamsLimit = typeof planObj.liveStreams === 'number' ? planObj.liveStreams : 12;
+  org.webcamsLimit = typeof planObj.browserWebcams === 'number' ? planObj.browserWebcams : 10;
+  org.aiSummariesLimit = typeof planObj.aiSummariesPerMonth === 'number' ? planObj.aiSummariesPerMonth : 9999;
+  org.status = planObj.id === 'trial' ? 'trial' : 'active';
+  if (currentState.scenarioState === 'expired' || currentState.scenarioState === 'limit_reached') {
+    currentState.scenarioState = 'normal';
+  }
+
+  const disabledIds = options.disabledCameraIds || [];
+  if (disabledIds.length > 0) {
+    currentState.cameras.forEach((cam) => {
+      if (disabledIds.includes(cam.id)) {
+        cam.status = 'offline';
+        cam.statusText = 'Disabled (plan downgrade)';
+      }
+    });
+  }
+
+  if (options.paymentMethod && planObj.pricePkr) {
+    currentState.payments.unshift({
+      id: `INV-2026-${13 + currentState.payments.length}`,
+      date: '2026-12-04',
+      plan: `${planObj.name} Plan (Monthly)`,
+      amountPkr: `Rs ${Number(planObj.pricePkr).toLocaleString('en-PK')}`,
+      method: options.paymentMethod,
+      status: 'paid'
+    });
+  }
+
+  addAuditLogEntry({ action: 'billing.plan_changed', target: `${planObj.name} Plan` });
+  saveToStorage();
+  notifyListeners();
+  return org;
 }
 
 export function addAuditLogEntry({ action, target }) {

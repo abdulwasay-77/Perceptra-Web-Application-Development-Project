@@ -1149,3 +1149,71 @@ export const PLATFORM_ORGS = [
     status: 'trial'
   }
 ];
+
+export const PENDING_INVITES = [
+  {
+    id: 'inv-201',
+    email: 'farhan@alnoor.example',
+    role: 'operator',
+    roleLabel: 'Operator',
+    invitedBy: 'Hina Khan',
+    sentAt: '2026-12-03 18:10',
+    expiresAt: '2026-12-10 18:10',
+    status: 'pending'
+  },
+  {
+    id: 'inv-202',
+    email: 'nadia@alnoor.example',
+    role: 'viewer',
+    roleLabel: 'Viewer',
+    invitedBy: 'Ali Raza',
+    sentAt: '2026-12-04 10:25',
+    expiresAt: '2026-12-11 10:25',
+    status: 'pending'
+  }
+];
+
+export const ACTIVE_SESSIONS = [
+  {
+    id: 'ses-1',
+    device: 'Chrome 131 · Windows 11 Desktop',
+    location: 'Karachi, Pakistan',
+    ip: '119.160.98.42',
+    lastSeen: 'Active right now',
+    isCurrent: true
+  },
+  {
+    id: 'ses-2',
+    device: 'Chrome Mobile · Android 14 (Galaxy A54)',
+    location: 'Karachi, Pakistan',
+    ip: '39.46.112.18',
+    lastSeen: '14 minutes ago',
+    isCurrent: false
+  },
+  {
+    id: 'ses-3',
+    device: 'Firefox 132 · Saddar Shop Guard Terminal',
+    location: 'Saddar, Karachi',
+    ip: '192.168.1.10',
+    lastSeen: '2 hours ago',
+    isCurrent: false
+  }
+];
+
+export const USER_ORGANISATIONS = [
+  {
+    id: 'org-alnoor',
+    name: 'Al-Noor Mobile & Electronics',
+    city: 'Karachi',
+    roleLabel: 'Owner',
+    active: true
+  },
+  {
+    id: 'org-alnoor-wh',
+    name: 'Al-Noor Distribution Warehouse',
+    city: 'Korangi, Karachi',
+    roleLabel: 'Manager',
+    active: false
+  }
+];
+

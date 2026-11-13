@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Profile &amp; Security Settings — Perceptra</title>
+  <link rel="icon" href="../../static/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../static/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="../../static/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../../static/css/perceptra.css">
+</head>
+<body data-root="../.." data-layout="app" data-nav="settings" data-settings-tab="profile" data-perm="logged_in">
+  <a class="pc-skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="pc-shell">
+    <div data-include="partials/sidebar.html"></div>
+
+    <div class="pc-main">
+      <div data-include="partials/topbar.html"></div>
+      <div data-include="partials/alert_bar.html"></div>
+
+      <main id="main-content" class="pc-content" tabindex="-1">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3">
+          <div>
+            <span class="pc-eyebrow d-block">ACCOUNT &amp; WORKSPACE SETTINGS</span>
+            <h1 class="pc-page-title mb-0">Profile &amp; Security</h1>
+          </div>
+          <span class="pc-badge pc-badge-neutral pc-tabular" id="profile-role-pill">Owner · Hina Khan</span>
+        </div>
+
+        <!-- Horizontal Settings Sub-Nav -->
+        <div data-include="partials/settings_nav.html"></div>
+
+        <div class="row g-4">
+          <!-- Left Column: Profile Form & Password Change -->
+          <div class="col-12 col-xl-7 d-flex flex-column gap-4">
+            <!-- Profile Details -->
+            <section class="pc-card" aria-labelledby="profile-info-heading">
+              <div class="d-flex align-items-center justify-content-between gap-2 pb-3 border-bottom mb-3">
+                <div>
+                  <h2 id="profile-info-heading" class="h5 mb-0">Personal Details</h2>
+                  <span class="pc-small pc-text-secondary">Update your display name, sign-in email, and contact number</span>
+                </div>
+                <div class="pc-avatar bg-primary bg-opacity-10 text-primary fw-bold" id="profile-avatar-initials">HK</div>
+              </div>
+
+              <form id="profile-details-form" novalidate>
+                <div class="row g-3">
+                  <div class="col-12 col-md-6">
+                    <label for="prof-name" class="pc-label">Full name <span class="text-danger">*</span></label>
+                    <span id="prof-name-hint" class="pc-field-hint">Shown in audit logs and incident timelines.</span>
+                    <input
+                      type="text"
+                      id="prof-name"
+                      name="name"
+                      class="form-control pc-input"
+                      autocomplete="name"
+                      aria-describedby="prof-name-hint prof-name-err"
+                      required>
+                    <div id="prof-name-err" class="pc-field-error" hidden></div>
+                  </div>
+
+                  <div class="col-12 col-md-6">
+                    <label for="prof-email" class="pc-label">Email address <span class="text-danger">*</span></label>
+                    <span id="prof-email-hint" class="pc-field-hint">Used for account recovery and alerts.</span>
+                    <input
+                      type="email"
+                      id="prof-email"
+                      name="email"
+                      class="form-control pc-input"
+                      autocomplete="email"
+                      aria-describedby="prof-email-hint prof-email-err"
+                      required>
+                    <div id="prof-email-err" class="pc-field-error" hidden></div>
+                  </div>
+
+                  <div class="col-12 col-md-6">
+                    <label for="prof-phone" class="pc-label">Mobile phone (PK)</label>
+                    <span id="prof-phone-hint" class="pc-field-hint">Format: +92 3XX XXXXXXX</span>
+                    <input
+                      type="tel"
+                      id="prof-phone"
+                      name="phone"
+                      class="form-control pc-input pc-tabular"
+                      autocomplete="tel"
+                      aria-describedby="prof-phone-hint">
+                  </div>
+
+                  <div class="col-12 col-md-6">
+                    <label for="prof-title" class="pc-label">Title / Position</label>
+                    <span id="prof-title-hint" class="pc-field-hint">Displayed beside your member role.</span>
+                    <input
+                      type="text"
+                      id="prof-title"
+                      name="title"
+                      class="form-control pc-input"
+                      autocomplete="organization-title"
+                      aria-describedby="prof-title-hint">
+                  </div>
+                </div>
+
+                <div class="mt-4 d-flex justify-content-end">
+                  <button type="submit" class="btn-pc">
+                    <i class="bi bi-check2-circle" aria-hidden="true"></i>
+                    <span>Save Profile</span>
+                  </button>
+                </div>
+              </form>
+            </section>
+
+            <!-- Change Password -->
+            <section class="pc-card" aria-labelledby="profile-pwd-heading">
+              <div class="pb-3 border-bottom mb-3">
+                <h2 id="profile-pwd-heading" class="h5 mb-0">Change Password</h2>
+                <span class="pc-small pc-text-secondary">Use a strong passphrase with at least 8 characters. Password managers and paste are supported.</span>
+              </div>
+
+              <form id="profile-password-form" novalidate>
+                <input type="text" name="username" autocomplete="username" value="hina@alnoor.example" hidden>
+                <div class="row g-3">
+                  <div class="col-12">
+                    <label for="pwd-current" class="pc-label">Current password <span class="text-danger">*</span></label>
+                    <div class="input-group">
+                      <input
+                        type="password"
+                        id="pwd-current"
+                        name="currentPassword"
+                        class="form-control pc-input"
+                        autocomplete="current-password"
+                        required>
+                      <button type="button" class="btn btn-outline-secondary" data-toggle-pwd="pwd-current" aria-pressed="false" aria-label="Show current password">
+                        <i class="bi bi-eye" aria-hidden="true"></i>
+                      </button>
+                    </div>
+                    <div id="pwd-current-err" class="pc-field-error" hidden></div>
+                  </div>
+
+                  <div class="col-12 col-md-6">
+                    <label for="pwd-new" class="pc-label">New password <span class="text-danger">*</span></label>
+                    <span id="pwd-new-hint" class="pc-field-hint">Minimum 8 characters; mix letters &amp; numbers.</span>
+                    <div class="input-group">
+                      <input
+                        type="password"
+                        id="pwd-new"
+                        name="newPassword"
+                        class="form-control pc-input"
+                        autocomplete="new-password"
+                        aria-describedby="pwd-new-hint pwd-new-err"
+                        minlength="8"
+                        required>
+                      <button type="button" class="btn btn-outline-secondary" data-toggle-pwd="pwd-new" aria-pressed="false" aria-label="Show new password">
+                        <i class="bi bi-eye" aria-hidden="true"></i>
+                      </button>
+                    </div>
+                    <div id="pwd-new-err" class="pc-field-error" hidden></div>
+                  </div>
+
+                  <div class="col-12 col-md-6">
+                    <label for="pwd-confirm" class="pc-label">Confirm new password <span class="text-danger">*</span></label>
+                    <span class="pc-field-hint">Re-enter your new password to confirm.</span>
+                    <div class="input-group">
+                      <input
+                        type="password"
+                        id="pwd-confirm"
+                        name="confirmPassword"
+                        class="form-control pc-input"
+                        autocomplete="new-password"
+                        required>
+                      <button type="button" class="btn btn-outline-secondary" data-toggle-pwd="pwd-confirm" aria-pressed="false" aria-label="Show confirm password">
+                        <i class="bi bi-eye" aria-hidden="true"></i>
+                      </button>
+                    </div>
+                    <div id="pwd-confirm-err" class="pc-field-error" hidden></div>
+                  </div>
+                </div>
+
+                <div class="mt-4 d-flex justify-content-end">
+                  <button type="submit" class="btn-pc-tint">
+                    <i class="bi bi-key" aria-hidden="true"></i>
+                    <span>Update Password</span>
+                  </button>
+                </div>
+              </form>
+            </section>
+          </div>
+
+          <!-- Right Column: TOTP 2FA, Org Switcher, Active Sessions -->
+          <div class="col-12 col-xl-5 d-flex flex-column gap-4">
+            <!-- Two-Factor Authentication -->
+            <section class="pc-card" aria-labelledby="profile-2fa-heading">
+              <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 pb-3 border-bottom mb-3">
+                <div>
+                  <h2 id="profile-2fa-heading" class="h5 mb-0">Two-Factor Authentication (TOTP)</h2>
+                  <span class="pc-small pc-text-secondary">Authenticator app (Google Authenticator / 1Password)</span>
+                </div>
+                <span class="pc-badge pc-threat-low" id="profile-2fa-badge">Enabled</span>
+              </div>
+
+              <div id="profile-2fa-active-box" class="mb-3">
+                <p class="pc-small pc-text-secondary mb-3">
+                  Your account requires a 6-digit TOTP verification code whenever you sign in from a new device.
+                </p>
+                <div class="d-flex flex-wrap gap-2">
+                  <button type="button" id="btn-rotate-2fa" class="btn-pc-tint btn-sm">Rotate QR Key</button>
+                  <button type="button" id="btn-disable-2fa" class="btn-pc-tint btn-sm text-danger">Disable 2FA</button>
+                </div>
+              </div>
+
+              <div id="profile-2fa-setup-box" hidden>
+                <div class="d-flex flex-wrap align-items-center gap-3 p-3 rounded-3 bg-light border mb-3">
+                  <div class="pc-totp-qr flex-shrink-0">
+                    <svg width="124" height="124" viewBox="0 0 25 25" role="img" aria-label="TOTP Authenticator QR code">
+                      <rect width="25" height="25" fill="#ffffff"/>
+                      <path fill="#0B1020" d="M1 1h7v7H1zM2 2v5h5V2zM3 3h3v3H3zM17 1h7v7h-7zM18 2v5h5V2zM19 3h3v3h-3zM1 17h7v7H1zM2 18v5h5v-5zM3 19h3v3H3zM10 1h2v2h-2zM13 2h2v3h-2zM10 5h4v2h-4zM1 10h3v2H1zM6 9h3v3H6zM11 9h4v4h-4zM16 10h2v4h-2zM20 9h4v2h-4zM19 13h5v2h-5zM2 13h4v2H2zM8 14h2v3H8zM12 15h3v3h-3zM17 16h3v2h-3zM21 16h3v4h-3zM10 19h2v5h-2zM14 20h4v2h-4zM19 21h5v3h-5zM14 23h3v1h-3z"/>
+                    </svg>
+                  </div>
+                  <div class="flex-grow-1">
+                    <div class="fw-semibold pc-small mb-1">1. Scan QR or enter manual key</div>
+                    <code class="d-block p-2 rounded bg-white border pc-tabular mb-2">JBSW Y3DP EHPK 3PXP</code>
+                    <p class="pc-small pc-text-secondary mb-0">Enter any 6 digits (e.g. <code>482910</code>) to confirm setup in Phase 1 demo mode.</p>
+                  </div>
+                </div>
+
+                <form id="profile-2fa-verify-form" novalidate>
+                  <label for="totp-code-input" class="pc-label">6-digit authenticator code <span class="text-danger">*</span></label>
+                  <div class="d-flex gap-2">
+                    <input
+                      type="text"
+                      id="totp-code-input"
+                      name="otp"
+                      inputmode="numeric"
+                      pattern="[0-9]{6}"
+                      maxlength="6"
+                      autocomplete="one-time-code"
+                      placeholder="482910"
+                      class="form-control pc-input pc-tabular"
+                      required>
+                    <button type="submit" class="btn-pc flex-shrink-0">Verify Code</button>
+                  </div>
+                  <div id="totp-code-err" class="pc-field-error" hidden></div>
+                </form>
+              </div>
+            </section>
+
+            <!-- Organisation Switcher -->
+            <section class="pc-card" aria-labelledby="profile-org-switch-heading">
+              <div class="pb-3 border-bottom mb-3">
+                <h2 id="profile-org-switch-heading" class="h5 mb-0">Your Organisations</h2>
+                <span class="pc-small pc-text-secondary">Switch workspace context without signing out</span>
+              </div>
+              <div id="profile-org-list" class="d-flex flex-column gap-2"></div>
+            </section>
+
+            <!-- Active Sessions -->
+            <section class="pc-card" aria-labelledby="profile-sessions-heading">
+              <div class="pb-3 border-bottom mb-3">
+                <h2 id="profile-sessions-heading" class="h5 mb-0">Active Sessions</h2>
+                <span class="pc-small pc-text-secondary">Signed-in browsers and control-room terminals</span>
+              </div>
+              <div id="profile-sessions-list" class="d-flex flex-column gap-2"></div>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div data-include="partials/bottom_nav.html"></div>
+  <div data-include="partials/dev_toolbar.html"></div>
+
+  <script src="../../static/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script type="module" src="../../static/js/pages/settings-profile.js"></script>
+</body>
+</html>
