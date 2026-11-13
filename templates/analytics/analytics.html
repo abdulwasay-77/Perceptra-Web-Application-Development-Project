@@ -102,7 +102,7 @@
                 type="search"
                 id="analytics-nl-input"
                 name="q"
-                placeholder="Filter analytics e.g. 'high alerts on Cash counter after 22:00' or 'Saddar weapon'"
+                placeholder="e.g. 'weapon at cash counter after 22:00'"
                 autocorrect="off"
                 autocapitalize="off"
                 spellcheck="false">
@@ -178,14 +178,14 @@
             <!-- Chart 1: Events by Type -->
             <div class="col-12 col-lg-7">
               <section class="pc-card h-100" aria-labelledby="chart-title-type">
-                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+                <div class="d-flex align-items-start justify-content-between gap-2 mb-3">
                   <div>
                     <h2 id="chart-title-type" class="h5 mb-0">Events by type</h2>
                     <span class="pc-small pc-text-secondary">Triggered AI rules &amp; device health incidents</span>
                   </div>
                   <button
                     type="button"
-                    class="btn-pc-tint btn-sm"
+                    class="btn-pc-tint btn-sm flex-shrink-0"
                     data-chart-table-toggle
                     aria-expanded="false"
                     aria-controls="panel-table-type">
@@ -216,14 +216,14 @@
             <!-- Chart 2: Events by Threat Level (ONLY chart using Threat palette) -->
             <div class="col-12 col-lg-5">
               <section class="pc-card h-100" aria-labelledby="chart-title-threat">
-                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+                <div class="d-flex align-items-start justify-content-between gap-2 mb-3">
                   <div>
                     <h2 id="chart-title-threat" class="h5 mb-0">Events by threat level</h2>
-                    <span class="pc-small pc-text-secondary">Critical, High, Medium, and Low distribution</span>
+                    <span class="pc-small pc-text-secondary">Critical, High, Medium, and Low split</span>
                   </div>
                   <button
                     type="button"
-                    class="btn-pc-tint btn-sm"
+                    class="btn-pc-tint btn-sm flex-shrink-0"
                     data-chart-table-toggle
                     aria-expanded="false"
                     aria-controls="panel-table-threat">
