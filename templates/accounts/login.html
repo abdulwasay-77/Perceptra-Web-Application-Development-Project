@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log In — Perceptra</title>
+  <link rel="icon" type="image/svg+xml" href="../../static/img/favicon.svg">
+  <link rel="stylesheet" href="../../static/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="../../static/vendor/bootstrap-icons/bootstrap-icons.css">
+  <link rel="stylesheet" href="../../static/css/tokens.css">
+  <link rel="stylesheet" href="../../static/css/perceptra.css">
+</head>
+<body data-root="../.." data-layout="public" data-account-page="login">
+  <div data-include="partials/public_nav.html"></div>
+
+  <main id="main-content" class="pc-auth-shell">
+    <section class="pc-auth-card" aria-labelledby="lg-heading">
+      <!-- Step 1: Credentials -->
+      <div id="lg-credentials-panel">
+        <div class="mb-3">
+          <p class="text-uppercase fw-semibold small text-primary mb-1">Al-Noor Security Portal</p>
+          <h1 id="lg-heading" class="h3 fw-bold mb-1">Log in to Perceptra</h1>
+          <p class="small text-secondary mb-0">Phase 1 demo users: <code>hina@alnoor.example</code> (Owner, 2FA) or <code>bilal@alnoor.example</code> (Operator).</p>
+        </div>
+
+        <div id="lg-form-alert" class="alert alert-danger py-2 px-3 small d-flex align-items-start gap-2" role="alert" hidden>
+          <i class="bi bi-exclamation-octagon-fill mt-1 flex-shrink-0" aria-hidden="true"></i>
+          <span data-alert-text></span>
+        </div>
+
+        <form id="lg-form" novalidate class="d-grid gap-3">
+          <div class="pc-field-group">
+            <label for="lg-email" class="form-label fw-semibold">Email address</label>
+            <input id="lg-email" name="email" type="email" class="form-control pc-input" autocomplete="username" spellcheck="false" enterkeyhint="next" required value="hina@alnoor.example">
+          </div>
+
+          <div class="pc-field-group">
+            <div class="d-flex justify-content-between align-items-baseline mb-1">
+              <label for="lg-password" class="form-label fw-semibold mb-0">Password</label>
+              <a href="password_reset_request.html" class="small text-decoration-none">Forgot password?</a>
+            </div>
+            <div class="pc-password-wrap">
+              <input id="lg-password" name="password" type="password" class="form-control pc-input" autocomplete="current-password" enterkeyhint="done" required placeholder="Any 8+ chars in demo">
+              <button type="button" class="pc-password-toggle" data-password-toggle="lg-password" aria-label="Show password" aria-pressed="false">
+                <i class="bi bi-eye" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" value="1" id="lg-remember" checked>
+            <label class="form-check-label small" for="lg-remember">Keep me signed in on this guard PC</label>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg w-100">Log in</button>
+        </form>
+
+        <div class="d-flex flex-wrap justify-content-between gap-2 mt-3">
+          <button type="button" id="lg-sim-fail-btn" class="btn btn-outline-danger btn-sm">Simulate wrong login (5x lockout)</button>
+          <a href="login.html?2fa=1" class="btn btn-outline-secondary btn-sm">Preview 2FA step</a>
+        </div>
+      </div>
+
+      <!-- Step 2: 2FA TOTP (?2fa=1) -->
+      <div id="lg-2fa-panel" hidden>
+        <div class="mb-3">
+          <span class="badge text-bg-primary mb-2"><i class="bi bi-shield-lock me-1" aria-hidden="true"></i> Two-Factor Authentication</span>
+          <h2 class="h3 fw-bold mb-1">Enter your 6-digit code</h2>
+          <p class="small text-secondary mb-0">Open your authenticator app for Hina Khan (Owner) or enter demo code <code>482910</code>.</p>
+        </div>
+
+        <div id="lg-2fa-alert" class="alert alert-danger py-2 px-3 small d-flex align-items-start gap-2" role="alert" hidden>
+          <i class="bi bi-exclamation-octagon-fill mt-1 flex-shrink-0" aria-hidden="true"></i>
+          <span data-alert-text></span>
+        </div>
+
+        <form id="lg-2fa-form" novalidate class="d-grid gap-3">
+          <div class="pc-field-group">
+            <label for="lg-otp-code" class="form-label fw-semibold">6-digit authenticator code</label>
+            <div id="lg-otp-hint" class="form-text mb-1 mt-0">Digits only; autofill and paste supported.</div>
+            <input id="lg-otp-code" name="otp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" enterkeyhint="done" required aria-describedby="lg-otp-hint" class="form-control pc-otp-input" placeholder="••••••">
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg w-100">Verify &amp; open dashboard</button>
+          <button type="button" id="lg-back-creds-btn" class="btn btn-outline-secondary w-100">Use a different account</button>
+        </form>
+      </div>
+
+      <hr class="my-4">
+      <p class="small text-center text-secondary mb-0">
+        New branch owner? <a href="signup.html" class="fw-semibold text-decoration-none">Start 14-day free trial</a>
+      </p>
+    </section>
+  </main>
+
+  <div data-include="partials/public_footer.html"></div>
+
+  <script src="../../static/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script type="module" src="../../static/js/pages/accounts.js"></script>
+</body>
+</html>

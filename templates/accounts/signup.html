@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create Account — Perceptra</title>
+  <link rel="icon" type="image/svg+xml" href="../../static/img/favicon.svg">
+  <link rel="stylesheet" href="../../static/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="../../static/vendor/bootstrap-icons/bootstrap-icons.css">
+  <link rel="stylesheet" href="../../static/css/tokens.css">
+  <link rel="stylesheet" href="../../static/css/perceptra.css">
+</head>
+<body data-root="../.." data-layout="public" data-account-page="signup">
+  <div data-include="partials/public_nav.html"></div>
+
+  <main id="main-content" class="pc-auth-shell">
+    <section class="pc-auth-card" aria-labelledby="su-heading">
+      <div class="mb-3">
+        <p class="text-uppercase fw-semibold small text-primary mb-1">Start 14-day free trial</p>
+        <h1 id="su-heading" class="h3 fw-bold mb-1">Create your workspace</h1>
+        <p class="small text-secondary mb-0">No credit card needed. Set up RTSP or webcam alerts in minutes.</p>
+      </div>
+
+      <div id="su-plan-badge" class="alert alert-primary py-2 px-3 small fw-semibold" hidden></div>
+      <div id="su-form-alert" class="alert alert-danger py-2 px-3 small d-flex align-items-start gap-2" role="alert" hidden>
+        <i class="bi bi-exclamation-octagon-fill mt-1 flex-shrink-0" aria-hidden="true"></i>
+        <span data-alert-text></span>
+      </div>
+
+      <form id="su-form" novalidate class="d-grid gap-3">
+        <div class="pc-field-group">
+          <label for="su-name" class="form-label fw-semibold">Full name</label>
+          <input id="su-name" name="name" type="text" class="form-control pc-input" autocomplete="name" enterkeyhint="next" required placeholder="e.g. Tariq Mehmood" aria-describedby="su-name-hint">
+          <div id="su-name-hint" class="form-text">Used on incident acknowledgment logs and team invites.</div>
+        </div>
+
+        <div class="pc-field-group">
+          <label for="su-org" class="form-label fw-semibold">Shop or organisation name</label>
+          <input id="su-org" name="organization" type="text" class="form-control pc-input" autocomplete="organization" enterkeyhint="next" required placeholder="e.g. Clifton Mobile Hub">
+        </div>
+
+        <div class="pc-field-group">
+          <div class="d-flex flex-wrap justify-content-between align-items-baseline gap-1 mb-1">
+            <label for="su-email" class="form-label fw-semibold mb-0">Work email</label>
+            <button type="button" id="su-fill-existing-btn" class="btn btn-link btn-sm p-0 text-decoration-none">Test taken email (hina@alnoor.example)</button>
+          </div>
+          <input id="su-email" name="email" type="email" class="form-control pc-input" autocomplete="email" spellcheck="false" enterkeyhint="next" required placeholder="owner@shop.pk">
+        </div>
+
+        <div class="pc-field-group">
+          <label for="su-password" class="form-label fw-semibold">Password</label>
+          <ul id="su-password-rules" class="pc-rule-list" aria-label="Password requirements">
+            <li class="pc-rule-item" data-rule="minLen"><i class="bi bi-circle" aria-hidden="true"></i><span>At least 8 characters long</span></li>
+            <li class="pc-rule-item" data-rule="hasLetter"><i class="bi bi-circle" aria-hidden="true"></i><span>Contains at least 1 letter</span></li>
+            <li class="pc-rule-item" data-rule="hasDigitOrSymbol"><i class="bi bi-circle" aria-hidden="true"></i><span>Contains at least 1 number or symbol (pasting allowed)</span></li>
+          </ul>
+          <div class="pc-password-wrap">
+            <input id="su-password" name="password" type="password" class="form-control pc-input" autocomplete="new-password" enterkeyhint="done" minlength="8" required aria-describedby="su-password-rules">
+            <button type="button" class="pc-password-toggle" data-password-toggle="su-password" aria-label="Show password" aria-pressed="false">
+              <i class="bi bi-eye" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-lg w-100 mt-1">Create free account</button>
+      </form>
+
+      <hr class="my-4">
+      <p class="small text-center text-secondary mb-0">
+        Already registered? <a href="login.html" class="fw-semibold text-decoration-none">Log in to Perceptra</a>
+      </p>
+    </section>
+  </main>
+
+  <div data-include="partials/public_footer.html"></div>
+
+  <script src="../../static/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script type="module" src="../../static/js/pages/accounts.js"></script>
+</body>
+</html>

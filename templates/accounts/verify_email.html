@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Verify Email — Perceptra</title>
+  <link rel="icon" type="image/svg+xml" href="../../static/img/favicon.svg">
+  <link rel="stylesheet" href="../../static/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="../../static/vendor/bootstrap-icons/bootstrap-icons.css">
+  <link rel="stylesheet" href="../../static/css/tokens.css">
+  <link rel="stylesheet" href="../../static/css/perceptra.css">
+</head>
+<body data-root="../.." data-layout="public" data-account-page="verify_email">
+  <div data-include="partials/public_nav.html"></div>
+
+  <main id="main-content" class="pc-auth-shell">
+    <section class="pc-auth-card" aria-labelledby="ve-heading">
+      <!-- Pending State -->
+      <div id="ve-pending-panel">
+        <div class="d-inline-flex align-items-center justify-content-center rounded-circle bg-primary-subtle text-primary mb-3" style="width: 48px; height: 48px;">
+          <i class="bi bi-envelope-check fs-4" aria-hidden="true"></i>
+        </div>
+        <h1 id="ve-heading" class="h3 fw-bold mb-2">Check your inbox</h1>
+        <p class="text-secondary mb-3">
+          We sent a verification link to <strong id="ve-target-email">owner@newshop.example</strong>. Click the link inside the email to activate alerting.
+        </p>
+        <div class="d-grid gap-2 mb-3">
+          <a href="verify_email.html?state=verified" class="btn btn-primary">Simulate clicking email verify link</a>
+          <button type="button" id="ve-resend-btn" class="btn btn-outline-secondary">Resend verification email</button>
+        </div>
+      </div>
+
+      <!-- Verified State (?state=verified) -->
+      <div id="ve-verified-panel" hidden>
+        <div class="d-inline-flex align-items-center justify-content-center rounded-circle bg-success-subtle text-success mb-3" style="width: 48px; height: 48px;">
+          <i class="bi bi-patch-check-fill fs-4" aria-hidden="true"></i>
+        </div>
+        <h2 class="h3 fw-bold mb-2">Email verified</h2>
+        <p class="text-secondary mb-3">
+          Your Perceptra account is active. Next step: pair your shop CCTV agent or test a browser webcam.
+        </p>
+        <div class="d-grid gap-2">
+          <a href="../onboarding/welcome.html" class="btn btn-primary">Continue to onboarding</a>
+          <a href="login.html" class="btn btn-outline-secondary">Go to login</a>
+        </div>
+      </div>
+
+      <!-- Expired State (?state=expired) -->
+      <div id="ve-expired-panel" hidden>
+        <div class="d-inline-flex align-items-center justify-content-center rounded-circle bg-warning-subtle text-warning-emphasis mb-3" style="width: 48px; height: 48px;">
+          <i class="bi bi-clock-history fs-4" aria-hidden="true"></i>
+        </div>
+        <h2 class="h3 fw-bold mb-2">Verification link expired</h2>
+        <p class="text-secondary mb-3">
+          For security, verification links expire after 24 hours. Request a fresh link to finish verifying your email.
+        </p>
+        <div class="d-grid gap-2">
+          <button type="button" id="ve-request-fresh-btn" class="btn btn-primary">Send a fresh verification link</button>
+          <a href="signup.html" class="btn btn-outline-secondary">Back to sign up</a>
+        </div>
+      </div>
+
+      <hr class="my-4">
+      <div class="d-flex flex-wrap justify-content-center gap-3 small">
+        <span class="text-secondary">Preview states:</span>
+        <a href="verify_email.html" class="text-decoration-none">Pending</a>
+        <a href="verify_email.html?state=verified" class="text-decoration-none">Verified</a>
+        <a href="verify_email.html?state=expired" class="text-decoration-none">Expired</a>
+      </div>
+    </section>
+  </main>
+
+  <div data-include="partials/public_footer.html"></div>
+
+  <script src="../../static/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script type="module" src="../../static/js/pages/accounts.js"></script>
+</body>
+</html>
