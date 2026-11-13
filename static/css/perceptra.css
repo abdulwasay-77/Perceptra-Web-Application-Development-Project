@@ -2452,12 +2452,12 @@ dialog::backdrop {
 
 .pc-scene-tab {
   min-height: 44px;
-  padding: 0.45rem 0.9rem;
+  padding: 0.45rem 0.72rem;
   border-radius: 8px;
   border: 1px solid rgba(148, 163, 184, 0.28);
   background-color: rgba(30, 41, 59, 0.7);
   color: #cbd5e1;
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
   font-weight: 600;
   cursor: pointer;
 }
