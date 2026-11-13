@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hash-Chained Audit Log — Perceptra</title>
+  <link rel="icon" href="../../static/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../static/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="../../static/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../../static/css/perceptra.css">
+</head>
+<body data-root="../.." data-layout="app" data-nav="settings" data-settings-tab="audit" data-perm="audit.view">
+  <a class="pc-skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="pc-shell">
+    <div data-include="partials/sidebar.html"></div>
+
+    <div class="pc-main">
+      <div data-include="partials/topbar.html"></div>
+      <div data-include="partials/alert_bar.html"></div>
+
+      <main id="main-content" class="pc-content" tabindex="-1">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3">
+          <div>
+            <span class="pc-eyebrow d-block">IMMUTABLE SECURITY LEDGER · SHA-256 HASH CHAIN</span>
+            <h1 class="pc-page-title mb-0">Audit Log</h1>
+          </div>
+          <div class="d-flex flex-wrap gap-2">
+            <button type="button" id="btn-reverify-chain" class="btn-pc-tint">
+              <i class="bi bi-shield-check" aria-hidden="true"></i>
+              <span>Verify Hash Chain</span>
+            </button>
+            <button type="button" id="btn-export-audit-csv" class="btn-pc">
+              <i class="bi bi-download" aria-hidden="true"></i>
+              <span>Export CSV</span>
+            </button>
+          </div>
+        </div>
+
+        <div data-include="partials/settings_nav.html"></div>
+
+        <!-- Hash-Chain Verification Status Card -->
+        <section class="pc-card mb-4" aria-labelledby="audit-chain-heading">
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+            <div class="d-flex align-items-center gap-3">
+              <div class="pc-avatar bg-success bg-opacity-10 text-success">
+                <i class="bi bi-link-45deg fs-4" aria-hidden="true"></i>
+              </div>
+              <div>
+                <div class="d-flex flex-wrap align-items-center gap-2">
+                  <h2 id="audit-chain-heading" class="h6 mb-0">Cryptographic Chain Integrity</h2>
+                  <span class="pc-badge pc-threat-low" id="audit-chain-status">Verified ✓</span>
+                </div>
+                <p class="pc-small pc-text-secondary mb-0" id="audit-chain-summary">
+                  Each record links sequentially to the previous SHA-256 digest using Web Crypto.
+                </p>
+              </div>
+            </div>
+            <div class="text-end">
+              <span class="pc-small pc-text-muted d-block">Head Chain Digest</span>
+              <code class="pc-hash pc-tabular" id="audit-chain-tip">Computing…</code>
+            </div>
+          </div>
+        </section>
+
+        <!-- Filter Bar -->
+        <section class="pc-card mb-4" aria-label="Filter audit events">
+          <search>
+            <form id="audit-filter-form" class="row g-3 align-items-end">
+              <div class="col-12 col-sm-6 col-lg-3">
+                <label for="audit-filter-actor" class="pc-label mb-1">Actor</label>
+                <select id="audit-filter-actor" class="form-select pc-input">
+                  <option value="all">All actors</option>
+                </select>
+              </div>
+
+              <div class="col-12 col-sm-6 col-lg-3">
+                <label for="audit-filter-action" class="pc-label mb-1">Action</label>
+                <select id="audit-filter-action" class="form-select pc-input">
+                  <option value="all">All actions</option>
+                </select>
+              </div>
+
+              <div class="col-6 col-lg-2">
+                <label for="audit-filter-from" class="pc-label mb-1">From date</label>
+                <input type="date" id="audit-filter-from" class="form-control pc-input">
+              </div>
+
+              <div class="col-6 col-lg-2">
+                <label for="audit-filter-to" class="pc-label mb-1">To date</label>
+                <input type="date" id="audit-filter-to" class="form-control pc-input">
+              </div>
+
+              <div class="col-12 col-lg-2 d-flex gap-2">
+                <input
+                  type="search"
+                  id="audit-filter-keyword"
+                  class="form-control pc-input"
+                  placeholder="Keyword…"
+                  aria-label="Filter audit log by keyword">
+                <button type="button" id="audit-filter-reset" class="btn-pc-tint px-3" title="Reset filters">Reset</button>
+              </div>
+            </form>
+          </search>
+        </section>
+
+        <!-- Audit Log Table -->
+        <section class="pc-card" aria-labelledby="audit-table-heading">
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+            <div>
+              <h2 id="audit-table-heading" class="h5 mb-0">Recorded Events</h2>
+              <span class="pc-small pc-text-secondary pc-tabular" id="audit-count-label">0 entries shown</span>
+            </div>
+          </div>
+
+          <div class="pc-table-wrap" tabindex="0" role="region" aria-labelledby="audit-table-heading">
+            <table class="pc-table pc-table-stack">
+              <caption class="visually-hidden">Filterable hash-chained audit trail</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Time (PKT)</th>
+                  <th scope="col">Actor</th>
+                  <th scope="col">Action</th>
+                  <th scope="col">Target</th>
+                  <th scope="col">Source IP</th>
+                  <th scope="col">Chain Hash</th>
+                </tr>
+              </thead>
+              <tbody id="audit-logs-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div data-include="partials/bottom_nav.html"></div>
+  <div data-include="partials/dev_toolbar.html"></div>
+
+  <script src="../../static/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script type="module" src="../../static/js/pages/settings-audit.js"></script>
+</body>
+</html>
