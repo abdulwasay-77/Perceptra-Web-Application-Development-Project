@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Analytics &amp; Reports — Perceptra</title>
+  <link rel="icon" href="../../static/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../static/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="../../static/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../../static/css/perceptra.css">
+</head>
+<body data-root="../.." data-layout="app" data-nav="analytics" data-perm="analytics.view">
+  <a class="pc-skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="pc-shell">
+    <!-- Night Scan Sidebar Partial -->
+    <div data-include="partials/sidebar.html"></div>
+
+    <div class="pc-main">
+      <!-- Topbar Partial -->
+      <div data-include="partials/topbar.html"></div>
+
+      <!-- Sticky Critical Alert Bar Partial -->
+      <div data-include="partials/alert_bar.html"></div>
+
+      <!-- Main Analytics Content -->
+      <main id="main-content" class="pc-content" tabindex="-1">
+        <!-- Page Header -->
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+          <div>
+            <span class="pc-eyebrow d-block">THREAT ANALYTICS &amp; OPERATIONAL TELEMETRY · PKT (UTC+5)</span>
+            <div class="d-flex flex-wrap align-items-center gap-2">
+              <h1 class="pc-page-title mb-0">Analytics</h1>
+              <span class="pc-badge pc-badge-neutral pc-tabular" id="analytics-scope-badge">Last 30 days · 0 events</span>
+            </div>
+          </div>
+
+          <div class="d-flex flex-wrap align-items-center gap-2">
+            <button
+              type="button"
+              class="btn-pc-tint"
+              id="analytics-export-csv-btn"
+              data-perm="analytics.export">
+              <i class="bi bi-download" aria-hidden="true"></i>
+              <span>Export CSV</span>
+            </button>
+            <button
+              type="button"
+              class="btn-pc"
+              id="analytics-export-pdf-btn">
+              <i class="bi bi-file-earmark-pdf" aria-hidden="true"></i>
+              <span>Monthly PDF</span>
+              <span class="badge bg-white bg-opacity-25 ms-1 pc-small">Phase 2</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Period Selector & Natural-Language Search Controls -->
+        <section class="pc-card mb-4" aria-label="Analytics time range and search filters">
+          <search>
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3">
+              <!-- Period Buttons -->
+              <div class="d-flex flex-wrap align-items-center gap-2">
+                <span class="pc-small fw-semibold text-uppercase pc-text-secondary me-1">Time Period:</span>
+                <div class="pc-period-group" role="group" aria-label="Select analytics reporting period">
+                  <button type="button" class="pc-period-btn" data-period="7" aria-pressed="false">7 days</button>
+                  <button type="button" class="pc-period-btn is-active" data-period="30" aria-pressed="true">30 days</button>
+                  <button type="button" class="pc-period-btn" data-period="90" aria-pressed="false">90 days</button>
+                  <button type="button" class="pc-period-btn" data-period="custom" aria-pressed="false">Custom</button>
+                </div>
+              </div>
+
+              <!-- Quick Example Search Prompts -->
+              <div class="d-flex flex-wrap align-items-center gap-1">
+                <span class="pc-small pc-text-muted me-1">Try:</span>
+                <button type="button" class="btn-pc-tint btn-sm py-1 px-2" data-nl-preset="weapon last 30 days">weapon alerts</button>
+                <button type="button" class="btn-pc-tint btn-sm py-1 px-2" data-nl-preset="cash counter after 21:00">cash counter night</button>
+                <button type="button" class="btn-pc-tint btn-sm py-1 px-2" data-nl-preset="false alarms">false alarms</button>
+              </div>
+            </div>
+
+            <!-- Custom Date Range Row -->
+            <div id="analytics-custom-dates" class="row g-2 align-items-end pb-3 mb-3 border-bottom" hidden>
+              <div class="col-12 col-sm-4 col-md-3">
+                <label for="analytics-date-from" class="pc-label mb-1">From Date</label>
+                <input type="date" id="analytics-date-from" class="form-control pc-input" value="2026-11-05">
+              </div>
+              <div class="col-12 col-sm-4 col-md-3">
+                <label for="analytics-date-to" class="pc-label mb-1">To Date</label>
+                <input type="date" id="analytics-date-to" class="form-control pc-input" value="2026-12-04">
+              </div>
+              <div class="col-12 col-sm-4 col-md-2">
+                <button type="button" id="analytics-apply-custom-btn" class="btn-pc w-100">Apply Range</button>
+              </div>
+            </div>
+
+            <!-- Natural-Language AI Search Input -->
+            <form id="analytics-nl-form" class="pc-ai-search w-100">
+              <label for="analytics-nl-input" class="visually-hidden">Search and filter analytics with natural language</label>
+              <i class="bi bi-search pc-ai-search-icon" aria-hidden="true"></i>
+              <input
+                type="search"
+                id="analytics-nl-input"
+                name="q"
+                placeholder="Filter analytics e.g. 'high alerts on Cash counter after 22:00' or 'Saddar weapon'"
+                autocorrect="off"
+                autocapitalize="off"
+                spellcheck="false">
+              <button type="submit" class="pc-badge pc-chip-ai border-0">
+                <i class="bi bi-stars" aria-hidden="true"></i>
+                <span>Apply Query</span>
+              </button>
+            </form>
+          </search>
+
+          <!-- Parsed Editable Filter Chips -->
+          <div id="analytics-filter-chips-bar" class="d-flex flex-wrap align-items-center gap-2 mt-3 pt-2 border-top" hidden>
+            <span class="pc-small fw-semibold pc-text-secondary">Active filters:</span>
+            <div id="analytics-filter-chips-list" class="d-flex flex-wrap align-items-center gap-2"></div>
+            <button type="button" id="analytics-clear-filters-btn" class="btn btn-link btn-sm p-0 ms-auto text-decoration-none">Clear all</button>
+          </div>
+        </section>
+
+        <!-- Empty State (New Org or No Matching Incidents) -->
+        <section id="analytics-empty-state" class="pc-card pc-empty-state my-4" hidden>
+          <div class="pc-empty-icon mx-auto" aria-hidden="true">
+            <i class="bi bi-bar-chart-line"></i>
+          </div>
+          <h2 class="h4 mb-2" id="analytics-empty-title">No incident telemetry yet</h2>
+          <p class="pc-text-secondary mb-4" id="analytics-empty-desc">
+            Charts and false-alarm analytics populate automatically once your edge agents and cameras record events.
+          </p>
+          <div class="d-flex flex-wrap justify-content-center gap-2">
+            <button type="button" id="analytics-empty-reset-btn" class="btn-pc">Reset Filters</button>
+            <a href="../sites/site_list.html" class="btn-pc-tint">Manage Sites &amp; Cameras</a>
+          </div>
+        </section>
+
+        <!-- Main Analytics Workspace -->
+        <div id="analytics-workspace">
+          <!-- KPI Summary Row -->
+          <section class="row g-3 mb-4" aria-label="Key performance metrics">
+            <div class="col-12 col-sm-6 col-xl-3">
+              <div class="pc-card h-100">
+                <span class="pc-eyebrow d-block mb-1">TOTAL EVENTS</span>
+                <div class="pc-kpi-value pc-tabular mb-1" id="kpi-total-events">0</div>
+                <p class="pc-small pc-text-secondary mb-0 pc-tabular" id="kpi-total-sub">0 false alarms (0%)</p>
+              </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-xl-3">
+              <div class="pc-card h-100">
+                <span class="pc-eyebrow d-block mb-1">MEDIAN TIME TO ACKNOWLEDGE</span>
+                <div class="pc-kpi-value pc-tabular mb-1" id="kpi-median-ack">—</div>
+                <p class="pc-small pc-text-secondary mb-0">From detection to first operator review</p>
+              </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-xl-3">
+              <div class="pc-card h-100">
+                <span class="pc-eyebrow d-block mb-1">MEDIAN TIME TO RESOLVE</span>
+                <div class="pc-kpi-value pc-tabular mb-1" id="kpi-median-resolve">—</div>
+                <p class="pc-small pc-text-secondary mb-0">Closed &amp; false-alarm incidents</p>
+              </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-xl-3">
+              <div class="pc-card h-100">
+                <span class="pc-eyebrow d-block mb-1">AVERAGE CAMERA UPTIME</span>
+                <div class="pc-kpi-value pc-tabular text-success mb-1" id="kpi-avg-uptime">99.3%</div>
+                <p class="pc-small pc-text-secondary mb-0 pc-tabular" id="kpi-uptime-sub">Across 6 configured feeds (24h)</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Charts Grid: Type + Threat Level -->
+          <div class="row g-4 mb-4">
+            <!-- Chart 1: Events by Type -->
+            <div class="col-12 col-lg-7">
+              <section class="pc-card h-100" aria-labelledby="chart-title-type">
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+                  <div>
+                    <h2 id="chart-title-type" class="h5 mb-0">Events by type</h2>
+                    <span class="pc-small pc-text-secondary">Triggered AI rules &amp; device health incidents</span>
+                  </div>
+                  <button
+                    type="button"
+                    class="btn-pc-tint btn-sm"
+                    data-chart-table-toggle
+                    aria-expanded="false"
+                    aria-controls="panel-table-type">
+                    <i class="bi bi-table" aria-hidden="true"></i>
+                    <span data-toggle-label>Show data</span>
+                  </button>
+                </div>
+
+                <figure class="pc-chart-figure">
+                  <div class="pc-chart-wrap">
+                    <canvas id="chart-events-type" role="img" aria-label="Bar chart showing incident counts grouped by detection type"></canvas>
+                  </div>
+                  <figcaption id="chart-caption-type" class="visually-hidden">Summary of incident counts by AI detection type.</figcaption>
+                </figure>
+
+                <div id="panel-table-type" class="pc-chart-data-panel" hidden>
+                  <div class="pc-table-wrap" tabindex="0" role="region" aria-labelledby="chart-title-type">
+                    <table id="table-events-type" class="pc-table pc-table-stack">
+                      <caption class="visually-hidden">Events by type data table</caption>
+                      <thead></thead>
+                      <tbody></tbody>
+                    </table>
+                  </div>
+                </div>
+              </section>
+            </div>
+
+            <!-- Chart 2: Events by Threat Level (ONLY chart using Threat palette) -->
+            <div class="col-12 col-lg-5">
+              <section class="pc-card h-100" aria-labelledby="chart-title-threat">
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+                  <div>
+                    <h2 id="chart-title-threat" class="h5 mb-0">Events by threat level</h2>
+                    <span class="pc-small pc-text-secondary">Critical, High, Medium, and Low distribution</span>
+                  </div>
+                  <button
+                    type="button"
+                    class="btn-pc-tint btn-sm"
+                    data-chart-table-toggle
+                    aria-expanded="false"
+                    aria-controls="panel-table-threat">
+                    <i class="bi bi-table" aria-hidden="true"></i>
+                    <span data-toggle-label>Show data</span>
+                  </button>
+                </div>
+
+                <figure class="pc-chart-figure">
+                  <div class="pc-chart-wrap">
+                    <canvas id="chart-events-threat" role="img" aria-label="Doughnut chart showing incidents split across Critical, High, Medium, and Low severity levels"></canvas>
+                  </div>
+                  <figcaption id="chart-caption-threat" class="visually-hidden">Breakdown of incident severity tiers.</figcaption>
+                </figure>
+
+                <div id="panel-table-threat" class="pc-chart-data-panel" hidden>
+                  <div class="pc-table-wrap" tabindex="0" role="region" aria-labelledby="chart-title-threat">
+                    <table id="table-events-threat" class="pc-table pc-table-stack">
+                      <caption class="visually-hidden">Events by threat level data table</caption>
+                      <thead></thead>
+                      <tbody></tbody>
+                    </table>
+                  </div>
+                </div>
+              </section>
+            </div>
+          </div>
+
+          <!-- Charts Grid: By Camera + By Hour of Day -->
+          <div class="row g-4 mb-4">
+            <!-- Chart 3: Events by Camera -->
+            <div class="col-12 col-lg-6">
+              <section class="pc-card h-100" aria-labelledby="chart-title-camera">
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+                  <div>
+                    <h2 id="chart-title-camera" class="h5 mb-0">Events by camera</h2>
+                    <span class="pc-small pc-text-secondary">Alerts generated per monitored camera feed</span>
+                  </div>
+                  <button
+                    type="button"
+                    class="btn-pc-tint btn-sm"
+                    data-chart-table-toggle
+                    aria-expanded="false"
+                    aria-controls="panel-table-camera">
+                    <i class="bi bi-table" aria-hidden="true"></i>
+                    <span data-toggle-label>Show data</span>
+                  </button>
+                </div>
+
+                <figure class="pc-chart-figure">
+                  <div class="pc-chart-wrap">
+                    <canvas id="chart-events-camera" role="img" aria-label="Horizontal bar chart of alert counts per camera"></canvas>
+                  </div>
+                  <figcaption id="chart-caption-camera" class="visually-hidden">Alert distribution across cameras.</figcaption>
+                </figure>
+
+                <div id="panel-table-camera" class="pc-chart-data-panel" hidden>
+                  <div class="pc-table-wrap" tabindex="0" role="region" aria-labelledby="chart-title-camera">
+                    <table id="table-events-camera" class="pc-table pc-table-stack">
+                      <caption class="visually-hidden">Events by camera data table</caption>
+                      <thead></thead>
+                      <tbody></tbody>
+                    </table>
+                  </div>
+                </div>
+              </section>
+            </div>
+
+            <!-- Chart 4: Alerts by Hour of Day -->
+            <div class="col-12 col-lg-6">
+              <section class="pc-card h-100" aria-labelledby="chart-title-hour">
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+                  <div>
+                    <h2 id="chart-title-hour" class="h5 mb-0">Alerts by hour of day (PKT)</h2>
+                    <span class="pc-small pc-text-secondary">24-hour distribution showing evening &amp; night peaks</span>
+                  </div>
+                  <button
+                    type="button"
+                    class="btn-pc-tint btn-sm"
+                    data-chart-table-toggle
+                    aria-expanded="false"
+                    aria-controls="panel-table-hour">
+                    <i class="bi bi-table" aria-hidden="true"></i>
+                    <span data-toggle-label>Show data</span>
+                  </button>
+                </div>
+
+                <figure class="pc-chart-figure">
+                  <div class="pc-chart-wrap">
+                    <canvas id="chart-alerts-hour" role="img" aria-label="Bar chart showing alerts per hour from 00:00 to 23:00 PKT"></canvas>
+                  </div>
+                  <figcaption id="chart-caption-hour" class="visually-hidden">Hourly distribution of alerts in Pakistan Standard Time.</figcaption>
+                </figure>
+
+                <div id="panel-table-hour" class="pc-chart-data-panel" hidden>
+                  <div class="pc-table-wrap" tabindex="0" role="region" aria-labelledby="chart-title-hour">
+                    <table id="table-alerts-hour" class="pc-table pc-table-stack">
+                      <caption class="visually-hidden">Alerts by hour of day data table</caption>
+                      <thead></thead>
+                      <tbody></tbody>
+                    </table>
+                  </div>
+                </div>
+              </section>
+            </div>
+          </div>
+
+          <!-- Chart 5: Alerts by Weekday -->
+          <section class="pc-card mb-4" aria-labelledby="chart-title-weekday">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+              <div>
+                <h2 id="chart-title-weekday" class="h5 mb-0">Alerts by weekday</h2>
+                <span class="pc-small pc-text-secondary">Monday through Sunday operational cadence</span>
+              </div>
+              <button
+                type="button"
+                class="btn-pc-tint btn-sm"
+                data-chart-table-toggle
+                aria-expanded="false"
+                aria-controls="panel-table-weekday">
+                <i class="bi bi-table" aria-hidden="true"></i>
+                <span data-toggle-label>Show data</span>
+              </button>
+            </div>
+
+            <figure class="pc-chart-figure">
+              <div class="pc-chart-wrap" style="height: 220px;">
+                <canvas id="chart-alerts-weekday" role="img" aria-label="Bar chart showing incident counts from Monday through Sunday"></canvas>
+              </div>
+              <figcaption id="chart-caption-weekday" class="visually-hidden">Day of week alert frequency.</figcaption>
+            </figure>
+
+            <div id="panel-table-weekday" class="pc-chart-data-panel" hidden>
+              <div class="pc-table-wrap" tabindex="0" role="region" aria-labelledby="chart-title-weekday">
+                <table id="table-alerts-weekday" class="pc-table pc-table-stack">
+                  <caption class="visually-hidden">Alerts by weekday data table</caption>
+                  <thead></thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- False-Alarm Rate Tables: Per Detector Rule & Per Camera -->
+          <div class="row g-4">
+            <div class="col-12 col-xl-6">
+              <section class="pc-card h-100" aria-labelledby="fa-rule-heading">
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+                  <div>
+                    <h2 id="fa-rule-heading" class="h5 mb-0">False-alarm rate per detector rule</h2>
+                    <span class="pc-small pc-text-secondary">Precision telemetry to tune threshold sliders</span>
+                  </div>
+                  <a href="../sites/camera_detail.html?id=cam-2" class="btn-pc-tint btn-sm" data-perm="site.manage">Tune Detectors</a>
+                </div>
+
+                <div class="pc-table-wrap" tabindex="0" role="region" aria-labelledby="fa-rule-heading">
+                  <table class="pc-table pc-table-stack">
+                    <caption class="visually-hidden">False-alarm rate per AI detector rule</caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">Rule</th>
+                        <th scope="col">Total Alerts</th>
+                        <th scope="col">False Alarms</th>
+                        <th scope="col">False-Alarm %</th>
+                        <th scope="col">Top Reason</th>
+                      </tr>
+                    </thead>
+                    <tbody id="fa-rule-tbody"></tbody>
+                  </table>
+                </div>
+              </section>
+            </div>
+
+            <div class="col-12 col-xl-6">
+              <section class="pc-card h-100" aria-labelledby="fa-camera-heading">
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+                  <div>
+                    <h2 id="fa-camera-heading" class="h5 mb-0">False-alarm rate per camera</h2>
+                    <span class="pc-small pc-text-secondary">Camera-level noise &amp; zone calibration check</span>
+                  </div>
+                  <a href="../sites/site_list.html" class="btn-pc-tint btn-sm">Review Sites</a>
+                </div>
+
+                <div class="pc-table-wrap" tabindex="0" role="region" aria-labelledby="fa-camera-heading">
+                  <table class="pc-table pc-table-stack">
+                    <caption class="visually-hidden">False-alarm rate per camera</caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">Camera</th>
+                        <th scope="col">Site</th>
+                        <th scope="col">Total Alerts</th>
+                        <th scope="col">False Alarms</th>
+                        <th scope="col">False-Alarm %</th>
+                      </tr>
+                    </thead>
+                    <tbody id="fa-camera-tbody"></tbody>
+                  </table>
+                </div>
+              </section>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Phone Bottom Navigation Partial -->
+  <div data-include="partials/bottom_nav.html"></div>
+
+  <!-- Mockup Controls Dev Toolbar Partial -->
+  <div data-include="partials/dev_toolbar.html"></div>
+
+  <script src="../../static/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="../../static/vendor/chartjs/chart.umd.min.js"></script>
+  <script type="module" src="../../static/js/pages/analytics.js"></script>
+</body>
+</html>
