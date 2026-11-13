@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pricing &amp; Plans — Perceptra</title>
+  <link rel="icon" type="image/svg+xml" href="../../static/img/favicon.svg">
+  <link rel="stylesheet" href="../../static/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="../../static/vendor/bootstrap-icons/bootstrap-icons.css">
+  <link rel="stylesheet" href="../../static/css/tokens.css">
+  <link rel="stylesheet" href="../../static/css/perceptra.css">
+</head>
+<body data-root="../.." data-layout="public" data-nav="pricing">
+  <div data-include="partials/public_nav.html"></div>
+
+  <main id="main-content">
+    <section class="pc-section border-bottom bg-light">
+      <div class="container">
+        <div class="row align-items-center g-3">
+          <div class="col-lg-8">
+            <p class="text-uppercase fw-semibold small text-primary mb-1">Plans &amp; Quotas</p>
+            <h1 class="display-6 fw-bold mb-2">Predictable pricing per branch, in PKR.</h1>
+            <p class="text-secondary lead mb-0">
+              Start on a free 14-day Trial with up to 2 cameras and 1 browser webcam. Upgrade or switch tiers anytime without hardware lock-in.
+            </p>
+          </div>
+          <div class="col-lg-4 text-lg-end">
+            <a href="../accounts/signup.html" class="btn btn-primary btn-lg px-4">Start 14-day free trial</a>
+          </div>
+        </div>
+
+        <div class="alert alert-info d-flex align-items-start gap-2 mt-4 mb-0" role="note">
+          <i class="bi bi-info-circle-fill mt-1 flex-shrink-0" aria-hidden="true"></i>
+          <div>
+            <strong>Phase 1 Prototype Notice:</strong> Plan selection links forward to simulated signup or in-app billing (<a href="../settings/billing.html" class="alert-link">Settings &rarr; Billing</a>). No live card, JazzCash, or Stripe gateway charges are processed in Phase 1.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 Plan Cards -->
+    <section class="pc-section" aria-labelledby="pr-cards-heading">
+      <div class="container">
+        <h2 id="pr-cards-heading" class="visually-hidden">Subscription plan tiers</h2>
+        <div class="row g-3" id="pr-plans-grid"></div>
+      </div>
+    </section>
+
+    <!-- Full Comparison Table -->
+    <section class="pc-section pc-section-alt" aria-labelledby="pr-compare-heading">
+      <div class="container">
+        <div class="mb-4">
+          <h2 id="pr-compare-heading" class="h3 fw-bold mb-1">Full feature &amp; quota comparison</h2>
+          <p class="text-secondary mb-0">Generated directly from Perceptra's Phase 1 quota rules enforced across Sites, Cameras, Live View, and Billing.</p>
+        </div>
+        <div class="pc-table-wrap bg-white">
+          <table class="pc-table pc-table-stack" id="pr-compare-table">
+            <thead>
+              <tr>
+                <th scope="col">Capability</th>
+                <th scope="col">Trial</th>
+                <th scope="col">Starter</th>
+                <th scope="col">Business</th>
+                <th scope="col">Enterprise</th>
+              </tr>
+            </thead>
+            <tbody id="pr-compare-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Enterprise & Billing FAQ -->
+    <section class="pc-section" id="enterprise" aria-labelledby="pr-faq-heading">
+      <div class="container" style="max-width: 860px;">
+        <h2 id="pr-faq-heading" class="h3 fw-bold mb-3">Billing &amp; Enterprise FAQ</h2>
+        <div class="pc-accordion">
+          <details class="pc-accordion-item" open>
+            <summary class="pc-accordion-trigger">
+              <i class="bi bi-chevron-right pc-accordion-chevron" aria-hidden="true"></i>
+              <span>What happens when my 14-day Trial ends?</span>
+            </summary>
+            <div class="pc-accordion-body">
+              New threat detection pauses safely and cameras display a renewal notice, while your archived incident clips stay viewable for 30 days so you never lose active investigations.
+            </div>
+          </details>
+
+          <details class="pc-accordion-item">
+            <summary class="pc-accordion-trigger">
+              <i class="bi bi-chevron-right pc-accordion-chevron" aria-hidden="true"></i>
+              <span>Which local payment methods are supported?</span>
+            </summary>
+            <div class="pc-accordion-body">
+              Invoices support Visa/Mastercard cards, JazzCash Corporate, EasyPaisa, and local bank IBFT transfers for annual multi-branch contracts. In Phase 1, <a href="../settings/billing.html">Settings &rarr; Billing</a> lets you simulate plan upgrades and subscription renewal states.
+            </div>
+          </details>
+
+          <details class="pc-accordion-item">
+            <summary class="pc-accordion-trigger">
+              <i class="bi bi-chevron-right pc-accordion-chevron" aria-hidden="true"></i>
+              <span>How does Legal Hold affect my retention window?</span>
+            </summary>
+            <div class="pc-accordion-body">
+              Owners can place any critical incident under Legal Hold from Incident Detail. Clips under Legal Hold are protected from automatic 7/14/30/90-day retention cleanups until released by an Owner.
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div data-include="partials/public_footer.html"></div>
+
+  <script src="../../static/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script type="module" src="../../static/js/pages/public-pricing.js"></script>
+</body>
+</html>
