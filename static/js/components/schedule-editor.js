@@ -435,7 +435,7 @@ export class ArmingScheduleEditor {
         if (!startTime || !endTime) return;
 
         this.applyRangeToGrid(dayVal, startTime, endTime);
-        showToast('Arming window added to schedule.', 'success');
+        showToast({ level: 'success', title: 'Arming window added to schedule.' });
         this.render();
       });
     }
@@ -444,7 +444,7 @@ export class ArmingScheduleEditor {
       btn.addEventListener('click', () => {
         const idx = parseInt(btn.dataset.removeRange, 10);
         this.removeRangeByIndex(idx);
-        showToast('Arming window removed.', 'info');
+        showToast({ level: 'info', title: 'Arming window removed.' });
         this.render();
       });
     });
@@ -494,21 +494,21 @@ export class ArmingScheduleEditor {
         for (let s = 0; s <= 20; s++) this.grid[d][s] = true;
         for (let s = 45; s < 48; s++) this.grid[d][s] = true;
       }
-      showToast('Applied Standard Retail preset (22:30 – 10:30 overnight).', 'info');
+      showToast({ level: 'info', title: 'Applied Standard Retail preset (22:30 – 10:30 overnight).' });
     } else if (presetKey === '24_7') {
       for (let d = 0; d < 7; d++) {
         this.grid[d].fill(true);
       }
-      showToast('Applied 24/7 Always Armed preset.', 'info');
+      showToast({ level: 'info', title: 'Applied 24/7 Always Armed preset.' });
     } else if (presetKey === 'night') {
       // 20:00 to 08:00 (slots 0 to 15, and 40 to 47)
       for (let d = 0; d < 7; d++) {
         for (let s = 0; s <= 15; s++) this.grid[d][s] = true;
         for (let s = 40; s < 48; s++) this.grid[d][s] = true;
       }
-      showToast('Applied Night Only preset (20:00 – 08:00).', 'info');
+      showToast({ level: 'info', title: 'Applied Night Only preset (20:00 – 08:00).' });
     } else if (presetKey === 'clear') {
-      showToast('Cleared schedule. All hours disarmed.', 'warning');
+      showToast({ level: 'medium', title: 'Cleared schedule. All hours disarmed.' });
     }
 
     this.render();
@@ -643,7 +643,7 @@ export class ArmingScheduleEditor {
       nextScheduleChange: nextChange
     });
 
-    showToast('Weekly arming schedule saved and synchronized with agent.', 'success');
+    showToast({ level: 'success', title: 'Weekly arming schedule saved and synchronized with agent.' });
   }
 }
 

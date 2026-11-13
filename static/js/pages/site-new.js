@@ -9,6 +9,7 @@
  * - On success, generates pairing code and redirects to site_detail.html?id=...&pair=1
  */
 
+import { boot } from '../app.js';
 import * as store from '../core/store.js';
 import { showToast } from '../core/toast.js';
 
@@ -24,7 +25,7 @@ export function initSiteNew() {
 
   const state = store.getState();
   const params = new URLSearchParams(window.location.search);
-  const isStarter = (state.organisation && state.organisation.plan === 'Starter') || params.get('plan') === 'starter';
+  const isStarter = (state.organisation && (state.organisation.planId === 'starter' || state.organisation.planName === 'Starter' || state.organisation.plan === 'Starter')) || params.get('plan') === 'starter';
   const forceLimit = params.get('limit') === '1' || (isStarter && state.sites.length >= 1);
 
   // Enforce plan limit state if reached
@@ -108,7 +109,10 @@ export function initSiteNew() {
     // Generate initial pairing code
     store.generatePairingCode(newSite.id);
 
-    showToast(`Site "${newSite.name}" registered. Opening pairing setup...`, 'success');
+    showToast({
+      level: 'success',
+      title: `Site "${newSite.name}" registered. Opening pairing setup...`
+    });
 
     // Redirect to site detail with pairing modal trigger
     setTimeout(() => {
@@ -117,9 +121,8 @@ export function initSiteNew() {
   });
 }
 
-// Auto-boot on DOM ready
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', initSiteNew);
-} else {
+// Boot Perceptra shell & page controller
+boot(() => {
   initSiteNew();
-}
+});
+

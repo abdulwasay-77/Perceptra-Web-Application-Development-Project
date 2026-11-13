@@ -10,9 +10,10 @@
  * - Empty state for new organisations
  */
 
+import { boot } from '../app.js';
 import * as store from '../core/store.js';
 import { escapeHtml } from '../core/format.js';
-import { canUser } from '../core/permissions.js';
+import { can } from '../core/permissions.js';
 import { showToast } from '../core/toast.js';
 
 let heartbeatInterval = null;
@@ -30,7 +31,7 @@ export function initSiteList() {
   if (refreshBtn) {
     refreshBtn.addEventListener('click', () => {
       advanceHeartbeats();
-      showToast('Agent heartbeats refreshed from edge PCs.', 'info');
+      showToast({ level: 'info', title: 'Agent heartbeats refreshed from edge PCs.' });
     });
   }
 
@@ -70,7 +71,8 @@ export function renderSitesList() {
   const state = store.getState();
   const params = new URLSearchParams(window.location.search);
   const isNewOrg = state.scenarioState === 'new_org' || params.get('state') === 'new_org';
-  const forceLimit = params.get('limit') === '1' || (state.organisation && state.organisation.plan === 'Starter' && state.sites.length >= 1);
+  const isStarterPlan = state.organisation && (state.organisation.planId === 'starter' || state.organisation.planName === 'Starter' || state.organisation.plan === 'Starter');
+  const forceLimit = params.get('limit') === '1' || (isStarterPlan && state.sites.length >= 1);
 
   if (isNewOrg || state.sites.length === 0) {
     gridContainer.innerHTML = '';
@@ -108,7 +110,7 @@ export function renderSitesList() {
 
   // Render Site Cards
   const userRole = state.role || 'manager';
-  const canManage = canUser('site.manage', userRole);
+  const canManage = can(userRole, 'site.manage');
 
   gridContainer.innerHTML = state.sites.map((site) => {
     const siteCameras = state.cameras.filter((c) => c.siteId === site.id);
@@ -250,18 +252,17 @@ export function renderSitesList() {
       const siteId = btn.dataset.siteId;
       const updatedSite = store.toggleSiteArmed(siteId);
       if (updatedSite) {
-        showToast(
-          `${updatedSite.name} is now ${updatedSite.armed ? `Armed (until ${updatedSite.armedUntil})` : 'Disarmed'}.`,
-          updatedSite.armed ? 'success' : 'info'
-        );
+        showToast({
+          level: updatedSite.armed ? 'success' : 'info',
+          title: `${updatedSite.name} is now ${updatedSite.armed ? `Armed (until ${updatedSite.armedUntil})` : 'Disarmed'}.`
+        });
       }
     });
   });
 }
 
-// Auto-boot on DOM ready
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', initSiteList);
-} else {
+// Boot Perceptra shell & page controller
+boot(() => {
   initSiteList();
-}
+});
+

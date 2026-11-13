@@ -404,7 +404,7 @@ export class ZoneEditor {
           this.drawCanvas();
           this.renderZoneControls();
           this.renderKeyboardTable();
-          showToast('Zone removed.', 'info');
+          showToast({ level: 'info', title: 'Zone removed.' });
         }
       });
     }
@@ -533,7 +533,7 @@ export class ZoneEditor {
     if (addBtn) {
       addBtn.onclick = () => {
         if (points.length >= 12) {
-          showToast('Maximum 12 vertices allowed per zone.', 'warning');
+          showToast({ level: 'medium', title: 'Maximum 12 vertices allowed per zone.' });
           return;
         }
         points.push([0.5, 0.5]);
@@ -625,7 +625,7 @@ export class ZoneEditor {
     }
 
     if (this.newPoints.length >= 12) {
-      showToast('Maximum 12 vertices reached. Double-click to close.', 'info');
+      showToast({ level: 'info', title: 'Maximum 12 vertices reached. Double-click to close.' });
       return;
     }
 
@@ -670,7 +670,7 @@ export class ZoneEditor {
     this.renderKeyboardTable();
     this.drawCanvas();
 
-    showToast(`Added ${newZone.name}. Click "Save Zones" to apply.`, 'success');
+    showToast({ level: 'success', title: `Added ${newZone.name}. Click "Save Zones" to apply.` });
   }
 
   validateShape() {
@@ -868,12 +868,12 @@ export class ZoneEditor {
 
   saveZones() {
     if (this.validationError) {
-      showToast(this.validationError, 'error');
+      showToast({ level: 'critical', title: this.validationError });
       return;
     }
 
     store.updateCameraZones(this.cameraId, this.zones);
-    showToast(`Saved ${this.zones.length} detection zones. Live feed updated.`, 'success');
+    showToast({ level: 'success', title: `Saved ${this.zones.length} detection zones. Live feed updated.` });
   }
 }
 

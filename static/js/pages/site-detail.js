@@ -12,9 +12,10 @@
  * - Danger zone: Delete site requiring exact typed name confirmation
  */
 
+import { boot } from '../app.js';
 import * as store from '../core/store.js';
 import { escapeHtml } from '../core/format.js';
-import { canUser } from '../core/permissions.js';
+import { can } from '../core/permissions.js';
 import { showToast } from '../core/toast.js';
 import { mountScheduleEditor } from '../components/schedule-editor.js';
 
@@ -91,7 +92,7 @@ export function renderSiteDetail() {
 
   const state = store.getState();
   const userRole = state.role || 'manager';
-  const canManage = canUser('site.manage', userRole);
+  const canManage = can(userRole, 'site.manage');
 
   // Header & Breadcrumb
   const breadcrumbEl = document.getElementById('site-breadcrumb-name');
@@ -365,10 +366,10 @@ function setupEventListeners() {
     armBtn.addEventListener('click', () => {
       const updated = store.toggleSiteArmed(currentSiteId);
       if (updated) {
-        showToast(
-          `${updated.name} is now ${updated.armed ? `Armed (until ${updated.armedUntil})` : 'Disarmed'}.`,
-          updated.armed ? 'success' : 'info'
-        );
+        showToast({
+          level: updated.armed ? 'success' : 'info',
+          title: `${updated.name} is now ${updated.armed ? `Armed (until ${updated.armedUntil})` : 'Disarmed'}.`
+        });
       }
     });
   }
@@ -378,7 +379,7 @@ function setupEventListeners() {
   if (manualHbBtn) {
     manualHbBtn.addEventListener('click', () => {
       tickHeartbeat();
-      showToast('Agent heartbeat ping received from shop PC.', 'info');
+      showToast({ level: 'info', title: 'Agent heartbeat ping received from shop PC.' });
     });
   }
 
@@ -402,7 +403,7 @@ function setupEventListeners() {
     copyCodeBtn.addEventListener('click', () => {
       const code = document.getElementById('pairing-code-display')?.textContent || 'K7Q4-M2XD';
       navigator.clipboard?.writeText(code).then(() => {
-        showToast('Pairing code copied to clipboard: K7Q4-M2XD', 'success');
+        showToast({ level: 'success', title: 'Pairing code copied to clipboard: K7Q4-M2XD' });
         const icon = document.getElementById('btn-copy-pairing-icon');
         const label = document.getElementById('btn-copy-pairing-label');
         if (icon) icon.className = 'bi bi-check2';
@@ -412,7 +413,7 @@ function setupEventListeners() {
           if (label) label.textContent = 'Copy';
         }, 2000);
       }).catch(() => {
-        showToast('Pairing code: K7Q4-M2XD', 'info');
+        showToast({ level: 'info', title: 'Pairing code: K7Q4-M2XD' });
       });
     });
   }
@@ -421,7 +422,7 @@ function setupEventListeners() {
   const dlBtn = document.getElementById('btn-download-agent');
   if (dlBtn) {
     dlBtn.addEventListener('click', () => {
-      showToast('Downloading Perceptra Agent v1.0.0 for Windows x64 (142 MB)...', 'info');
+      showToast({ level: 'info', title: 'Downloading Perceptra Agent v1.0.0 for Windows x64 (142 MB)...' });
     });
   }
 
@@ -445,7 +446,7 @@ function setupEventListeners() {
     confirmRevokeBtn.addEventListener('click', () => {
       store.revokeAgent(currentSiteId);
       revokeDialog.close();
-      showToast(`Agent connection for ${site.name} has been revoked. Feeds paused.`, 'warning');
+      showToast({ level: 'medium', title: `Agent connection for ${site.name} has been revoked. Feeds paused.` });
       renderSiteDetail();
     });
   }
@@ -461,12 +462,12 @@ function setupEventListeners() {
       const escalationMinutes = parseInt(document.getElementById('detail-site-escalation')?.value || '3', 10);
 
       if (!name) {
-        showToast('Please provide a site name.', 'error');
+        showToast({ level: 'critical', title: 'Please provide a site name.' });
         return;
       }
 
       store.updateSite(currentSiteId, { name, city, address, escalationMinutes });
-      showToast('Site settings updated successfully.', 'success');
+      showToast({ level: 'success', title: 'Site settings updated successfully.' });
       renderSiteDetail();
     });
   }
@@ -526,7 +527,7 @@ function setupEventListeners() {
       deleteDialog.close();
       const siteName = site.name;
       store.deleteSite(currentSiteId);
-      showToast(`Site "${siteName}" and attached cameras were permanently deleted.`, 'warning');
+      showToast({ level: 'medium', title: `Site "${siteName}" and attached cameras were permanently deleted.` });
       setTimeout(() => {
         window.location.href = 'site_list.html';
       }, 500);
@@ -582,9 +583,7 @@ function startCountdownTimer() {
   countdownTimer = setInterval(update, 1000);
 }
 
-// Auto-boot on DOM ready
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', initSiteDetail);
-} else {
+// Boot Perceptra shell & page controller
+boot(() => {
   initSiteDetail();
-}
+});

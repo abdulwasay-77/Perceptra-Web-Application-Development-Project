@@ -12,6 +12,7 @@
  * - Tab 4 (Health): 24-hour uptime bar (99.8%) and event log
  */
 
+import { boot } from '../app.js';
 import * as store from '../core/store.js';
 import { escapeHtml } from '../core/format.js';
 import { showToast } from '../core/toast.js';
@@ -217,7 +218,7 @@ function setupConnectionTab(camera) {
     changePassForm.addEventListener('submit', (e) => {
       e.preventDefault();
       changePassDialog.close();
-      showToast('Camera password updated and encrypted in local agent.', 'success');
+      showToast({ level: 'success', title: 'Camera password updated and encrypted in local agent.' });
     });
   }
 
@@ -253,7 +254,7 @@ function setupConnectionTab(camera) {
         ip: ipInput ? ipInput.value.trim() : camera.ip,
         port: portInput ? parseInt(portInput.value, 10) : camera.port
       });
-      showToast('Connection parameters saved successfully.', 'success');
+      showToast({ level: 'success', title: 'Connection parameters saved successfully.' });
       renderHeader(store.getCameraById(currentCameraId));
     });
   }
@@ -294,13 +295,13 @@ function runConnectionTest(outcome = 'success') {
           showCaption: true
         });
       }
-      showToast('Connection verified: RTSP stream active (15 fps).', 'success');
+      showToast({ level: 'success', title: 'Connection verified: RTSP stream active (15 fps).' });
     } else if (outcome === 'auth') {
       if (authErrState) authErrState.classList.remove('d-none');
-      showToast('Connection failed: camera authentication rejected.', 'error');
+      showToast({ level: 'critical', title: 'Connection failed: camera authentication rejected.' });
     } else {
       if (unreachErrState) unreachErrState.classList.remove('d-none');
-      showToast('Connection failed: camera host unreachable.', 'error');
+      showToast({ level: 'critical', title: 'Connection failed: camera host unreachable.' });
     }
   }, 750);
 }
@@ -464,7 +465,7 @@ function setupDetectorsTab(camera) {
       });
 
       store.updateCameraDetectors(currentCameraId, updatedDetectors);
-      showToast('8 AI Detectors updated successfully.', 'success');
+      showToast({ level: 'success', title: '8 AI Detectors updated successfully.' });
     });
   }
 }
@@ -498,26 +499,25 @@ function setupHealthTab(camera) {
 
   if (rebootBtn) {
     rebootBtn.addEventListener('click', () => {
-      showToast('Sending ONVIF reboot command to camera...', 'info');
+      showToast({ level: 'info', title: 'Sending ONVIF reboot command to camera...' });
       setTimeout(() => {
-        showToast('Camera reboot command acknowledged. Reconnecting in 30s.', 'warning');
+        showToast({ level: 'medium', title: 'Camera reboot command acknowledged. Reconnecting in 30s.' });
       }, 1000);
     });
   }
 
   if (restartBtn) {
     restartBtn.addEventListener('click', () => {
-      showToast('Restarting RTSP capture worker on edge agent...', 'info');
+      showToast({ level: 'info', title: 'Restarting RTSP capture worker on edge agent...' });
       setTimeout(() => {
-        showToast('Capture worker restarted. 15 fps stream healthy.', 'success');
+        showToast({ level: 'success', title: 'Capture worker restarted. 15 fps stream healthy.' });
       }, 600);
     });
   }
 }
 
-// Auto-boot on DOM ready
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', initCameraDetail);
-} else {
+// Boot Perceptra shell & page controller
+boot(() => {
   initCameraDetail();
-}
+});
+
