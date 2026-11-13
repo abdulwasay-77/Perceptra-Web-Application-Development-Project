@@ -2371,4 +2371,13 @@ dialog::backdrop {
   }
 }
 
+/* Ensure [hidden] beats Bootstrap display utilities (.d-flex, .d-inline-flex, etc.) */
+[hidden] {
+  display: none !important;
+}
+
+/* Prevent flexbox containers from squishing circular avatars and icon badges on mobile */
+.pc-avatar {
+  flex-shrink: 0;
+}
 
