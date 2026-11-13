@@ -2302,3 +2302,73 @@ dialog::backdrop {
   }
 }
 
+/* --------------------------------------------------------------------------
+   15. Settings Horizontal Sub-Nav, Danger Zone & Form Validation (F-19, F-20)
+   -------------------------------------------------------------------------- */
+.pc-settings-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 6px;
+  background-color: var(--pc-surface);
+  border: 1px solid var(--pc-line);
+  border-radius: 14px;
+  margin-bottom: 24px;
+}
+
+.pc-settings-nav-link {
+  min-block-size: 44px;
+  padding: 8px 16px;
+  border-radius: 10px;
+  color: var(--pc-ink-secondary);
+  font-family: var(--pc-font);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.pc-settings-nav-link:hover {
+  color: var(--pc-ink);
+  background-color: var(--pc-surface-subtle, #f1f5f9);
+}
+
+.pc-settings-nav-link.active,
+.pc-settings-nav-link[aria-current="page"] {
+  background-color: var(--pc-night-indigo, #4f46e5);
+  color: #ffffff;
+}
+
+.pc-totp-qr {
+  width: 148px;
+  height: 148px;
+  padding: 10px;
+  background-color: #ffffff;
+  border: 1px solid var(--pc-line);
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pc-danger-zone {
+  border: 1.5px solid rgba(240, 68, 56, 0.35);
+  background: linear-gradient(180deg, rgba(240, 68, 56, 0.03) 0%, #ffffff 100%);
+}
+
+.pc-input:user-invalid,
+.form-control:user-invalid,
+.form-select:user-invalid {
+  border-color: var(--pc-critical, #b42318);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pc-settings-nav-link {
+    transition: none;
+  }
+}
+
+

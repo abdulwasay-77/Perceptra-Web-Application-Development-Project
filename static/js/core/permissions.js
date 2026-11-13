@@ -35,6 +35,7 @@ const ROLE_PERMISSIONS = {
     'team.manage',
     'billing.manage',
     'org.manage',
+    'org.settings',
     'audit.view',
     'analytics.view',
     'analytics.export'
