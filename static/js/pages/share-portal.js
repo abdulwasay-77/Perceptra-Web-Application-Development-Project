@@ -100,6 +100,8 @@ boot(({ store, data, toast, resolveRootPath }) => {
         });
       }
 
+      player.seekToSecond(5.0);
+
       if (downloadPngBtn) {
         downloadPngBtn.addEventListener('click', () => {
           clipCanvas.toBlob((blob) => {
@@ -182,7 +184,7 @@ boot(({ store, data, toast, resolveRootPath }) => {
               <td data-label="Evidence artifact" class="fw-semibold">${r.asset}</td>
               <td data-label="Algorithm">${r.algo}</td>
               <td data-label="Digest">
-                <code class="small user-select-all">${r.digest}</code>
+                <code class="small font-monospace text-break user-select-all">${r.digest}</code>
               </td>
               <td data-label="Status">
                 <span class="badge text-bg-success">${r.status}</span>
