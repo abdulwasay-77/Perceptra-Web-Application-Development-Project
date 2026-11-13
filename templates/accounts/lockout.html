@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Account Temporarily Locked — Perceptra</title>
+  <link rel="icon" type="image/svg+xml" href="../../static/img/favicon.svg">
+  <link rel="stylesheet" href="../../static/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="../../static/vendor/bootstrap-icons/bootstrap-icons.css">
+  <link rel="stylesheet" href="../../static/css/tokens.css">
+  <link rel="stylesheet" href="../../static/css/perceptra.css">
+</head>
+<body data-root="../.." data-layout="public" data-account-page="lockout">
+  <div data-include="partials/public_nav.html"></div>
+
+  <main id="main-content" class="pc-auth-shell">
+    <section class="pc-auth-card text-center" aria-labelledby="lk-heading">
+      <div class="d-inline-flex align-items-center justify-content-center rounded-circle bg-danger-subtle text-danger mb-3" style="width: 56px; height: 56px;">
+        <i class="bi bi-shield-lock-fill fs-3" aria-hidden="true"></i>
+      </div>
+      <h1 id="lk-heading" class="h3 fw-bold mb-2">Too many sign-in attempts</h1>
+      <p id="lk-status-text" class="text-secondary mb-3">
+        To protect Al-Noor Mobile &amp; Electronics cameras, sign-in for this account is temporarily locked for 15 minutes after 5 failed attempts.
+      </p>
+
+      <div class="p-3 rounded-3 bg-light border mb-3">
+        <div class="small text-secondary text-uppercase fw-semibold mb-1">Cooldown remaining</div>
+        <div id="lk-countdown" class="display-5 fw-bold font-monospace text-dark" aria-live="polite">15:00</div>
+      </div>
+
+      <div class="d-grid gap-2">
+        <a id="lk-retry-login-btn" href="login.html" class="btn btn-primary btn-lg disabled" aria-disabled="true">Return to log in</a>
+        <a href="password_reset_request.html" class="btn btn-outline-secondary">Reset forgotten password</a>
+        <button type="button" id="lk-fast-btn" class="btn btn-link btn-sm text-decoration-none">Fast-forward cooldown to 3s (Demo)</button>
+      </div>
+    </section>
+  </main>
+
+  <div data-include="partials/public_footer.html"></div>
+
+  <script src="../../static/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script type="module" src="../../static/js/pages/accounts.js"></script>
+</body>
+</html>

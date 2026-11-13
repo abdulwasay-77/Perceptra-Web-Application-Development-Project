@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Accept Invitation — Perceptra</title>
+  <link rel="icon" type="image/svg+xml" href="../../static/img/favicon.svg">
+  <link rel="stylesheet" href="../../static/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="../../static/vendor/bootstrap-icons/bootstrap-icons.css">
+  <link rel="stylesheet" href="../../static/css/tokens.css">
+  <link rel="stylesheet" href="../../static/css/perceptra.css">
+</head>
+<body data-root="../.." data-layout="public" data-account-page="accept_invite">
+  <div data-include="partials/public_nav.html"></div>
+
+  <main id="main-content" class="pc-auth-shell">
+    <section class="pc-auth-card pc-auth-card-wide" aria-labelledby="ai-heading">
+      <!-- Valid Invite -->
+      <div id="ai-valid-panel">
+        <div class="p-3 rounded-3 bg-light border mb-3">
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
+            <span class="small fw-semibold text-secondary">Workspace invitation</span>
+            <span id="ai-role-badge" class="badge text-bg-primary">Operator</span>
+          </div>
+          <div class="fw-bold">Al-Noor Mobile &amp; Electronics &middot; Saddar, Karachi</div>
+          <div class="small text-secondary">Invited by Hina Khan (Owner) &middot; Role permissions: acknowledge alerts, review clips, mute sensors.</div>
+        </div>
+
+        <h1 id="ai-heading" class="h3 fw-bold mb-1">Accept invite &amp; set password</h1>
+        <p class="small text-secondary mb-3">Confirm your display name and choose a password to join the control room.</p>
+
+        <form id="ai-form" novalidate class="d-grid gap-3">
+          <div class="pc-field-group">
+            <label for="ai-name" class="form-label fw-semibold">Full name</label>
+            <input id="ai-name" name="name" type="text" class="form-control pc-input" autocomplete="name" enterkeyhint="next" required value="Zainab Raza">
+          </div>
+
+          <div class="pc-field-group">
+            <label for="ai-password" class="form-label fw-semibold">Create password</label>
+            <ul id="ai-password-rules" class="pc-rule-list" aria-label="Password requirements">
+              <li class="pc-rule-item" data-rule="minLen"><i class="bi bi-circle" aria-hidden="true"></i><span>At least 8 characters long</span></li>
+              <li class="pc-rule-item" data-rule="hasLetter"><i class="bi bi-circle" aria-hidden="true"></i><span>Contains at least 1 letter</span></li>
+              <li class="pc-rule-item" data-rule="hasDigitOrSymbol"><i class="bi bi-circle" aria-hidden="true"></i><span>Contains at least 1 number or symbol (pasting allowed)</span></li>
+            </ul>
+            <div class="pc-password-wrap">
+              <input id="ai-password" name="password" type="password" class="form-control pc-input" autocomplete="new-password" enterkeyhint="done" minlength="8" required aria-describedby="ai-password-rules">
+              <button type="button" class="pc-password-toggle" data-password-toggle="ai-password" aria-label="Show password" aria-pressed="false">
+                <i class="bi bi-eye" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg w-100">Join workspace &amp; open dashboard</button>
+        </form>
+      </div>
+
+      <!-- Expired / Used Invite State -->
+      <div id="ai-invalid-panel" hidden>
+        <div class="d-inline-flex align-items-center justify-content-center rounded-circle bg-warning-subtle text-warning-emphasis mb-3" style="width: 48px; height: 48px;">
+          <i class="bi bi-exclamation-triangle fs-4" aria-hidden="true"></i>
+        </div>
+        <h2 id="ai-invalid-heading" class="h3 fw-bold mb-2">Invitation unavailable</h2>
+        <p id="ai-invalid-body" class="text-secondary mb-3"></p>
+        <a href="login.html" class="btn btn-primary w-100">Go to log in</a>
+      </div>
+
+      <hr class="my-4">
+      <div class="d-flex flex-wrap justify-content-center gap-3 small">
+        <span class="text-secondary">Preview invite states:</span>
+        <a href="accept_invite.html" class="text-decoration-none">Valid</a>
+        <a href="accept_invite.html?state=expired" class="text-decoration-none">Expired</a>
+        <a href="accept_invite.html?state=used" class="text-decoration-none">Already used</a>
+      </div>
+    </section>
+  </main>
+
+  <div data-include="partials/public_footer.html"></div>
+
+  <script src="../../static/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script type="module" src="../../static/js/pages/accounts.js"></script>
+</body>
+</html>
