@@ -8,6 +8,7 @@
  * - "Add" action that pre-fills the Add Camera form
  */
 
+import { boot } from '../app.js';
 import * as store from '../core/store.js';
 import { escapeHtml } from '../core/format.js';
 import { showToast } from '../core/toast.js';
@@ -129,7 +130,10 @@ function startDiscoveryScan() {
         if (resultsSection) resultsSection.classList.remove('d-none');
 
         renderDiscoveredDevices(MOCK_DISCOVERED_DEVICES);
-        showToast('Discovery scan complete: 4 ONVIF cameras found on 192.168.1.0/24.', 'success');
+        showToast({
+          level: 'success',
+          title: 'Discovery scan complete: 4 ONVIF cameras found on 192.168.1.0/24.'
+        });
       }, 300);
     }
   }, 400);
@@ -181,9 +185,8 @@ function renderDiscoveredDevices(devices) {
   }).join('');
 }
 
-// Auto-boot on DOM ready
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', initDiscovery);
-} else {
+// Boot Perceptra shell & page controller
+boot(() => {
   initDiscovery();
-}
+});
+

@@ -11,6 +11,7 @@
  * - Saves to store and redirects to camera_detail.html
  */
 
+import { boot } from '../app.js';
 import * as store from '../core/store.js';
 import { showToast } from '../core/toast.js';
 
@@ -65,7 +66,7 @@ export function initCameraNew() {
 
 function checkPlanLimits(params) {
   const state = store.getState();
-  const isStarter = (state.organisation && state.organisation.plan === 'Starter') || params.get('plan') === 'starter';
+  const isStarter = (state.organisation && (state.organisation.planId === 'starter' || state.organisation.planName === 'Starter' || state.organisation.plan === 'Starter')) || params.get('plan') === 'starter';
   const totalCameras = state.cameras.length;
   const totalWebcams = state.cameras.filter((c) => c.sourceType === 'browser_webcam').length;
 
@@ -187,7 +188,7 @@ function setupRtspUrlBuilder() {
       const text = document.getElementById('rtsp-url-preview')?.textContent.trim();
       if (text) {
         navigator.clipboard?.writeText(text).then(() => {
-          showToast('RTSP URL copied to clipboard.', 'success');
+          showToast({ level: 'success', title: 'RTSP URL copied to clipboard.' });
         });
       }
     });
@@ -240,7 +241,7 @@ function setupFormSubmission() {
     const name = nameInput?.value.trim();
     if (!name) {
       if (nameInput) nameInput.classList.add('is-invalid');
-      showToast('Please provide a camera name.', 'error');
+      showToast({ level: 'critical', title: 'Please provide a camera name.' });
       return;
     }
 
@@ -286,7 +287,7 @@ function setupFormSubmission() {
     }
 
     const newCamera = store.addCamera(cameraData);
-    showToast(`Camera "${newCamera.name}" added successfully. Opening configuration...`, 'success');
+    showToast({ level: 'success', title: `Camera "${newCamera.name}" added successfully. Opening configuration...` });
 
     setTimeout(() => {
       window.location.href = `camera_detail.html?id=${encodeURIComponent(newCamera.id)}`;
@@ -294,9 +295,8 @@ function setupFormSubmission() {
   });
 }
 
-// Auto-boot on DOM ready
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', initCameraNew);
-} else {
+// Boot Perceptra shell & page controller
+boot(() => {
   initCameraNew();
-}
+});
+
