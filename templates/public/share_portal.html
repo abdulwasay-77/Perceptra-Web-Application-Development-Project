@@ -13,7 +13,8 @@
 <body data-root="../.." data-layout="bare">
   <div data-include="partials/bare_header.html"></div>
 
-  <main id="main-content" class="pc-bare-main">
+  <main id="main-content" class="pc-bare-main" tabindex="-1">
+    <h1 class="visually-hidden">Incident Evidence Share Portal</h1>
     <!-- PIN Gate View (?state=valid / default) -->
     <section id="sp-pin-panel" class="pc-card p-4" aria-labelledby="sp-pin-heading">
       <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
@@ -21,7 +22,7 @@
         <span id="sp-attempts-badge" class="badge text-bg-light text-dark border">5 of 5 attempts remaining</span>
       </div>
 
-      <h1 id="sp-pin-heading" class="h4 fw-bold mb-1">Unlock incident evidence package</h1>
+      <h2 id="sp-pin-heading" class="h4 fw-bold mb-1">Unlock incident evidence package</h2>
       <p class="small text-secondary mb-3">
         Shared by <strong>Al-Noor Mobile &amp; Electronics</strong> for Preedy Police Station &mdash; SHO Duty Officer. Link valid until <code>2026-12-07 21:43 PKT</code>.
       </p>
@@ -57,7 +58,7 @@
           <span class="badge text-bg-danger">CRITICAL &middot; VERIFIED EVIDENCE</span>
           <span class="small text-secondary">Recipient: <strong id="sp-recipient-label">Preedy Police Station</strong></span>
         </div>
-        <h1 id="sp-inc-title" class="h4 fw-bold mb-1">INC-0042 &mdash; Possible robbery</h1>
+        <h2 id="sp-inc-title" class="h4 fw-bold mb-1">INC-0042 &mdash; Possible robbery</h2>
         <p id="sp-inc-meta" class="small text-secondary mb-2"></p>
         <p id="sp-inc-summary" class="small mb-0"></p>
       </article>
@@ -102,13 +103,13 @@
 
       <!-- Keyframes -->
       <article class="pc-card p-3">
-        <h2 class="h6 fw-bold mb-3">Forensic keyframes (tap Seek to inspect frame)</h2>
+        <h3 class="h6 fw-bold mb-3">Forensic keyframes (tap Seek to inspect frame)</h3>
         <div id="sp-snapshots-grid" class="pc-snapshot-grid"></div>
       </article>
 
       <!-- SHA-256 Chain of Custody Table -->
       <article class="pc-card p-3">
-        <h2 class="h6 fw-bold mb-3">SHA-256 Chain of Custody Checksums</h2>
+        <h3 class="h6 fw-bold mb-3">SHA-256 Chain of Custody Checksums</h3>
         <div class="pc-table-wrap">
           <table class="pc-table pc-table-stack">
             <thead>
@@ -137,7 +138,7 @@
       <div>
         <span id="sp-status-badge" class="badge text-bg-warning mb-2">Expired</span>
       </div>
-      <h1 id="sp-status-heading" class="h4 fw-bold mb-2">Evidence link expired</h1>
+      <h2 id="sp-status-heading" class="h4 fw-bold mb-2">Evidence link expired</h2>
       <p id="sp-status-body" class="text-secondary mb-4"></p>
       <div class="d-flex flex-wrap justify-content-center gap-2">
         <a href="share_portal.html" class="btn btn-outline-primary">Return to PIN demo</a>
