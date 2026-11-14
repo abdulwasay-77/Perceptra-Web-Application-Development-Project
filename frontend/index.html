@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Developer Hub — Perceptra Phase 1 Mockup</title>
+  <link rel="icon" href="static/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="static/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="static/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="static/css/perceptra.css">
+</head>
+<body data-root="." data-layout="app" data-nav="hub">
+  <a class="pc-skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="pc-shell">
+    <!-- Night Scan Sidebar Partial -->
+    <div data-include="partials/app_sidebar.html"></div>
+
+    <div class="pc-main">
+      <!-- Topbar Partial (Desktop White Bar + Phone Night Bar) -->
+      <div data-include="partials/app_topbar.html"></div>
+
+      <!-- Sticky Critical Alert Bar Partial -->
+      <div data-include="partials/alert_bar.html"></div>
+
+      <!-- Main Hub Content -->
+      <main id="main-content" class="pc-content" tabindex="-1">
+        <!-- Hero Banner -->
+        <section class="pc-welcome-banner mb-4" aria-labelledby="hub-hero-title">
+          <div class="pc-welcome-radar" aria-hidden="true"></div>
+          <div class="position-relative z-1 d-flex flex-wrap align-items-center justify-content-between gap-3">
+            <div>
+              <span class="pc-eyebrow d-block mb-1">PERCEPTRA v1.1 · PHASE 1 STATIC FRONTEND MOCKUP</span>
+              <h1 id="hub-hero-title" class="pc-page-title mb-2">Developer &amp; Reviewer Hub</h1>
+              <p class="mb-0" style="max-width: 68ch;">
+                Sample Organisation: <strong>Al-Noor Mobile &amp; Electronics</strong> (Saddar, Karachi · Demo Clock:
+                <span class="pc-tabular">Friday 4 Dec 2026, 21:44 PKT</span>). Use the controls below or the bottom-left
+                <strong>Mockup</strong> toolbar on any page to switch roles, trigger live alerts, and inspect screen states.
+              </p>
+            </div>
+            <div class="d-flex flex-wrap gap-2">
+              <a href="templates/styleguide.html" class="btn-pc-on">
+                <i class="bi bi-palette2" aria-hidden="true"></i>
+                <span>Living Style Guide</span>
+              </a>
+              <a href="templates/monitoring/dashboard.html" class="btn-pc-on-ghost">
+                <i class="bi bi-grid-1x2" aria-hidden="true"></i>
+                <span>Operations Dashboard</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Interactive M2 Infrastructure & Simulation Testbed -->
+        <section class="pc-card mb-4" aria-labelledby="hub-testbed-title">
+          <div class="pc-card-header">
+            <div>
+              <span class="pc-eyebrow d-block">MILESTONE M2 · CORE INFRASTRUCTURE LIVE TESTBED</span>
+              <h2 id="hub-testbed-title" class="pc-section-title pc-heading-underline mb-0">
+                Interactive Role, State &amp; Real-Time Event Simulator
+              </h2>
+            </div>
+            <div class="d-flex flex-wrap align-items-center gap-2">
+              <span class="pc-badge pc-status-new">
+                <i class="bi bi-person-badge" aria-hidden="true"></i>
+                <span>Viewing as: <strong id="hub-active-role-text">Owner (Hina Khan)</strong></span>
+              </span>
+              <button type="button" class="btn-pc-tint py-1 px-3" id="hub-open-dev-panel-btn">
+                <i class="bi bi-sliders2-vertical" aria-hidden="true"></i>
+                <span>Toggle Mockup Panel</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="row g-4">
+            <!-- Top Left: Role Switcher -->
+            <div class="col-12 col-lg-6">
+              <h3 class="h6 fw-bold mb-2">1. Switch Active Role (Persists Across Pages via <code>store.js</code>)</h3>
+              <p class="pc-small pc-text-secondary mb-2">
+                Click a role to test RBAC rules (Spec 11.4 Table 115). Notice how the sidebar <em>Upgrade plan</em> button,
+                topbar <em>Armed</em> toggle, and alert bar <em>Acknowledge</em> button adapt automatically.
+              </p>
+              <div class="d-flex flex-wrap gap-2" role="group" aria-label="Switch active role">
+                <button type="button" class="btn-pc-tint py-1 px-3" data-hub-role="owner">Owner · Hina</button>
+                <button type="button" class="btn-pc-tint py-1 px-3" data-hub-role="manager">Manager · Ali</button>
+                <button type="button" class="btn-pc-tint py-1 px-3" data-hub-role="operator">Operator · Bilal</button>
+                <button type="button" class="btn-pc-tint py-1 px-3" data-hub-role="viewer">Viewer · Sana</button>
+                <button type="button" class="btn-pc-tint py-1 px-3" data-hub-role="platform_admin">Platform Admin</button>
+              </div>
+            </div>
+
+            <!-- Top Right: Simulated Real-Time Event Triggers -->
+            <div class="col-12 col-lg-6">
+              <h3 class="h6 fw-bold mb-2">2. Trigger Simulated WebSocket Event (<code>realtime.js</code>)</h3>
+              <p class="pc-small pc-text-secondary mb-2">
+                Emits Spec 12.11 JSON payloads (<code>alert.new</code>, <code>camera.status</code>, <code>evidence.ready</code>),
+                updating the alert bar, badge counter, toast queue, and Web Audio synthesiser.
+              </p>
+              <div class="d-flex flex-wrap gap-2">
+                <button type="button" class="btn-pc-danger py-1 px-3" data-hub-trigger="critical_robbery">
+                  ⬣ Critical Robbery
+                </button>
+                <button type="button" class="btn-pc-tint py-1 px-3" data-hub-trigger="high_weapon">
+                  ▲ High Weapon
+                </button>
+                <button type="button" class="btn-pc-tint py-1 px-3" data-hub-trigger="medium_loitering">
+                  ◆ Medium Loitering
+                </button>
+                <button type="button" class="btn-pc-tint py-1 px-3" data-hub-trigger="low_tamper">
+                  ● Low Tamper (Silent)
+                </button>
+                <button type="button" class="btn-pc-confirm py-1 px-3" data-hub-trigger="clip_ready">
+                  ✓ Evidence Clip Ready
+                </button>
+              </div>
+            </div>
+
+            <!-- Full Width: Live Incident Feed Rendered via <template> & render.js -->
+            <div class="col-12">
+              <div class="d-flex align-items-center justify-content-between mb-2">
+                <h3 class="h6 fw-bold mb-0">3. Live Store Feed (<code>&lt;template&gt;</code> + <code>render.js</code>)</h3>
+                <span class="pc-small pc-text-muted pc-tabular" id="hub-incident-summary">Showing top 4 incidents</span>
+              </div>
+              <div class="pc-table-wrap">
+                <table class="pc-table" aria-label="Recent incidents in demo store">
+                  <thead>
+                    <tr>
+                      <th scope="col">ID &amp; Event</th>
+                      <th scope="col">Camera</th>
+                      <th scope="col">Level</th>
+                      <th scope="col">Status</th>
+                      <th scope="col" class="text-end">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="hub-live-incidents-tbody"></tbody>
+                </table>
+              </div>
+
+              <!-- HTML <template> for repeating incident rows (becomes {% for %} in Phase 2) -->
+              <template id="hub-incident-row-tpl">
+                <tr>
+                  <td data-label="ID &amp; Event">
+                    <div class="fw-semibold" data-field="event">Possible robbery</div>
+                    <div class="pc-small pc-text-muted pc-tabular">
+                      <span data-field="id">INC-0042</span> · <span data-field="time">21:42:07</span>
+                    </div>
+                  </td>
+                  <td data-label="Camera" data-field="camera">Cash counter</td>
+                  <td data-label="Level" data-slot="threat-badge"></td>
+                  <td data-label="Status" data-slot="status-badge"></td>
+                  <td data-label="Action" class="text-end" data-slot="row-action"></td>
+                </tr>
+              </template>
+            </div>
+          </div>
+        </section>
+
+        <!-- Deep-Link Presets for Roles & States -->
+        <section class="pc-card mb-4" aria-labelledby="hub-presets-title">
+          <div class="pc-card-header">
+            <div>
+              <span class="pc-eyebrow d-block">DEEP LINKS FOR GRADING &amp; QA</span>
+              <h2 id="hub-presets-title" class="pc-section-title pc-heading-underline mb-0">
+                Role Views &amp; Organisation State Presets (URL Query Parameters)
+              </h2>
+            </div>
+          </div>
+          <div class="row g-3">
+            <div class="col-12 col-md-6">
+              <div class="p-3 rounded-3 bg-light border h-100">
+                <h3 class="h6 fw-bold mb-2">Launch Dashboard by Role (<code>?role=...</code>)</h3>
+                <div class="d-flex flex-wrap gap-2">
+                  <a href="templates/monitoring/dashboard.html?role=owner" class="btn-pc-tint py-1 px-3">Owner (Hina Khan)</a>
+                  <a href="templates/monitoring/dashboard.html?role=manager" class="btn-pc-tint py-1 px-3">Manager (Ali Raza)</a>
+                  <a href="templates/monitoring/dashboard.html?role=operator" class="btn-pc-tint py-1 px-3">Operator (Bilal Ahmed)</a>
+                  <a href="templates/monitoring/dashboard.html?role=viewer" class="btn-pc-tint py-1 px-3">Viewer (Sana Iqbal)</a>
+                  <a href="templates/ops/platform.html?role=platform_admin" class="btn-pc-tint py-1 px-3">Platform Admin</a>
+                </div>
+              </div>
+            </div>
+            <div class="col-12 col-md-6">
+              <div class="p-3 rounded-3 bg-light border h-100">
+                <h3 class="h6 fw-bold mb-2">Launch Dashboard by State (<code>?state=...</code>)</h3>
+                <div class="d-flex flex-wrap gap-2">
+                  <a href="templates/monitoring/dashboard.html?state=normal" class="btn-pc-tint py-1 px-3">Normal (Active)</a>
+                  <a href="templates/monitoring/dashboard.html?state=new_org" class="btn-pc-tint py-1 px-3">New Org (Onboarding)</a>
+                  <a href="templates/monitoring/dashboard.html?state=trial_ending" class="btn-pc-tint py-1 px-3">Trial Ending (2 days)</a>
+                  <a href="templates/monitoring/dashboard.html?state=expired" class="btn-pc-tint py-1 px-3">Subscription Expired</a>
+                  <a href="templates/monitoring/dashboard.html?fast=1" class="btn-pc-tint py-1 px-3">Fast Timers (<code>?fast=1</code>)</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Complete 40+ Page Inventory -->
+        <section aria-labelledby="hub-routes-title">
+          <div class="d-flex align-items-center justify-content-between mb-3">
+            <h2 id="hub-routes-title" class="pc-section-title pc-heading-underline mb-0">
+              Complete Page &amp; Template Directory (34 Custom Pages + Extra Templates)
+            </h2>
+          </div>
+
+          <div class="row g-4">
+            <!-- 1. Public & Accounts -->
+            <div class="col-12 col-md-6 col-xl-4">
+              <div class="pc-card h-100">
+                <span class="pc-eyebrow d-block mb-1">MILESTONE M7</span>
+                <h3 class="h6 fw-bold mb-3">1. Public Website &amp; Accounts (11)</h3>
+                <ul class="list-unstyled mb-0 d-grid gap-2 pc-small" role="list">
+                  <li><a href="templates/public/landing.html">1. Landing (<code>/</code>)</a></li>
+                  <li><a href="templates/public/pricing.html">2. Pricing (<code>/pricing/</code>)</a></li>
+                  <li><a href="templates/accounts/signup.html">3. Sign up (<code>/accounts/signup/</code>)</a></li>
+                  <li><a href="templates/accounts/verify_email.html">4. Verify email (<code>?state=verified</code> | <code>?state=expired</code>)</a></li>
+                  <li><a href="templates/accounts/login.html">5. Log in (<code>/accounts/login/</code> | <code>?2fa=1</code>)</a></li>
+                  <li><a href="templates/accounts/password_reset_request.html">6a. Password reset request</a></li>
+                  <li><a href="templates/accounts/password_reset_sent.html">6b. Password reset sent</a></li>
+                  <li><a href="templates/accounts/password_reset_confirm.html">6c. Password reset confirm</a></li>
+                  <li><a href="templates/accounts/password_reset_done.html">6d. Password reset done</a></li>
+                  <li><a href="templates/accounts/accept_invite.html">7. Accept invitation</a></li>
+                  <li><a href="templates/accounts/lockout.html">— Account lockout (15 min)</a></li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- 2. Member App: Monitoring & Incidents -->
+            <div class="col-12 col-md-6 col-xl-4">
+              <div class="pc-card h-100">
+                <span class="pc-eyebrow d-block mb-1">MILESTONES M3 &amp; M4</span>
+                <h3 class="h6 fw-bold mb-3">2. Monitoring &amp; Incidents (7)</h3>
+                <ul class="list-unstyled mb-0 d-grid gap-2 pc-small" role="list">
+                  <li><a href="templates/monitoring/dashboard.html">8. Operations dashboard (<code>/app/</code>)</a></li>
+                  <li><a href="templates/monitoring/camera_wall.html">9. Camera wall (<code>/app/cameras/</code>)</a></li>
+                  <li><a href="templates/monitoring/live_view.html">10. Live view (<code>/app/cameras/cam-2/live/</code>)</a></li>
+                  <li><a href="templates/monitoring/live_grid.html">11. Live grid (<code>/app/cameras/grid/</code>)</a></li>
+                  <li><a href="templates/incidents/incident_list.html">12. Incidents list (<code>/app/incidents/</code>)</a></li>
+                  <li><a href="templates/incidents/incident_detail.html?id=INC-0042">13. Incident detail (<code>INC-0042</code>)</a></li>
+                  <li><a href="templates/incidents/report.html?id=INC-0042">— Printable A4 incident report</a></li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- 3. Member App: Sites, Cameras, Webcam, Analytics -->
+            <div class="col-12 col-md-6 col-xl-4">
+              <div class="pc-card h-100">
+                <span class="pc-eyebrow d-block mb-1">MILESTONES M3, M5 &amp; M6</span>
+                <h3 class="h6 fw-bold mb-3">3. Sites, Cameras &amp; Analytics (8)</h3>
+                <ul class="list-unstyled mb-0 d-grid gap-2 pc-small" role="list">
+                  <li><a href="templates/sites/site_list.html">14. Sites list (<code>/app/sites/</code>)</a></li>
+                  <li><a href="templates/sites/site_new.html">15. New site (<code>/app/sites/new/</code>)</a></li>
+                  <li><a href="templates/sites/site_detail.html?id=site-saddar">16. Site detail (<code>Saddar branch</code>)</a></li>
+                  <li><a href="templates/sites/discovery.html">17. ONVIF camera discovery</a></li>
+                  <li><a href="templates/sites/camera_new.html">18. Add camera (CCTV / Webcam)</a></li>
+                  <li><a href="templates/sites/camera_detail.html?id=cam-2">19. Camera detail &amp; Zone editor</a></li>
+                  <li><a href="templates/webcam/broadcast.html">20. Browser webcam broadcast</a></li>
+                  <li><a href="templates/analytics/analytics.html">21. Analytics &amp; reports</a></li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- 4. Settings -->
+            <div class="col-12 col-md-6 col-xl-4">
+              <div class="pc-card h-100">
+                <span class="pc-eyebrow d-block mb-1">MILESTONE M6</span>
+                <h3 class="h6 fw-bold mb-3">4. Workspace Settings (6)</h3>
+                <ul class="list-unstyled mb-0 d-grid gap-2 pc-small" role="list">
+                  <li><a href="templates/settings/profile.html">22. Profile &amp; 2FA</a></li>
+                  <li><a href="templates/settings/notifications.html">23. Notification preferences</a></li>
+                  <li><a href="templates/settings/organisation.html">24. Organisation settings (Owner)</a></li>
+                  <li><a href="templates/settings/team.html">25. Team &amp; invitations</a></li>
+                  <li><a href="templates/settings/billing.html">26. Billing &amp; plans (Owner)</a></li>
+                  <li><a href="templates/settings/audit.html">27. Hash-chained audit log (Owner)</a></li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- 5. Public Links & Verification -->
+            <div class="col-12 col-md-6 col-xl-4">
+              <div class="pc-card h-100">
+                <span class="pc-eyebrow d-block mb-1">MILESTONE M7</span>
+                <h3 class="h6 fw-bold mb-3">5. Public Evidence &amp; Email Links (3)</h3>
+                <ul class="list-unstyled mb-0 d-grid gap-2 pc-small" role="list">
+                  <li><a href="templates/public/share_portal.html">28. Evidence share portal (PIN <code>4826</code>)</a></li>
+                  <li><a href="templates/public/verify.html">29. Public SHA-256 file verifier</a></li>
+                  <li><a href="templates/public/email_ack.html">30. One-tap email acknowledge</a></li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- 6. Platform Admin, Emails, Errors -->
+            <div class="col-12 col-md-6 col-xl-4">
+              <div class="pc-card h-100">
+                <span class="pc-eyebrow d-block mb-1">MILESTONES M1 &amp; M8</span>
+                <h3 class="h6 fw-bold mb-3">6. Platform Admin, Emails &amp; Design</h3>
+                <ul class="list-unstyled mb-0 d-grid gap-2 pc-small" role="list">
+                  <li><a href="templates/ops/platform.html?role=platform_admin">31. Platform dashboard (<code>/ops/</code>)</a></li>
+                  <li><a href="templates/ops/ai_usage.html?role=platform_admin">32. AI usage &amp; cost log</a></li>
+                  <li><a href="templates/ops/model_lab.html?role=platform_admin">33. Model Lab &amp; shadow mode</a></li>
+                  <li><a href="templates/ops/labelling.html?role=platform_admin">34. Labelling queue</a></li>
+                  <li><a href="templates/styleguide.html">✓ Living Style Guide (Night Scan)</a></li>
+                  <li><a href="templates/emails/alert.html">— Alert email (HTML)</a> · <a href="templates/emails/alert.txt">(.txt)</a></li>
+                  <li><a href="templates/errors/404.html">— 404 Not Found</a> · <a href="templates/errors/500.html">500 Error</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Phone Bottom Navigation Partial -->
+  <div data-include="partials/app_bottom_nav.html"></div>
+
+  <!-- Mockup Controls Dev Toolbar Partial -->
+  <div data-include="partials/dev_toolbar.html"></div>
+
+  <script src="static/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script type="module" src="static/js/pages/hub.js"></script>
+</body>
+</html>

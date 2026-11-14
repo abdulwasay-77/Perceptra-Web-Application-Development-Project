@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Camera Detail — Perceptra</title>
+  <link rel="icon" href="../../static/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../static/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="../../static/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../../static/css/perceptra.css">
+</head>
+<body data-root="../.." data-layout="app" data-nav="cameras" data-perm="dashboard.view">
+  <a class="pc-skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="pc-shell">
+    <!-- Night Scan Sidebar Partial -->
+    <div data-include="partials/app_sidebar.html"></div>
+
+    <div class="pc-main">
+      <!-- Topbar Partial -->
+      <div data-include="partials/app_topbar.html"></div>
+
+      <!-- Sticky Critical Alert Bar Partial -->
+      <div data-include="partials/alert_bar.html"></div>
+
+      <!-- Main Camera Detail Content -->
+      <main id="main-content" class="pc-content" tabindex="-1">
+        <!-- Breadcrumb & Header -->
+        <nav aria-label="Breadcrumb" class="mb-3">
+          <ol class="breadcrumb pc-breadcrumb mb-0">
+            <li class="breadcrumb-item"><a href="site_list.html">Sites</a></li>
+            <li class="breadcrumb-item"><a href="site_detail.html?id=site-saddar" id="cam-breadcrumb-site">Saddar branch</a></li>
+            <li class="breadcrumb-item active" id="cam-breadcrumb-name" aria-current="page">Cash counter</li>
+          </ol>
+        </nav>
+
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+          <div>
+            <span class="pc-eyebrow d-block">CAMERA FEED CONTROLLER &amp; AI VISION ZONES</span>
+            <div class="d-flex flex-wrap align-items-center gap-2">
+              <h1 class="pc-page-title mb-0" id="cam-header-title">Cam 2: Cash counter</h1>
+              <span class="pc-badge pc-threat-low pc-tabular" id="cam-header-status">
+                <span class="pc-dot-pulse bg-success me-1"></span>
+                <span>Online · 15 fps</span>
+              </span>
+              <span class="pc-badge pc-badge-neutral pc-tabular" id="cam-header-brand">Hikvision · RTSP</span>
+            </div>
+            <p class="pc-text-secondary pc-small mb-0 mt-1" id="cam-header-location">
+              Saddar branch (Karachi) · 192.168.1.62:554 (Channel 2 Sub-stream)
+            </p>
+          </div>
+
+          <div class="d-flex flex-wrap align-items-center gap-2">
+            <a href="../monitoring/live_view.html?cam=cam-2" class="btn-pc" id="cam-view-live-btn">
+              <i class="bi bi-play-circle me-1" aria-hidden="true"></i>
+              <span>Open Live View</span>
+            </a>
+            <a href="../webcam/broadcast.html?cam=cam-2" class="btn-pc-tint d-none" id="cam-webcam-broadcast-btn">
+              <i class="bi bi-broadcast me-1 text-info" aria-hidden="true"></i>
+              <span>Broadcast Webcam</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Camera Detail Navigation Tabs (Section 12.5 Fig. 24 & Sec 8.3 #19) -->
+        <ul class="nav nav-tabs pc-tabs mb-4" id="camera-tabs" role="tablist">
+          <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="tab-connection-btn" data-bs-toggle="tab" data-bs-target="#tab-connection" type="button" role="tab" aria-controls="tab-connection" aria-selected="true">
+              <i class="bi bi-hdd-network me-1" aria-hidden="true"></i>
+              <span>Connection</span>
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="tab-zones-btn" data-bs-toggle="tab" data-bs-target="#tab-zones" type="button" role="tab" aria-controls="tab-zones" aria-selected="false">
+              <i class="bi bi-bounding-box-circles me-1" aria-hidden="true"></i>
+              <span>Detection Zones</span>
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="tab-detectors-btn" data-bs-toggle="tab" data-bs-target="#tab-detectors" type="button" role="tab" aria-controls="tab-detectors" aria-selected="false">
+              <i class="bi bi-shield-shaded me-1" aria-hidden="true"></i>
+              <span>AI Detectors (8)</span>
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="tab-health-btn" data-bs-toggle="tab" data-bs-target="#tab-health" type="button" role="tab" aria-controls="tab-health" aria-selected="false">
+              <i class="bi bi-activity me-1" aria-hidden="true"></i>
+              <span>Health &amp; 24h Uptime</span>
+            </button>
+          </li>
+        </ul>
+
+        <!-- Tab Content Panes -->
+        <div class="tab-content" id="camera-tabs-content">
+          <!-- TAB 1: CONNECTION -->
+          <div class="tab-pane fade show active" id="tab-connection" role="tabpanel" aria-labelledby="tab-connection-btn" tabindex="0">
+            <!-- Browser Webcam Notice (if webcam source) -->
+            <div id="cam-webcam-notice" class="alert alert-info d-none align-items-center justify-content-between flex-wrap gap-2 mb-4" role="alert">
+              <div class="d-flex align-items-center gap-2">
+                <i class="bi bi-webcam-fill fs-5" aria-hidden="true"></i>
+                <div>
+                  <strong>Browser Webcam Feed.</strong> This camera runs directly via browser WebRTC/getUserMedia rather than an on-premise CCTV agent.
+                </div>
+              </div>
+              <a href="../webcam/broadcast.html?cam=cam-2" class="btn-pc-tint btn-sm">Open Broadcast Page</a>
+            </div>
+
+            <div class="row g-4">
+              <div class="col-12 col-lg-7">
+                <div class="pc-card">
+                  <h2 class="h5 mb-3">Connection Parameters</h2>
+
+                  <form id="cam-connection-form">
+                    <div class="mb-3">
+                      <label for="conn-name" class="pc-label">Camera Name</label>
+                      <input type="text" id="conn-name" class="form-control pc-input" value="Cash counter" required>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                      <div class="col-12 col-md-6">
+                        <label for="conn-brand" class="pc-label">Brand Preset</label>
+                        <select id="conn-brand" class="form-select pc-input">
+                          <option value="Hikvision" selected>Hikvision</option>
+                          <option value="Dahua">Dahua</option>
+                          <option value="TP-Link Tapo">TP-Link Tapo</option>
+                          <option value="Generic">Generic RTSP</option>
+                        </select>
+                      </div>
+                      <div class="col-12 col-md-6">
+                        <label for="conn-channel" class="pc-label">Channel Number</label>
+                        <input type="number" id="conn-channel" class="form-control pc-input pc-tabular" value="2" min="1" max="64">
+                      </div>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                      <div class="col-12 col-md-8">
+                        <label for="conn-ip" class="pc-label">IP Address</label>
+                        <input type="text" id="conn-ip" class="form-control pc-input pc-tabular" value="192.168.1.62" required>
+                      </div>
+                      <div class="col-12 col-md-4">
+                        <label for="conn-port" class="pc-label">RTSP Port</label>
+                        <input type="number" id="conn-port" class="form-control pc-input pc-tabular" value="554">
+                      </div>
+                    </div>
+
+                    <!-- Password with "Password saved (hidden)" & Change (Master Prompt Sec 8.3 #19) -->
+                    <div class="mb-3">
+                      <label class="pc-label d-block">Authentication Credentials</label>
+                      <div class="row g-2 align-items-center">
+                        <div class="col-12 col-sm-6">
+                          <input type="text" id="conn-username" class="form-control pc-input" value="admin" placeholder="Username" autocomplete="username" aria-label="Camera username">
+                        </div>
+                        <div class="col-12 col-sm-6">
+                          <div class="input-group">
+                            <input type="password" id="conn-password" class="form-control pc-input" value="••••••••" readonly autocomplete="current-password" aria-label="Camera password">
+                            <button type="button" class="btn-pc-tint btn-sm" id="btn-change-password">
+                              Change
+                            </button>
+                          </div>
+                          <span class="pc-field-hint" id="conn-password-hint">Password saved (hidden). AES-256 encrypted on shop agent.</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- RTSP URL string -->
+                    <div class="mb-4">
+                      <label for="conn-rtsp-url" class="pc-label">Full RTSP Stream URI</label>
+                      <input type="text" id="conn-rtsp-url" class="form-control pc-input font-monospace pc-small pc-tabular" value="rtsp://admin:••••••@192.168.1.62:554/Streaming/Channels/202" readonly>
+                    </div>
+
+                    <div class="d-flex flex-wrap align-items-center gap-2">
+                      <button type="submit" class="btn-pc" id="btn-save-connection" data-perm="site.manage">
+                        <i class="bi bi-save me-1" aria-hidden="true"></i>
+                        <span>Save Changes</span>
+                      </button>
+                      <button type="button" class="btn-pc-tint" id="btn-test-connection">
+                        <i class="bi bi-play-btn me-1" aria-hidden="true"></i>
+                        <span id="btn-test-text">Test Connection</span>
+                      </button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+
+              <!-- Connection Test Results Card -->
+              <div class="col-12 col-lg-5">
+                <div class="pc-card h-100 d-flex flex-column" id="conn-test-card">
+                  <div class="d-flex align-items-center justify-content-between mb-3">
+                    <h3 class="h6 mb-0">Connection Test Diagnostics</h3>
+                    <div class="dropdown">
+                      <button class="btn btn-sm btn-link text-decoration-none pc-text-secondary p-0 dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" title="Simulate diagnostic scenarios">
+                        Test Simulation
+                      </button>
+                      <ul class="dropdown-menu dropdown-menu-end shadow-sm">
+                        <li><button class="dropdown-item pc-small" type="button" id="sim-test-success">Simulate: Success (15 fps)</button></li>
+                        <li><button class="dropdown-item pc-small text-danger" type="button" id="sim-test-auth">Simulate: Auth Failure</button></li>
+                        <li><button class="dropdown-item pc-small text-danger" type="button" id="sim-test-unreachable">Simulate: Unreachable</button></li>
+                      </ul>
+                    </div>
+                  </div>
+
+                  <!-- Test State: Idle -->
+                  <div id="test-state-idle" class="text-center py-5 my-auto">
+                    <i class="bi bi-broadcast fs-1 text-muted d-block mb-2" aria-hidden="true"></i>
+                    <p class="pc-text-secondary pc-small mb-3">
+                      Click <strong>"Test Connection"</strong> to send an RTSP probe through the edge agent PC and verify the sub-stream handshake.
+                    </p>
+                  </div>
+
+                  <!-- Test State: Loading -->
+                  <div id="test-state-loading" class="text-center py-5 my-auto d-none">
+                    <div class="spinner-border text-primary mb-3" role="status">
+                      <span class="visually-hidden">Loading...</span>
+                    </div>
+                    <strong class="d-block pc-small">Connecting to agent...</strong>
+                    <span class="pc-text-secondary pc-small">Probing RTSP socket on 192.168.1.62:554</span>
+                  </div>
+
+                  <!-- Test State: Success Preview -->
+                  <div id="test-state-success" class="d-none">
+                    <div class="alert alert-success d-flex align-items-center gap-2 pc-small py-2 mb-3" role="alert">
+                      <i class="bi bi-check-circle-fill text-success fs-5" aria-hidden="true"></i>
+                      <div>
+                        <strong>Connection verified:</strong> 640×360 · 15 fps · 138 ms latency
+                      </div>
+                    </div>
+                    <!-- Live Snapshot Canvas Preview -->
+                    <div class="rounded overflow-hidden border mb-3" style="aspect-ratio: 16 / 9; background: #000;">
+                      <canvas id="conn-test-snapshot-canvas" width="640" height="360" style="width: 100%; height: 100%; display: block;"></canvas>
+                    </div>
+                    <div class="d-flex align-items-center justify-content-between pc-small pc-tabular pc-text-secondary">
+                      <span>Codec: H.264 High</span>
+                      <span>Keyframe: 1.0s (GOP 15)</span>
+                    </div>
+                  </div>
+
+                  <!-- Test State: Error Auth Failure (Section 7.3) -->
+                  <div id="test-state-error-auth" class="alert alert-danger d-none" role="alert">
+                    <div class="d-flex align-items-start gap-2">
+                      <i class="bi bi-shield-x fs-5 mt-0.5" aria-hidden="true"></i>
+                      <div>
+                        <strong>Authentication Rejected (401 Unauthorized)</strong>
+                        <p class="pc-small mb-0 mt-1">
+                          The camera refused the username or password. Check the recorder's login, or try the admin account.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Test State: Error Unreachable (Section 7.3) -->
+                  <div id="test-state-error-unreachable" class="alert alert-danger d-none" role="alert">
+                    <div class="d-flex align-items-start gap-2">
+                      <i class="bi bi-wifi-off fs-5 mt-0.5" aria-hidden="true"></i>
+                      <div>
+                        <strong>Host Unreachable (Connection Timed Out)</strong>
+                        <p class="pc-small mb-0 mt-1">
+                          The agent can't reach 192.168.1.64. Is the camera on the same network as the agent PC?
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 2: ZONES (Mount point for zone-editor.js) -->
+          <div class="tab-pane fade" id="tab-zones" role="tabpanel" aria-labelledby="tab-zones-btn" tabindex="0">
+            <div id="camera-zone-editor-mount">
+              <!-- Interactive ZoneEditor mounted by camera-detail.js -->
+            </div>
+          </div>
+
+          <!-- TAB 3: DETECTORS (8 AI Detectors) -->
+          <div class="tab-pane fade" id="tab-detectors" role="tabpanel" aria-labelledby="tab-detectors-btn" tabindex="0">
+            <div class="pc-card">
+              <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 pb-3 border-bottom mb-4">
+                <div>
+                  <h2 class="h5 mb-0">AI Vision Threat Detectors</h2>
+                  <span class="pc-small pc-text-secondary">Configure detection thresholds, scheduling modes, and dwell limits for this camera viewpoint.</span>
+                </div>
+                <button type="button" class="btn-pc btn-sm" id="btn-save-detectors" data-perm="site.manage">
+                  <i class="bi bi-check-lg me-1" aria-hidden="true"></i>
+                  <span>Save Detectors</span>
+                </button>
+              </div>
+
+              <!-- 8 Detectors Grid -->
+              <div class="row g-3" id="detectors-grid">
+                <!-- Populated dynamically by camera-detail.js -->
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 4: HEALTH & 24H UPTIME -->
+          <div class="tab-pane fade" id="tab-health" role="tabpanel" aria-labelledby="tab-health-btn" tabindex="0">
+            <div class="row g-4">
+              <!-- Left: Uptime Bar & Telemetry -->
+              <div class="col-12 col-lg-7">
+                <div class="pc-card mb-4">
+                  <div class="d-flex align-items-center justify-content-between mb-3">
+                    <h2 class="h5 mb-0">24-Hour Stream Availability</h2>
+                    <span class="pc-badge pc-threat-low pc-tabular fs-6 fw-bold" id="cam-uptime-pct">99.8% Uptime</span>
+                  </div>
+
+                  <!-- 24-Hour Uptime Bar -->
+                  <div class="p-3 rounded-3 bg-light-subtle mb-3">
+                    <div class="d-flex justify-content-between pc-small pc-text-secondary mb-1">
+                      <span>24 hours ago</span>
+                      <span>Now (21:44 PKT)</span>
+                    </div>
+                    <!-- 24-segment bar -->
+                    <div class="d-flex gap-1 rounded overflow-hidden" style="height: 18px;" id="cam-uptime-segments">
+                      <!-- 24 blocks of green / warning -->
+                    </div>
+                    <div class="d-flex align-items-center gap-3 pc-small pc-text-secondary mt-2">
+                      <div class="d-flex align-items-center gap-1">
+                        <span class="d-inline-block rounded-circle bg-success" style="width: 8px; height: 8px;"></span>
+                        <span>Stream online</span>
+                      </div>
+                      <div class="d-flex align-items-center gap-1">
+                        <span class="d-inline-block rounded-circle bg-warning" style="width: 8px; height: 8px;"></span>
+                        <span>Packet jitter (recovered)</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Telemetry Metrics Grid -->
+                  <div class="row g-3">
+                    <div class="col-6 col-md-3">
+                      <div class="p-2.5 rounded-2 bg-light-subtle">
+                        <span class="pc-small pc-text-secondary d-block">Frame Rate</span>
+                        <strong class="pc-tabular fs-6">15.0 fps</strong>
+                        <span class="pc-small text-success d-block">Stable</span>
+                      </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                      <div class="p-2.5 rounded-2 bg-light-subtle">
+                        <span class="pc-small pc-text-secondary d-block">Network Jitter</span>
+                        <strong class="pc-tabular fs-6">12 ms</strong>
+                        <span class="pc-small text-success d-block">Low latency</span>
+                      </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                      <div class="p-2.5 rounded-2 bg-light-subtle">
+                        <span class="pc-small pc-text-secondary d-block">Packet Loss</span>
+                        <strong class="pc-tabular fs-6">0.02%</strong>
+                        <span class="pc-small text-success d-block">Sub-1% threshold</span>
+                      </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                      <div class="p-2.5 rounded-2 bg-light-subtle">
+                        <span class="pc-small pc-text-secondary d-block">Keyframe Interval</span>
+                        <strong class="pc-tabular fs-6">1.0s (GOP 15)</strong>
+                        <span class="pc-small text-muted d-block">H.264 Baseline</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Stream Control Actions -->
+                <div class="pc-card">
+                  <h3 class="h6 mb-2">Stream Operations</h3>
+                  <div class="d-flex flex-wrap gap-2">
+                    <button type="button" class="btn-pc-tint btn-sm" id="btn-restart-stream">
+                      <i class="bi bi-arrow-repeat me-1" aria-hidden="true"></i>
+                      <span>Restart Stream Worker</span>
+                    </button>
+                    <button type="button" class="btn-pc-tint btn-sm" id="btn-reboot-camera">
+                      <i class="bi bi-power me-1" aria-hidden="true"></i>
+                      <span>Reboot Camera (ONVIF)</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right: Recent Health Events Log -->
+              <div class="col-12 col-lg-5">
+                <div class="pc-card h-100">
+                  <h2 class="h5 mb-3">Recent Health Events</h2>
+                  <div class="table-responsive">
+                    <table class="pc-table w-100 pc-small">
+                      <thead>
+                        <tr>
+                          <th scope="col">Time</th>
+                          <th scope="col">Event</th>
+                          <th scope="col">Status</th>
+                        </tr>
+                      </thead>
+                      <tbody id="health-events-tbody">
+                        <tr>
+                          <td class="pc-tabular">21:43:54</td>
+                          <td>Heartbeat probe verified</td>
+                          <td><span class="badge bg-success-subtle text-success">OK (15 fps)</span></td>
+                        </tr>
+                        <tr>
+                          <td class="pc-tabular">20:00:00</td>
+                          <td>Armed detector profile activated</td>
+                          <td><span class="badge bg-primary-subtle text-primary">Armed</span></td>
+                        </tr>
+                        <tr>
+                          <td class="pc-tabular">18:12:00</td>
+                          <td>Packet jitter spike (24 ms)</td>
+                          <td><span class="badge bg-warning-subtle text-warning">Recovered</span></td>
+                        </tr>
+                        <tr>
+                          <td class="pc-tabular">12:00:00</td>
+                          <td>RTSP session keyframe check</td>
+                          <td><span class="badge bg-success-subtle text-success">Verified</span></td>
+                        </tr>
+                        <tr>
+                          <td class="pc-tabular">08:30:00</td>
+                          <td>Disarmed schedule transition</td>
+                          <td><span class="badge bg-secondary-subtle text-secondary">Disarmed</span></td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Change Password Modal -->
+  <dialog id="change-pass-dialog" class="pc-dialog" aria-labelledby="change-pass-dialog-title">
+    <div class="pc-dialog-header">
+      <h2 class="h5 mb-0" id="change-pass-dialog-title">Update Camera Password</h2>
+      <button type="button" class="btn-close" id="btn-close-change-pass" aria-label="Close"></button>
+    </div>
+    <form id="change-pass-form">
+      <input type="text" name="username" value="admin" autocomplete="username" class="visually-hidden" aria-hidden="true" tabindex="-1">
+      <div class="pc-dialog-body">
+        <p class="pc-small pc-text-secondary mb-3">
+          Enter the new camera or recorder password. It will be encrypted and saved locally to the edge PC agent.
+        </p>
+        <div class="mb-3">
+          <label for="new-pass-input" class="pc-label">New Password</label>
+          <input type="password" id="new-pass-input" class="form-control pc-input" placeholder="Enter password" autocomplete="new-password" required>
+        </div>
+      </div>
+      <div class="pc-dialog-footer">
+        <button type="button" class="btn-pc-tint" id="btn-cancel-change-pass" autofocus>Cancel</button>
+        <button type="submit" class="btn-pc">Update Password</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Phone Bottom Navigation Partial -->
+  <div data-include="partials/app_bottom_nav.html"></div>
+
+  <!-- Mockup Controls Dev Toolbar Partial -->
+  <div data-include="partials/dev_toolbar.html"></div>
+
+  <script src="../../static/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script type="module" src="../../static/js/pages/sites/camera-detail.js"></script>
+</body>
+</html>

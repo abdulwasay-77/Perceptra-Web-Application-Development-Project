@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Live Grid — Perceptra</title>
+  <link rel="icon" href="../../static/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../static/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="../../static/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../../static/css/perceptra.css">
+</head>
+<body data-root="../.." data-layout="app" data-nav="cameras" data-perm="live.view">
+  <a class="pc-skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="pc-shell">
+    <!-- Night Scan Sidebar Partial -->
+    <div data-include="partials/app_sidebar.html"></div>
+
+    <div class="pc-main">
+      <!-- Topbar Partial -->
+      <div data-include="partials/app_topbar.html"></div>
+
+      <!-- Sticky Critical Alert Bar Partial -->
+      <div data-include="partials/alert_bar.html"></div>
+
+      <!-- Main Live Grid Content -->
+      <main id="main-content" class="pc-content" tabindex="-1">
+        <!-- Page Header & Controls -->
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+          <div>
+            <nav aria-label="Breadcrumb" class="pc-small mb-1">
+              <a href="camera_wall.html" class="text-decoration-none pc-text-secondary">Cameras</a>
+              <span class="mx-1 pc-text-muted">/</span>
+              <span class="fw-semibold text-dark">Live Grid</span>
+            </nav>
+            <div class="d-flex flex-wrap align-items-center gap-2">
+              <h1 class="pc-page-title mb-0">Multi-Camera Live Grid</h1>
+              <span class="pc-badge pc-device-online" id="lg-quota-badge">
+                <span class="pc-pulsing-dot me-1" aria-hidden="true"></span>
+                <span id="lg-quota-text" class="pc-tabular">2 of 2 streams active</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="d-flex flex-wrap align-items-center gap-2">
+            <div class="d-flex align-items-center gap-2 bg-white border rounded-3 px-3 py-1">
+              <label for="lg-plan-limit-select" class="pc-small pc-text-secondary mb-0">Plan limit:</label>
+              <select id="lg-plan-limit-select" class="form-select form-select-sm border-0 py-0 fw-semibold pc-tabular" style="width: auto;">
+                <option value="2" selected>Starter (2 streams)</option>
+                <option value="4">Business (4 streams)</option>
+              </select>
+            </div>
+
+            <a href="camera_wall.html" class="btn-pc-tint">
+              <i class="bi bi-camera-video" aria-hidden="true"></i>
+              <span>Snapshot Wall</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Camera Picker Strip -->
+        <section class="pc-card mb-4" aria-labelledby="lg-picker-heading">
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+            <div>
+              <h2 id="lg-picker-heading" class="pc-section-title mb-0">
+                <i class="bi bi-check2-square text-primary me-1" aria-hidden="true"></i>
+                Pick Cameras for Live Stream Grid
+              </h2>
+              <p class="pc-small pc-text-secondary mb-0">
+                Select cameras below. Cameras beyond your plan's concurrent stream limit display the upgrade prompt.
+              </p>
+            </div>
+            <div class="d-flex flex-wrap gap-2">
+              <button type="button" class="btn-pc-tint py-1 px-3 pc-small" id="lg-select-default-btn">
+                Select 4 cameras
+              </button>
+              <button type="button" class="btn-pc-tint py-1 px-3 pc-small" id="lg-clear-all-btn">
+                Stop all
+              </button>
+            </div>
+          </div>
+
+          <div class="d-flex flex-wrap gap-2" id="lg-picker-chips" role="group" aria-label="Camera selection toggles"></div>
+        </section>
+
+        <!-- Night Surface Multi-Stream Grid -->
+        <section class="pc-card pc-card-night" aria-labelledby="lg-grid-heading">
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 pb-3 mb-4 border-bottom border-secondary border-opacity-25">
+            <div class="d-flex align-items-center gap-2">
+              <h2 id="lg-grid-heading" class="h6 fw-bold text-white mb-0">Live Camera Matrix</h2>
+              <span class="pc-small text-white-50 pc-tabular">640×360 sub-streams · ~8 fps</span>
+            </div>
+
+            <div class="d-inline-flex gap-1" role="group" aria-label="Grid layout">
+              <button type="button" class="pc-dev-chip active" data-lg-grid="2x2" aria-pressed="true">
+                <i class="bi bi-grid" aria-hidden="true"></i>
+                <span>2×2 Grid</span>
+              </button>
+              <button type="button" class="pc-dev-chip" data-lg-grid="3x3" aria-pressed="false">
+                <i class="bi bi-grid-3x3-gap" aria-hidden="true"></i>
+                <span>3×3 Grid</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="row g-3" id="lg-tiles-container"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Phone Bottom Navigation Partial -->
+  <div data-include="partials/app_bottom_nav.html"></div>
+
+  <!-- Mockup Controls Dev Toolbar Partial -->
+  <div data-include="partials/dev_toolbar.html"></div>
+
+  <script src="../../static/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script type="module" src="../../static/js/pages/monitoring/live-grid.js"></script>
+</body>
+</html>

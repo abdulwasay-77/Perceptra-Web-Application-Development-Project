@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Verify Evidence Integrity (SHA-256) — Perceptra</title>
+  <link rel="icon" type="image/svg+xml" href="../../static/img/favicon.svg">
+  <link rel="stylesheet" href="../../static/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="../../static/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../../static/css/perceptra.css">
+</head>
+<body data-root="../.." data-layout="bare">
+  <div data-include="partials/bare_header.html"></div>
+
+  <main id="main-content" class="pc-bare-main pc-bare-main-wide">
+    <section class="pc-card p-4 mb-3" aria-labelledby="vf-heading">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+        <span class="badge text-bg-dark"><i class="bi bi-patch-check me-1" aria-hidden="true"></i> Client-Side Web Crypto SHA-256</span>
+        <span class="small text-secondary">Zero file uploads &mdash; hashed locally in browser</span>
+      </div>
+
+      <h1 id="vf-heading" class="h4 fw-bold mb-1">Verify downloaded evidence integrity</h1>
+      <p class="small text-secondary mb-3">
+        Drop any Perceptra MP4 clip or JPG keyframe below. Your browser computes a real SHA-256 cryptographic digest and checks it against sealed chain-of-custody records.
+      </p>
+
+      <div id="vf-dropzone" class="pc-dropzone mb-3">
+        <i class="bi bi-cloud-arrow-up fs-1 text-primary d-block mb-2" aria-hidden="true"></i>
+        <p class="fw-semibold mb-1">Drag and drop an evidence file here</p>
+        <p class="small text-secondary mb-3">Or pick a file from your device &mdash; nothing leaves your browser.</p>
+        <input id="vf-file-input" type="file" class="visually-hidden" aria-label="Select evidence file to hash">
+        <div class="d-flex flex-wrap justify-content-center gap-2">
+          <button type="button" id="vf-pick-btn" class="btn btn-primary" style="min-height: 44px;">Choose file from device</button>
+          <a href="../../static/img/demo/evidence-sample.jpg" download="evidence-sample.jpg" class="btn btn-outline-secondary d-inline-flex align-items-center" style="min-height: 44px;">
+            <i class="bi bi-download me-2" aria-hidden="true"></i>Download genuine sample (JPG)
+          </a>
+        </div>
+      </div>
+
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        <button type="button" id="vf-demo-match-btn" class="btn btn-outline-success btn-sm" style="min-height: 44px;">
+          <i class="bi bi-check-circle me-1" aria-hidden="true"></i>Test genuine demo file
+        </button>
+        <button type="button" id="vf-demo-tamper-btn" class="btn btn-outline-danger btn-sm" style="min-height: 44px;">
+          <i class="bi bi-bug me-1" aria-hidden="true"></i>Simulate tampered file (1-bit altered)
+        </button>
+      </div>
+
+      <form id="vf-manual-form" class="row g-2 align-items-end">
+        <div class="col-md-9">
+          <label for="vf-manual-hash" class="form-label small fw-semibold mb-1">Or verify by 64-character SHA-256 hex digest</label>
+          <input id="vf-manual-hash" type="text" class="form-control pc-input font-monospace" placeholder="e.g. 9c0e8f4a2d7b1e6c..." spellcheck="false" autocomplete="off">
+        </div>
+        <div class="col-md-3 d-grid">
+          <button type="submit" class="btn btn-dark" style="min-height: 44px;">Check digest</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Verification Output Panel -->
+    <section id="vf-result-panel" class="pc-card p-4" hidden aria-live="polite" aria-labelledby="vf-res-title">
+      <h2 id="vf-res-title" class="h6 fw-bold mb-2">Verification result</h2>
+      <div class="d-flex flex-wrap justify-content-between gap-2 small text-secondary mb-2">
+        <span>File: <strong id="vf-file-name" class="text-dark"></strong></span>
+        <span id="vf-file-size"></span>
+      </div>
+      <div id="vf-hash-output" class="pc-hash-box mb-3"></div>
+
+      <div id="vf-match-card" class="alert alert-success mb-0" hidden>
+        <div class="d-flex align-items-center gap-2 fw-bold mb-2">
+          <i class="bi bi-patch-check-fill fs-5" aria-hidden="true"></i>
+          <span>Authentic Perceptra Evidence &mdash; Hash Matched</span>
+        </div>
+        <div id="vf-match-details" class="small d-grid gap-1"></div>
+      </div>
+
+      <div id="vf-fail-card" class="alert alert-danger mb-0" hidden>
+        <div class="d-flex align-items-center gap-2 fw-bold mb-1">
+          <i class="bi bi-exclamation-octagon-fill fs-5" aria-hidden="true"></i>
+          <span>Integrity Check Failed</span>
+        </div>
+        <p id="vf-fail-reason" class="small mb-0"></p>
+      </div>
+    </section>
+  </main>
+
+  <script src="../../static/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script type="module" src="../../static/js/pages/public/verify.js"></script>
+</body>
+</html>

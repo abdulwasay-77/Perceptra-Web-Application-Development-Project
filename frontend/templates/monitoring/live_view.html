@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Live Camera Stream — Perceptra</title>
+  <link rel="icon" href="../../static/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../static/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="../../static/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../../static/css/perceptra.css">
+</head>
+<body data-root="../.." data-layout="app" data-nav="cameras" data-perm="live.view">
+  <a class="pc-skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="pc-shell">
+    <!-- Night Scan Sidebar Partial -->
+    <div data-include="partials/app_sidebar.html"></div>
+
+    <div class="pc-main">
+      <!-- Topbar Partial -->
+      <div data-include="partials/app_topbar.html"></div>
+
+      <!-- Sticky Critical Alert Bar Partial -->
+      <div data-include="partials/alert_bar.html"></div>
+
+      <!-- Main Live View Content -->
+      <main id="main-content" class="pc-content" tabindex="-1">
+        <!-- Breadcrumb & Camera Switcher Header -->
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+          <div>
+            <nav aria-label="Breadcrumb" class="pc-small mb-1">
+              <a href="camera_wall.html" class="text-decoration-none pc-text-secondary">Cameras</a>
+              <span class="mx-1 pc-text-muted">/</span>
+              <span class="fw-semibold text-dark" id="lv-breadcrumb-name">Cash counter</span>
+            </nav>
+            <div class="d-flex flex-wrap align-items-center gap-2">
+              <h1 class="pc-page-title mb-0" id="lv-page-title">Cash counter · Live View</h1>
+              <span class="pc-badge pc-device-online" id="lv-status-pill">
+                <span class="pc-pulsing-dot me-1" aria-hidden="true"></span>
+                <span id="lv-stream-meta" class="pc-tabular">640×360 · 8 fps · 1 of 2 streams</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="d-flex flex-wrap align-items-center gap-2">
+            <label for="lv-camera-select" class="visually-hidden">Switch camera stream</label>
+            <select id="lv-camera-select" class="form-select pc-input py-1" style="width: auto; min-width: 210px;">
+              <option value="cam-2" selected>2. Cash counter (Alerting)</option>
+              <option value="cam-1">1. Entrance (Online)</option>
+              <option value="cam-3">3. Storeroom (Online)</option>
+              <option value="cam-5">5. Counter webcam (8 fps)</option>
+              <option value="cam-4">4. Back door (Offline)</option>
+            </select>
+
+            <a href="../sites/camera_detail.html?id=cam-2" class="btn-pc-tint" id="lv-edit-zones-link" data-perm="site.manage">
+              <i class="bi bi-bounding-box" aria-hidden="true"></i>
+              <span>Zones &amp; Detectors</span>
+            </a>
+            <a href="live_grid.html" class="btn-pc-tint">
+              <i class="bi bi-grid-3x3-gap" aria-hidden="true"></i>
+              <span>Multi-Stream Grid</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Concurrent Stream Limit State Banner (shown when ?state=limit_reached or toggled) -->
+        <section id="lv-stream-limit-card" class="pc-card pc-card-night mb-4" role="alert" hidden>
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+            <div class="d-flex align-items-start gap-3">
+              <span class="pc-badge pc-threat-high">▲ STREAM LIMIT</span>
+              <div>
+                <h2 class="h6 fw-bold text-white mb-1">Concurrent live stream limit reached</h2>
+                <p class="pc-small text-white-50 mb-0">
+                  Your plan allows 2 live streams at a time. Close another stream or upgrade.
+                </p>
+              </div>
+            </div>
+            <div class="d-flex flex-wrap gap-2">
+              <button type="button" class="btn-pc-on-ghost" id="lv-close-other-stream-btn">
+                Close oldest stream &amp; watch here
+              </button>
+              <a href="../settings/billing.html" class="btn-pc-on" data-perm="billing.manage">Upgrade plan</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Main 2-Column Live View Workspace -->
+        <div class="row g-4" id="lv-workspace-row">
+          <!-- Left: Dark Live Stream Player + Overlay Controls -->
+          <div class="col-12 col-xl-8">
+            <section class="pc-card pc-card-night" aria-label="Live video player and AI overlay controls">
+              <!-- Live Canvas Container -->
+              <div class="pc-camera-tile is-alerting mb-3" id="lv-player-tile">
+                <canvas
+                  id="lv-live-canvas"
+                  class="pc-camera-canvas"
+                  width="640"
+                  height="360"
+                  role="img"
+                  aria-label="Animated live stream from Cash counter showing 17-keypoint skeletons, bounding boxes, and cash counter polygon zone"></canvas>
+                <div class="pc-camera-overlay-top">
+                  <div class="d-flex flex-wrap align-items-center gap-1">
+                    <span class="pc-badge pc-device-night-online" id="lv-canvas-badge">● LIVE · 8 fps</span>
+                    <span class="pc-badge pc-threat-critical" id="lv-canvas-alert-pill">
+                      ⬣ R-ROB-2 · Possible robbery (81%)
+                    </span>
+                  </div>
+                  <span class="pc-badge pc-status-investigating pc-tabular" id="lv-session-timer-pill">
+                    <i class="bi bi-hourglass-split" aria-hidden="true"></i>
+                    <span>Session: <span id="lv-session-countdown">15:00</span></span>
+                  </span>
+                </div>
+              </div>
+
+              <!-- Overlay Toggles & Transport Controls Bar -->
+              <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+                <!-- Left: AI Overlay Toggles (Immediate effect on canvas) -->
+                <div class="d-flex flex-wrap align-items-center gap-2" role="group" aria-label="AI overlay layer toggles">
+                  <span class="pc-small text-white-50 me-1">Overlays:</span>
+                  <button
+                    type="button"
+                    class="pc-dev-chip active"
+                    id="lv-toggle-skeletons"
+                    aria-pressed="true">
+                    <i class="bi bi-person-arms-up" aria-hidden="true"></i>
+                    <span>Skeletons (17-pt)</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="pc-dev-chip active"
+                    id="lv-toggle-boxes"
+                    aria-pressed="true">
+                    <i class="bi bi-bounding-box-circles" aria-hidden="true"></i>
+                    <span>Boxes &amp; Labels</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="pc-dev-chip active"
+                    id="lv-toggle-zones"
+                    aria-pressed="true">
+                    <i class="bi bi-pentagon" aria-hidden="true"></i>
+                    <span>Zones</span>
+                  </button>
+                </div>
+
+                <!-- Right: Play/Pause + Simulate Stream Limit / Still Watching -->
+                <div class="d-flex flex-wrap align-items-center gap-2">
+                  <button type="button" class="btn-pc-on-ghost py-1 px-3 pc-small" id="lv-play-pause-btn">
+                    <i class="bi bi-pause-fill" aria-hidden="true" id="lv-play-pause-icon"></i>
+                    <span id="lv-play-pause-label">Pause</span>
+                  </button>
+                  <button type="button" class="btn-pc-on-ghost py-1 px-3 pc-small" id="lv-test-still-watching-btn">
+                    <i class="bi bi-clock-history" aria-hidden="true"></i>
+                    <span>Test 15m Prompt</span>
+                  </button>
+                  <button type="button" class="btn-pc-on-ghost py-1 px-3 pc-small" id="lv-test-stream-limit-btn">
+                    <i class="bi bi-exclamation-triangle" aria-hidden="true"></i>
+                    <span>Simulate Stream Limit</span>
+                  </button>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <!-- Right: Recent Alerts for This Camera & Telemetry -->
+          <div class="col-12 col-xl-4">
+            <section class="pc-card mb-4" aria-labelledby="lv-recent-alerts-title">
+              <div class="pc-card-header">
+                <div>
+                  <span class="pc-eyebrow d-block">CAMERA HISTORY</span>
+                  <h2 id="lv-recent-alerts-title" class="pc-section-title pc-heading-underline mb-0">
+                    Recent Alerts on This Camera
+                  </h2>
+                </div>
+              </div>
+
+              <div class="d-flex flex-column gap-2" id="lv-camera-alerts-list"></div>
+
+              <template id="lv-alert-item-tpl">
+                <article class="p-3 rounded-3 border bg-light">
+                  <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
+                    <span data-slot="threat-badge"></span>
+                    <span class="pc-small pc-text-muted pc-tabular" data-field="time">21:42:07</span>
+                  </div>
+                  <div class="fw-bold text-dark" data-field="event">Possible robbery</div>
+                  <div class="pc-small pc-text-secondary pc-tabular mb-2">
+                    <span data-field="id">INC-0042</span> · <code data-field="ruleId">R-ROB-2</code> (<span data-field="confidencePct">81</span>%)
+                  </div>
+                  <div class="d-flex align-items-center justify-content-between gap-2">
+                    <span data-slot="status-badge"></span>
+                    <a href="#" class="btn-pc-tint py-1 px-3 pc-small" data-alert-open-link>Open clip →</a>
+                  </div>
+                </article>
+              </template>
+            </section>
+
+            <!-- Active Zones & Telemetry Card -->
+            <section class="pc-card" aria-labelledby="lv-telemetry-title">
+              <h2 id="lv-telemetry-title" class="pc-section-title pc-heading-underline mb-3">
+                Stream &amp; Zone Telemetry
+              </h2>
+              <dl class="row pc-small mb-0 g-2">
+                <dt class="col-5 pc-text-secondary">Source</dt>
+                <dd class="col-7 mb-0 fw-semibold pc-tabular" id="lv-meta-source">Hikvision Ch 2 (Sub-stream)</dd>
+                <dt class="col-5 pc-text-secondary">Resolution / FPS</dt>
+                <dd class="col-7 mb-0 fw-semibold pc-tabular">640×360 · 8 fps (WebRTC/WS)</dd>
+                <dt class="col-5 pc-text-secondary">Inference Latency</dt>
+                <dd class="col-7 mb-0 fw-semibold pc-tabular" id="lv-meta-latency">118 ms (ONNX CPU)</dd>
+                <dt class="col-5 pc-text-secondary">Active Zones</dt>
+                <dd class="col-7 mb-0 fw-semibold" id="lv-meta-zones">Counter (cash_counter); Wall TV (ignore)</dd>
+              </dl>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- 15-Minute "Still watching?" Bandwidth Saver Dialog (Exact copy from Section 7.3) -->
+  <dialog id="lv-still-watching-dialog" class="pc-dialog" aria-labelledby="lv-still-watching-title">
+    <div class="pc-dialog-header">
+      <h2 id="lv-still-watching-title" class="pc-section-title mb-0">Bandwidth Check</h2>
+    </div>
+    <div class="pc-dialog-body">
+      <p class="mb-0 fw-medium">
+        Still watching? Live view pauses after 15 minutes to save bandwidth.
+      </p>
+    </div>
+    <div class="pc-dialog-footer">
+      <button type="button" class="btn-pc-tint" id="lv-stop-watching-btn">Stop</button>
+      <button type="button" class="btn-pc" id="lv-keep-watching-btn" autofocus>Keep watching</button>
+    </div>
+  </dialog>
+
+  <!-- Phone Bottom Navigation Partial -->
+  <div data-include="partials/app_bottom_nav.html"></div>
+
+  <!-- Mockup Controls Dev Toolbar Partial -->
+  <div data-include="partials/dev_toolbar.html"></div>
+
+  <script src="../../static/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script type="module" src="../../static/js/pages/monitoring/live-view.js"></script>
+</body>
+</html>

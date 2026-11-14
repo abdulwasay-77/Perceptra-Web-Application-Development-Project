@@ -25,3 +25,7 @@ This document records assumptions, clarifications, and resolutions where `PERCEP
 ## D-05: Issue Tracking & Branch Workflow (Solo Developer Setup)
 - **Context:** GitHub CLI (`gh`) is not installed on the local development machine, and the project is currently being developed by a single developer (`abdulwasay-77`).
 - **Decision:** Per Master Prompt Section 10.2 ("If `gh` is not available, write the same into `docs/BACKLOG.md`"), all 31 tasks (`F-00` to `F-30`), milestones (`M0`–`M9`), labels, and acceptance criteria are tracked in `docs/BACKLOG.md`. Task branches (`feat/F-xx-...`) and atomic Conventional Commits are used and merged into `main` as milestones progress.
+
+## D-06: Repository Separation into `frontend/` and `backend/`
+- **Context:** Specification v1.1 Section 14.1 places `manage.py`, `templates/`, and `static/` directly at the repository root, which caused Phase 1 static files to occupy the root where Phase 2 adds Django apps (`ARCH-02`).
+- **Decision:** Following Phase 1.5 Master Prompt Section 4, all browser-served files move into `frontend/` (`frontend/templates/` and `frontend/static/`, preserving their relative `../../static/` paths), while `backend/` is reserved for the Phase 2 Django project (`TEMPLATES[0]["DIRS"] = [FRONTEND_DIR / "templates"]` and `STATICFILES_DIRS = [FRONTEND_DIR / "static"]`). `agent/`, `engine/`, and `training/` remain siblings at the repository root.

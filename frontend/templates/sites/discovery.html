@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Camera Discovery (ONVIF) — Perceptra</title>
+  <link rel="icon" href="../../static/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../static/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="../../static/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../../static/css/perceptra.css">
+  <style>
+    .pc-radar-scan {
+      position: relative;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      border: 2px solid rgba(59, 130, 246, 0.4);
+      background: radial-gradient(circle, rgba(37, 99, 235, 0.15) 0%, rgba(15, 23, 42, 0) 70%);
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .pc-radar-beam {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, rgba(37, 99, 235, 0.5) 0deg, transparent 60deg, transparent 360deg);
+      animation: pcRadarRotate 2s linear infinite;
+    }
+    @keyframes pcRadarRotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .pc-radar-beam {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+<body data-root="../.." data-layout="app" data-nav="sites" data-perm="site.manage">
+  <a class="pc-skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="pc-shell">
+    <!-- Night Scan Sidebar Partial -->
+    <div data-include="partials/app_sidebar.html"></div>
+
+    <div class="pc-main">
+      <!-- Topbar Partial -->
+      <div data-include="partials/app_topbar.html"></div>
+
+      <!-- Sticky Critical Alert Bar Partial -->
+      <div data-include="partials/alert_bar.html"></div>
+
+      <!-- Main Discovery Content -->
+      <main id="main-content" class="pc-content" tabindex="-1">
+        <!-- Breadcrumb & Header -->
+        <nav aria-label="Breadcrumb" class="mb-3">
+          <ol class="breadcrumb pc-breadcrumb mb-0">
+            <li class="breadcrumb-item"><a href="site_list.html">Sites</a></li>
+            <li class="breadcrumb-item"><a href="site_detail.html?id=site-saddar" id="disc-site-breadcrumb">Saddar branch</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Discover Cameras</li>
+          </ol>
+        </nav>
+
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+          <div>
+            <span class="pc-eyebrow d-block">LOCAL NETWORK ONVIF PROBE · EDGE AGENT</span>
+            <div class="d-flex flex-wrap align-items-center gap-2">
+              <h1 class="pc-page-title mb-0">Camera Discovery</h1>
+              <span class="pc-badge pc-threat-low pc-tabular" id="disc-subnet-badge">Subnet: 192.168.1.0/24</span>
+            </div>
+            <p class="pc-text-secondary pc-small mb-0 mt-1">
+              Probe local network segment via ONVIF WS-Discovery to automatically find IP cameras connected to this branch.
+            </p>
+          </div>
+
+          <div class="d-flex flex-wrap align-items-center gap-2">
+            <a href="camera_new.html?site=site-saddar" class="btn-pc-tint" id="disc-manual-add-link">
+              <i class="bi bi-pencil-square me-1" aria-hidden="true"></i>
+              <span>Manual Add</span>
+            </a>
+            <button type="button" class="btn-pc" id="btn-start-scan">
+              <i class="bi bi-radar me-1" aria-hidden="true"></i>
+              <span id="btn-scan-text">Find Cameras</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Scanning State Card (Shown during active scan) -->
+        <div id="disc-scanning-card" class="pc-card text-center py-5 mb-4 d-none">
+          <div class="pc-radar-scan mb-3">
+            <div class="pc-radar-beam"></div>
+          </div>
+          <h2 class="h5 mb-2">Scanning local subnet...</h2>
+          <p class="pc-text-secondary pc-small max-w-md mx-auto mb-3" style="max-width: 480px;">
+            The Perceptra Agent at <strong id="disc-scan-site-name">Saddar branch</strong> is multicasting ONVIF WS-Discovery probes to port 3702 on 192.168.1.0/24.
+          </p>
+          <div class="progress max-w-sm mx-auto mb-2" style="max-width: 320px; height: 6px;">
+            <div class="progress-bar progress-bar-striped progress-bar-animated bg-primary" id="disc-scan-progress-bar" style="width: 45%;"></div>
+          </div>
+          <span class="pc-small pc-tabular pc-text-secondary" id="disc-scan-progress-text">Probing 192.168.1.62...</span>
+        </div>
+
+        <!-- Discovered Cameras Results Section -->
+        <section class="pc-card mb-4" id="disc-results-section" aria-labelledby="results-card-title">
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 pb-3 border-bottom mb-3">
+            <div>
+              <h2 class="h5 mb-0" id="results-card-title">Discovered ONVIF Devices</h2>
+              <span class="pc-small pc-text-secondary" id="disc-results-count">4 cameras found on local LAN</span>
+            </div>
+
+            <div class="d-flex align-items-center gap-2">
+              <span class="pc-badge pc-threat-low pc-tabular">Agent: ALNOOR-SADDAR-PC</span>
+            </div>
+          </div>
+
+          <!-- Table of Discovered Cameras -->
+          <div class="table-responsive">
+            <table class="pc-table w-100" id="disc-table">
+              <thead>
+                <tr>
+                  <th scope="col">Device / Model</th>
+                  <th scope="col">Brand</th>
+                  <th scope="col">IP Address</th>
+                  <th scope="col">MAC Address</th>
+                  <th scope="col">ONVIF Profiles</th>
+                  <th scope="col" class="text-end">Action</th>
+                </tr>
+              </thead>
+              <tbody id="disc-table-tbody">
+                <!-- Dynamically populated by discovery.js -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Discovery Tips Card -->
+        <div class="pc-card bg-light-subtle">
+          <div class="d-flex align-items-start gap-3">
+            <div class="pc-avatar bg-info bg-opacity-10 text-info" style="width: 40px; height: 40px;">
+              <i class="bi bi-info-circle-fill fs-5" aria-hidden="true"></i>
+            </div>
+            <div>
+              <h3 class="h6 mb-1">Camera not showing up in discovery?</h3>
+              <p class="pc-small pc-text-secondary mb-2">
+                Make sure the camera is connected to the same switch or VLAN as the shop PC. Ensure ONVIF authentication is enabled on the camera's web configuration interface.
+              </p>
+              <a href="camera_new.html?site=site-saddar" class="btn-pc-tint btn-sm" id="disc-troubleshoot-manual-link">
+                <i class="bi bi-arrow-right me-1" aria-hidden="true"></i>
+                <span>Enter RTSP stream manually</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Phone Bottom Navigation Partial -->
+  <div data-include="partials/app_bottom_nav.html"></div>
+
+  <!-- Mockup Controls Dev Toolbar Partial -->
+  <div data-include="partials/dev_toolbar.html"></div>
+
+  <script src="../../static/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script type="module" src="../../static/js/pages/sites/discovery.js"></script>
+</body>
+</html>

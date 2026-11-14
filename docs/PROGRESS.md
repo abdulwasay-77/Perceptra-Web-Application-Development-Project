@@ -54,3 +54,18 @@
      - *Steps:* Opened `templates/public/share_portal.html?state=expired`, then navigated to `templates/monitoring/dashboard.html` without query parameters.
      - *Result:* `applyUrlQueryOverrides()` in `store.js` persisted `scenarioState: "expired"` into `localStorage`, causing the private operations dashboard to display the red `"Your subscription has ended"` banner.
 - **Decisions Recorded:** None required in R0 (`D-01`–`D-05` preserved in `docs/DECISIONS.md`).
+
+### Milestone R1 — Restructure (`ARCH-02`; prepares `ARCH-04`)
+- **Branch:** `chore/R1-restructure`
+- **Audit IDs Closed:** `ARCH-02` (prepares `ARCH-04`)
+- **Changes Made:**
+  1. Moved `templates/`, `static/`, and `index.html` into `frontend/` via `git mv` (`git log --follow` history preserved).
+  2. Renamed `sidebar.html` → `app_sidebar.html`, `topbar.html` → `app_topbar.html`, and `bottom_nav.html` → `app_bottom_nav.html` under `frontend/templates/partials/`, updating all `data-include` references.
+  3. Moved page JS modules into area folders under `frontend/static/js/pages/` (`monitoring/`, `incidents/`, `sites/`, `webcam/`, `analytics/`, `settings/`, `ops/`, `public/`, `errors/`), updating relative ES module imports and page `<script type="module" src>` paths.
+  4. Added `backend/README.md` (documenting Phase 2 `FRONTEND_DIR` integration), `tools/README.md`, `docs/prompts/PERCEPTRA_PHASE1.5_FIX_MASTER_PROMPT.md`, and `docs/audits/2026-11-14-frontend-audit.pdf`.
+  5. Updated `README.md` local server command to `python -m http.server 8000 -d frontend`.
+- **Checks & Verification:**
+  - Verified `git log --follow` preserves history across moved templates, partials, and JS modules.
+  - Headless Chrome crawl of all 49 HTML entry pages served from `frontend/` at `1280px` and `360px` confirmed **0 console errors** and **0 failed asset requests**.
+  - Captured `1280px` and `360px` verification screenshots in `scratch/screenshots_r1/`.
+- **Decisions Recorded:** `D-06` (`frontend/` and `backend/` repository separation) added to `docs/DECISIONS.md`.
