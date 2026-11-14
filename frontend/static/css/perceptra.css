@@ -640,29 +640,34 @@ small {
 }
 
 /* 5.1 Threat Level Badges (⬣ Critical, ▲ High, ◆ Medium, ● Low) */
-.pc-badge-critical {
+.pc-threat-critical {
   background-color: var(--pc-critical-bg);
   color: var(--pc-critical);
 }
 
-.pc-badge-critical-solid {
+.pc-threat-critical--solid {
   background-color: var(--pc-critical-deep);
   color: #FFFFFF;
 }
 
-.pc-badge-high {
+.pc-threat-high {
   background-color: var(--pc-high-bg);
   color: var(--pc-high);
 }
 
-.pc-badge-medium {
+.pc-threat-medium {
   background-color: var(--pc-medium-bg);
   color: var(--pc-medium);
 }
 
-.pc-badge-low {
+.pc-threat-low {
   background-color: var(--pc-low-bg);
   color: var(--pc-low);
+}
+
+.pc-badge-neutral {
+  background-color: var(--pc-low-bg);
+  color: var(--pc-ink-secondary);
 }
 
 /* 5.2 Incident Status Badges */
@@ -694,49 +699,249 @@ small {
 }
 
 /* 5.3 Device / Camera / Agent Status Badges (Light Surfaces) */
-.pc-status-online {
+.pc-device-online {
   background-color: var(--pc-success-bg);
   color: var(--pc-success-ink);
 }
 
-.pc-status-offline {
+.pc-device-offline {
   background-color: var(--pc-critical-bg);
   color: var(--pc-critical);
 }
 
-.pc-status-reconnecting,
-.pc-status-tampered {
+.pc-device-reconnecting,
+.pc-device-tampered {
   background-color: var(--pc-medium-bg);
   color: var(--pc-medium);
 }
 
-.pc-status-disabled {
+.pc-device-disabled {
   background-color: var(--pc-low-bg);
   color: var(--pc-low);
 }
 
-/* 5.4 Device Status Badges on Night Surfaces (Section 6.5) */
-.pc-night-surface .pc-status-online,
-.pc-status-online.on-night {
+/* 5.4 Device Status Badges on Night Surfaces (Appendix B) */
+.pc-night-surface .pc-device-online,
+.pc-device-online.on-night {
   background-color: rgba(2, 122, 72, 0.35);
   color: #A7F3D0;
 }
 
-.pc-night-surface .pc-status-offline,
-.pc-status-offline.on-night {
+.pc-night-surface .pc-device-offline,
+.pc-device-offline.on-night {
   background-color: rgba(180, 35, 24, 0.35);
   color: #FECDCA;
 }
 
-.pc-night-surface .pc-status-reconnecting,
-.pc-status-reconnecting.on-night {
-  background-color: rgba(181, 71, 8, 0.38);
-  color: #FDE68A;
+.pc-night-surface .pc-device-reconnecting,
+.pc-night-surface .pc-device-tampered,
+.pc-device-reconnecting.on-night,
+.pc-device-tampered.on-night {
+  background-color: rgba(181, 71, 8, 0.35);
+  color: #FEDF89;
 }
 
-.pc-night-surface .pc-badge-alert-solid {
-  background-color: var(--pc-critical);
+/* 5.4b Semantic Pills (.pc-pill + --success / --info / --neutral / --warning / --danger) */
+.pc-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--pc-r-pill);
+  font-family: var(--pc-font);
+  font-weight: 600;
+  font-size: 0.75rem;
+  line-height: 1.25;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  border: 1px solid transparent;
+}
+
+.pc-pill--success {
+  background-color: var(--pc-success-bg);
+  color: var(--pc-success-ink);
+}
+
+.pc-pill--info {
+  background-color: var(--pc-cyan-tint);
+  color: var(--pc-cyan-ink);
+}
+
+.pc-pill--neutral {
+  background-color: var(--pc-low-bg);
+  color: var(--pc-ink-secondary);
+}
+
+.pc-pill--warning {
+  background-color: var(--pc-medium-bg);
+  color: var(--pc-medium);
+}
+
+.pc-pill--danger {
+  background-color: var(--pc-critical-bg);
+  color: var(--pc-critical);
+}
+
+/* 5.5 Special Chips & Helpers (Appendix B) */
+.pc-dot-pulse,
+.pc-pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: currentColor;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.pc-hash,
+.pc-report-hash {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.pc-link-button {
+  min-block-size: 44px;
+  padding: 6px 10px;
+  border-radius: var(--pc-r-button);
+  background: transparent;
+  border: none;
+  color: var(--pc-night-indigo);
+  font-family: var(--pc-font);
+  font-weight: 600;
+  font-size: 0.875rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.pc-link-button:hover {
+  color: var(--pc-indigo-ink);
+  text-decoration: underline;
+}
+
+.pc-page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.pc-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 6px;
+  font-size: 0.8125rem;
+  color: var(--pc-ink-secondary);
+}
+
+.pc-camera-overlay-top {
+  position: absolute;
+  top: 10px;
+  inset-inline: 10px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.pc-camera-caption {
+  padding: 10px 14px;
+  background-color: rgba(11, 16, 32, 0.86);
+  border-top: 1px solid var(--pc-night-line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.8125rem;
   color: #FFFFFF;
+}
+
+.pc-not-found,
+.pc-access-denied {
+  text-align: center;
+  padding: 48px 24px;
+  max-width: 520px;
+  margin: 32px auto;
+}
+
+.pc-text-primary {
+  color: var(--pc-night-indigo) !important;
+}
+
+.pc-radar-scan {
+  position: relative;
+  overflow: hidden;
+}
+
+.pc-radar-beam {
+  pointer-events: none;
+}
+
+.pc-report-bg {
+  background-color: var(--pc-page);
+}
+
+.pc-report-sheet {
+  background-color: var(--pc-surface);
+  max-width: 840px;
+  margin: 24px auto;
+  padding: 36px;
+  border: 1px solid var(--pc-line);
+  border-radius: var(--pc-r-card);
+}
+
+.pc-report-header {
+  border-bottom: 2px solid var(--pc-ink);
+  padding-bottom: 16px;
+  margin-bottom: 24px;
+}
+
+.pc-report-section-title {
+  font-family: var(--pc-font-display);
+  font-weight: 700;
+  font-size: 0.9375rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--pc-ink);
+  border-bottom: 1px solid var(--pc-line);
+  padding-bottom: 6px;
+  margin-bottom: 12px;
+}
+
+.pc-report-footer {
+  border-top: 1px solid var(--pc-line);
+  padding-top: 16px;
+  margin-top: 28px;
+}
+
+.max-w-sm { max-width: 360px; }
+.max-w-md { max-width: 480px; }
+.max-w-lg { max-width: 640px; }
+.min-w-0 { min-width: 0; }
+.hover-underline:hover { text-decoration: underline !important; }
+.transition-all { transition: all 0.15s ease; }
+.pc-arm-toggle-btn,
+.pc-schedule-ranges-container,
+.delete-point-btn,
+.detector-dwell,
+.detector-mode,
+.detector-sens,
+.detector-toggle,
+.point-x-input,
+.point-y-input {
+  /* Semantic JS hook classes */
 }
 
 /* 5.5 Special Chips (AI-generated, Live dot, Armed state) */

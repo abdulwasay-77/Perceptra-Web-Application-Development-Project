@@ -175,7 +175,7 @@ boot(({ store, data, toast }) => {
       title.className = 'h5 mb-0';
       title.textContent = plan.name;
       const badge = document.createElement('span');
-      badge.className = `pc-badge ${isCurrent ? 'pc-threat-low' : 'pc-badge-neutral'}`;
+      badge.className = `pc-badge ${isCurrent ? 'pc-pill--success' : 'pc-badge-neutral'}`;
       badge.textContent = isCurrent ? 'Current Plan' : plan.badge;
       hdr.append(title, badge);
 
@@ -252,7 +252,7 @@ boot(({ store, data, toast }) => {
       const tdStatus = document.createElement('td');
       tdStatus.setAttribute('data-label', 'Status');
       const sBadge = document.createElement('span');
-      sBadge.className = 'pc-badge pc-threat-low';
+      sBadge.className = 'pc-pill pc-pill--success';
       sBadge.textContent = 'Paid';
       tdStatus.appendChild(sBadge);
 
@@ -294,7 +294,7 @@ boot(({ store, data, toast }) => {
     }
     if (statusPill) {
       const isExpired = state.scenarioState === 'expired';
-      statusPill.className = `pc-badge ${isExpired ? 'pc-threat-critical' : 'pc-threat-low'}`;
+      statusPill.className = `pc-pill ${isExpired ? 'pc-pill--danger' : 'pc-pill--success'}`;
       statusPill.textContent = isExpired ? `${org.planName} Plan · Expired` : `${org.planName} Plan · Active`;
     }
 

@@ -67,7 +67,7 @@ boot(({ store, toast }) => {
     // 2FA UI
     const is2faOn = Boolean(member.twoFactorEnabled);
     if (twoFaBadge) {
-      twoFaBadge.className = `pc-badge ${is2faOn ? 'pc-threat-low' : 'pc-badge-neutral'}`;
+      twoFaBadge.className = `pc-pill ${is2faOn ? 'pc-pill--success' : 'pc-pill--neutral'}`;
       twoFaBadge.textContent = is2faOn ? 'Enabled' : 'Disabled';
     }
     if (twoFaActiveBox) twoFaActiveBox.hidden = !is2faOn || showingQrSetup;
@@ -91,7 +91,7 @@ boot(({ store, toast }) => {
 
         if (org.active) {
           const activeBadge = document.createElement('span');
-          activeBadge.className = 'pc-badge pc-threat-low';
+          activeBadge.className = 'pc-pill pc-pill--success';
           activeBadge.textContent = 'Current';
           row.append(meta, activeBadge);
         } else {
@@ -131,7 +131,7 @@ boot(({ store, toast }) => {
 
         if (ses.isCurrent) {
           const badge = document.createElement('span');
-          badge.className = 'pc-badge pc-threat-low';
+          badge.className = 'pc-pill pc-pill--success';
           badge.textContent = 'This browser';
           row.append(info, badge);
         } else {

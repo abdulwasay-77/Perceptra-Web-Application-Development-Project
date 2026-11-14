@@ -121,7 +121,7 @@ export function renderSitesList() {
                     ${escapeHtml(site.name)}
                   </a>
                 </h2>
-                <span class="pc-badge ${isArmed ? 'pc-threat-low' : 'pc-badge-neutral'} pc-tabular">
+                <span class="pc-badge ${isArmed ? 'pc-pill--info' : 'pc-badge-neutral'} pc-tabular">
                   <i class="bi ${isArmed ? 'bi-shield-check text-success' : 'bi-shield-slash'}" aria-hidden="true"></i>
                   ${isArmed ? `Armed · Until ${escapeHtml(site.armedUntil || '10:30')}` : 'Disarmed'}
                 </span>

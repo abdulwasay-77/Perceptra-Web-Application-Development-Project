@@ -14,6 +14,7 @@
 import { boot } from '../../app.js';
 import * as store from '../../core/store.js';
 import { showToast } from '../../core/toast.js';
+import { flash } from '../../core/flash.js';
 
 let currentSiteId = 'site-saddar';
 let selectedSource = 'rtsp'; // 'rtsp' | 'browser_webcam'
@@ -287,11 +288,8 @@ function setupFormSubmission() {
     }
 
     const newCamera = store.addCamera(cameraData);
-    showToast({ level: 'success', title: `Camera "${newCamera.name}" added successfully. Opening configuration...` });
-
-    setTimeout(() => {
-      window.location.href = `camera_detail.html?id=${encodeURIComponent(newCamera.id)}`;
-    }, 450);
+    flash('success', `Camera "${newCamera.name}" added successfully.`);
+    window.location.href = `camera_detail.html?id=${encodeURIComponent(newCamera.id)}`;
   });
 }
 

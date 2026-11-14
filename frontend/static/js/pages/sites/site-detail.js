@@ -17,6 +17,7 @@ import * as store from '../../core/store.js';
 import { escapeHtml } from '../../core/format.js';
 import { can } from '../../core/permissions.js';
 import { showToast } from '../../core/toast.js';
+import { flash } from '../../core/flash.js';
 import { mountScheduleEditor } from '../../components/schedule-editor.js';
 
 let currentSiteId = null;
@@ -116,7 +117,7 @@ export function renderSiteDetail() {
 
   const isArmed = Boolean(site.armed);
   if (armedPill && armedPillText) {
-    armedPill.className = `pc-badge ${isArmed ? 'pc-threat-low' : 'pc-badge-neutral'} pc-tabular`;
+    armedPill.className = `pc-pill ${isArmed ? 'pc-pill--info' : 'pc-pill--neutral'} pc-tabular`;
     armedPillText.textContent = isArmed ? `Armed · Until ${site.armedUntil || '10:30'}` : 'Disarmed';
   }
 
@@ -187,7 +188,7 @@ function renderAgentCard(site) {
 
   if (statusBadge && statusText) {
     if (isOnline) {
-      statusBadge.className = 'pc-badge pc-threat-low pc-tabular';
+      statusBadge.className = 'pc-badge pc-device-online pc-tabular';
       statusBadge.innerHTML = '<span class="pc-dot-pulse bg-success me-1"></span><span>Agent online</span>';
     } else if (isOffline) {
       statusBadge.className = 'pc-badge pc-threat-critical pc-tabular';
@@ -312,7 +313,7 @@ function renderCamerasTable(site) {
           </div>
         </td>
         <td>
-          <span class="pc-badge ${isAlerting ? 'pc-threat-critical' : isOnline ? 'pc-threat-low' : 'pc-badge-neutral'} pc-tabular">
+          <span class="pc-badge ${isAlerting ? 'pc-threat-critical' : isOnline ? 'pc-device-online' : 'pc-device-offline'} pc-tabular">
             <span class="pc-dot-pulse ${isAlerting ? 'bg-danger' : isOnline ? 'bg-success' : 'bg-secondary'} me-1"></span>
             ${isAlerting ? 'Alerting' : isOnline ? `Online (${cam.fps || 15} fps)` : 'Offline'}
           </span>
@@ -527,10 +528,8 @@ function setupEventListeners() {
       deleteDialog.close();
       const siteName = site.name;
       store.deleteSite(currentSiteId);
-      showToast({ level: 'medium', title: `Site "${siteName}" and attached cameras were permanently deleted.` });
-      setTimeout(() => {
-        window.location.href = 'site_list.html';
-      }, 500);
+      flash('info', `Site "${siteName}" and attached cameras were permanently deleted.`);
+      window.location.href = 'site_list.html';
     });
   }
 }

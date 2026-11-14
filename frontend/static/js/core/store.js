@@ -38,6 +38,8 @@ function buildDefaultState() {
     soundEnabled: true,
     fastTimers: false,
     onboardingDismissed: false,
+    scriptedAlertFired: false,
+    nextIncidentCounter: 43,
     unreadNotifications: 3,
     organisation: cloneDeep(ORGANISATION),
     members: cloneDeep(MEMBERS),
@@ -72,6 +74,11 @@ function loadFromStorage() {
     return {
       ...defaults,
       ...parsed,
+      scriptedAlertFired: Boolean(parsed.scriptedAlertFired),
+      nextIncidentCounter:
+        typeof parsed.nextIncidentCounter === 'number' && parsed.nextIncidentCounter >= 43
+          ? parsed.nextIncidentCounter
+          : 43,
       organisation: { ...defaults.organisation, ...(parsed.organisation || {}) },
       notificationPrefs: { ...defaults.notificationPrefs, ...(parsed.notificationPrefs || {}) },
       incidents: Array.isArray(parsed.incidents) && parsed.incidents.length > 0 ? parsed.incidents : defaults.incidents,
@@ -108,6 +115,18 @@ function notifyListeners() {
 
 export function getState() {
   return currentState;
+}
+
+export function allocateIncidentId() {
+  const num = typeof currentState.nextIncidentCounter === 'number' ? currentState.nextIncidentCounter : 43;
+  currentState.nextIncidentCounter = num + 1;
+  saveToStorage();
+  return `INC-${String(num).padStart(4, '0')}`;
+}
+
+export function markScriptedAlertFired() {
+  currentState.scriptedAlertFired = true;
+  saveToStorage();
 }
 
 export function getCurrentMember() {

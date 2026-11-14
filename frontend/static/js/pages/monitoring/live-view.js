@@ -57,10 +57,10 @@ boot(({ store, render, format, modal, toast }) => {
     }
     if (canvasBadge) {
       if (cam.status === 'offline') {
-        canvasBadge.className = 'pc-badge pc-device-night-offline';
+        canvasBadge.className = 'pc-badge pc-device-offline on-night';
         canvasBadge.textContent = '○ OFFLINE';
       } else {
-        canvasBadge.className = 'pc-badge pc-device-night-online';
+        canvasBadge.className = 'pc-badge pc-device-online on-night';
         canvasBadge.textContent = '● LIVE · 8 fps';
       }
     }

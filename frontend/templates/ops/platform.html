@@ -205,7 +205,7 @@
           <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
             <div class="d-flex align-items-center gap-2">
               <h2 id="health-heading" class="h5 fw-bold mb-0">Platform Health &amp; Dead-Letter Queues</h2>
-              <span id="ops-health-badge" class="pc-pill pc-pill--high">5 requiring attention</span>
+              <span id="ops-health-badge" class="pc-pill pc-pill--warning">5 requiring attention</span>
             </div>
             <button type="button" id="ops-retry-all-btn" class="btn btn-sm btn-outline-primary">
               <i class="bi bi-arrow-clockwise me-1"></i> Retry All Failed
@@ -235,14 +235,14 @@
 
   <!-- Inspect Organisation Dialog -->
   <dialog id="ops-org-dialog" class="pc-dialog" closedby="any" aria-labelledby="ops-org-dialog-title">
-    <div class="pc-dialog-head d-flex align-items-center justify-content-between gap-2">
+    <div class="pc-dialog-header d-flex align-items-center justify-content-between gap-2">
       <h2 id="ops-org-dialog-title" class="h5 fw-bold mb-0">Organisation Details</h2>
       <button type="button" class="btn btn-sm btn-outline-secondary" data-close-dialog="cancel" aria-label="Close">
         <i class="bi bi-x-lg"></i>
       </button>
     </div>
     <div id="ops-org-dialog-body" class="pc-dialog-body"></div>
-    <div class="pc-dialog-foot d-flex justify-content-end gap-2">
+    <div class="pc-dialog-footer d-flex justify-content-end gap-2">
       <button type="button" class="btn btn-primary" data-close-dialog="close" autofocus>Close</button>
     </div>
   </dialog>

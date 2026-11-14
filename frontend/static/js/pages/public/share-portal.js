@@ -112,7 +112,6 @@ boot(({ store, data, toast, resolveRootPath }) => {
             a.download = `${incident.id}-active-frame.png`;
             a.click();
             URL.revokeObjectURL(url);
-            toast.show('Exported active frame PNG from canvas.', 'success');
           }, 'image/png');
         });
       }
@@ -155,7 +154,6 @@ boot(({ store, data, toast, resolveRootPath }) => {
           const sec = Number(btn.dataset.seekSec || 0);
           if (player) {
             player.seekToSecond(sec);
-            toast.show(`Seeked clip to ${sec.toFixed(1)}s mark.`, 'info');
           }
         });
       });
@@ -204,9 +202,9 @@ boot(({ store, data, toast, resolveRootPath }) => {
           const val = btn.dataset.copyHash || '';
           try {
             await navigator.clipboard.writeText(val);
-            toast.show('SHA-256 checksum copied.', 'success');
+            btn.textContent = 'Copied';
           } catch {
-            toast.show('Copy checksum manually from the selected text.', 'info');
+            btn.textContent = 'Select digest';
           }
         });
       });
@@ -262,11 +260,8 @@ boot(({ store, data, toast, resolveRootPath }) => {
     attemptsBadgeEl: document.getElementById('sp-attempts-badge'),
     validPins: ['4826', shareLink?.pinCode].filter(Boolean),
     onUnlock: () => {
-      toast.show('PIN verified. Evidence package unlocked.', 'success');
       initUnlockedExperience();
     },
-    onLockout: () => {
-      toast.show('PIN locked after 5 failed attempts.', 'danger');
-    }
+    onLockout: () => {}
   });
 });

@@ -17,6 +17,7 @@ import * as incidentState from './core/incident-state.js';
 import * as validate from './core/validate.js';
 import * as modal from './core/modal.js';
 import * as toast from './core/toast.js';
+import { flash, consumeFlashes } from './core/flash.js';
 import * as notify from './core/notify.js';
 import * as realtime from './mock/realtime.js';
 
@@ -210,13 +211,13 @@ export function syncChromeUI() {
       planUsageBarEl.style.width = '100%';
     } else if (state.scenarioState === 'new_org') {
       planNameEl.textContent = 'Trial Plan';
-      planStatusEl.className = 'pc-badge pc-device-night-online';
+      planStatusEl.className = 'pc-badge pc-device-online on-night';
       planStatusEl.textContent = '● 14 days left';
       planUsageTextEl.textContent = '0 / 2 cameras';
       planUsageBarEl.style.width = '0%';
     } else {
       planNameEl.textContent = 'Business Plan';
-      planStatusEl.className = 'pc-badge pc-device-night-online';
+      planStatusEl.className = 'pc-badge pc-device-online on-night';
       planStatusEl.textContent = '● Active';
       planUsageTextEl.textContent = '4 / 12 cameras';
       planUsageBarEl.style.width = '33%';
@@ -373,11 +374,18 @@ export async function boot(pageCallback) {
   await loadIncludes();
   highlightActiveNav();
   modal.bindModalTriggers(document);
+
+  const layout = document.body?.dataset?.layout || 'app';
   bindChromeInteractions();
-  bindRealtimeGlobalListeners();
   syncChromeUI();
-  startEscalationCountdown();
-  realtime.startDefaultRealtimeStream();
+
+  if (layout === 'app') {
+    bindRealtimeGlobalListeners();
+    startEscalationCountdown();
+    realtime.startDefaultRealtimeStream();
+  }
+
+  consumeFlashes();
 
   store.subscribe(() => {
     syncChromeUI();
@@ -395,6 +403,7 @@ export async function boot(pageCallback) {
       validate,
       modal,
       toast,
+      flash,
       notify,
       resolveRootPath
     });

@@ -157,7 +157,7 @@ function setBannerError(el, msg) {
   }
 }
 
-boot(({ store, data, toast, resolveRootPath }) => {
+boot(({ store, data, toast, flash, resolveRootPath }) => {
   const page = document.body?.dataset?.accountPage || '';
   const params = new URLSearchParams(window.location.search);
   bindPasswordToggles(document);
@@ -200,7 +200,7 @@ boot(({ store, data, toast, resolveRootPath }) => {
         const email = String(fd.get('email') || '').trim();
         setBannerError(bannerErr, '');
         sessionStorage.setItem(PENDING_EMAIL_KEY, email);
-        toast.show('Account created. Check your inbox to verify.', 'success');
+        flash('success', 'Account created. Check your inbox to verify.');
         window.location.href = `verify_email.html?email=${encodeURIComponent(email)}`;
       },
       customSignupValidator
@@ -231,7 +231,7 @@ boot(({ store, data, toast, resolveRootPath }) => {
     if (resendBtn) {
       resendBtn.addEventListener('click', () => {
         resendBtn.disabled = true;
-        toast.show(`Verification link re-sent to ${email}.`, 'info');
+        toast.showToast({ level: 'info', title: `Verification link re-sent to ${email}.` });
         window.setTimeout(() => {
           resendBtn.disabled = false;
         }, 2500);
@@ -240,7 +240,7 @@ boot(({ store, data, toast, resolveRootPath }) => {
 
     if (requestNewBtn) {
       requestNewBtn.addEventListener('click', () => {
-        toast.show(`Fresh verification email dispatched to ${email}.`, 'success');
+        toast.showToast({ level: 'success', title: `Fresh verification email dispatched to ${email}.` });
         showPanel('pending');
       });
     }
@@ -314,7 +314,7 @@ boot(({ store, data, toast, resolveRootPath }) => {
       }
 
       store.setRole(member.role);
-      toast.show(`Signed in as ${member.name} (${member.roleLabel}).`, 'success');
+      flash('success', `Welcome back, ${member.name.split(' ')[0]}.`);
       window.location.href = resolveRootPath('templates/monitoring/dashboard.html');
     });
 
@@ -328,7 +328,13 @@ boot(({ store, data, toast, resolveRootPath }) => {
           return;
         }
         sessionStorage.removeItem(ATTEMPTS_KEY);
-        toast.show('Two-factor check passed. Opening Saddar branch dashboard.', 'success');
+        const pendingEmail = sessionStorage.getItem(PENDING_EMAIL_KEY) || 'hina@alnoor.example';
+        const member = (data.MEMBERS || []).find((m) => String(m.email || '').toLowerCase() === pendingEmail.toLowerCase());
+        if (member) {
+          store.setRole(member.role);
+        }
+        const firstName = (member?.name || 'Hina').split(' ')[0];
+        flash('success', `Welcome back, ${firstName}.`);
         window.location.href = resolveRootPath('templates/monitoring/dashboard.html');
       },
       (field) => {
@@ -358,7 +364,7 @@ boot(({ store, data, toast, resolveRootPath }) => {
     if (emailEl) emailEl.textContent = email;
     if (resendBtn) {
       resendBtn.addEventListener('click', () => {
-        toast.show(`Password reset email resent to ${email}.`, 'info');
+        toast.showToast({ level: 'info', title: `Password reset email resent to ${email}.` });
       });
     }
     return;
@@ -375,7 +381,7 @@ boot(({ store, data, toast, resolveRootPath }) => {
     bindAuthForm(
       form,
       () => {
-        toast.show('Password updated for Al-Noor Mobile & Electronics.', 'success');
+        flash('success', 'Password updated for Al-Noor Mobile & Electronics.');
         window.location.href = 'password_reset_done.html';
       },
       (field) => {
@@ -431,7 +437,7 @@ boot(({ store, data, toast, resolveRootPath }) => {
       (fd) => {
         const fullName = String(fd.get('name') || 'New Operator').trim();
         store.setRole('operator');
-        toast.show(`Welcome to Al-Noor Mobile & Electronics, ${fullName}!`, 'success');
+        flash('success', `Welcome to Al-Noor Mobile & Electronics, ${fullName}!`);
         window.location.href = resolveRootPath('templates/monitoring/dashboard.html');
       },
       (field) => {

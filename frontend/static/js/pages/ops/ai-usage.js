@@ -427,7 +427,7 @@ boot(({ toast }) => {
       )
     ];
     downloadTextFile(`perceptra-ai-usage-${selectedMonth}.csv`, `${csvLines.join('\n')}\n`, 'text/csv;charset=utf-8');
-    toast.success(`Exported AI usage CSV for ${selectedMonth}.`);
+    toast.showToast({ level: 'success', title: `Exported AI usage CSV for ${selectedMonth}.` });
   });
 
   bindChartTableToggle(

@@ -138,7 +138,7 @@
                 Parallel dry-run inference across enrolled edge cameras; shadow alerts never page operators.
               </p>
             </div>
-            <span class="pc-pill pc-pill--medium"><i class="bi bi-layers"></i> Candidate Promotion Ready</span>
+            <span class="pc-pill pc-pill--info"><i class="bi bi-layers"></i> Candidate Promotion Ready</span>
           </div>
 
           <!-- Shadow KPI Cards -->
@@ -236,7 +236,7 @@
   <!-- Upload ONNX Model Dialog -->
   <dialog id="ml-upload-dialog" class="pc-dialog" closedby="any" aria-labelledby="ml-upload-title">
     <form id="ml-upload-form">
-      <div class="pc-dialog-head d-flex align-items-center justify-content-between gap-2">
+      <div class="pc-dialog-header d-flex align-items-center justify-content-between gap-2">
         <h2 id="ml-upload-title" class="h5 fw-bold mb-0">Upload Verified ONNX Model</h2>
         <button type="button" class="btn btn-sm btn-outline-secondary" data-close-dialog="cancel" aria-label="Close">
           <i class="bi bi-x-lg"></i>
@@ -282,7 +282,7 @@
           <textarea id="ml-upload-notes" class="form-control" rows="2" placeholder="Describe training corpus, false-positive improvements, or quantisation changes…"></textarea>
         </div>
       </div>
-      <div class="pc-dialog-foot d-flex justify-content-end gap-2">
+      <div class="pc-dialog-footer d-flex justify-content-end gap-2">
         <button type="button" class="btn btn-outline-secondary" data-close-dialog="cancel" autofocus>Cancel</button>
         <button type="submit" class="btn btn-primary">Register Shadow Model</button>
       </div>
@@ -291,28 +291,28 @@
 
   <!-- Model Card Viewer Dialog -->
   <dialog id="ml-card-dialog" class="pc-dialog" closedby="any" aria-labelledby="ml-card-dialog-title">
-    <div class="pc-dialog-head d-flex align-items-center justify-content-between gap-2">
+    <div class="pc-dialog-header d-flex align-items-center justify-content-between gap-2">
       <h2 id="ml-card-dialog-title" class="h5 fw-bold mb-0">Model Card</h2>
       <button type="button" class="btn btn-sm btn-outline-secondary" data-close-dialog="cancel" aria-label="Close">
         <i class="bi bi-x-lg"></i>
       </button>
     </div>
     <div id="ml-card-dialog-body" class="pc-dialog-body"></div>
-    <div class="pc-dialog-foot d-flex justify-content-end gap-2">
+    <div class="pc-dialog-footer d-flex justify-content-end gap-2">
       <button type="button" class="btn btn-primary" data-close-dialog="close" autofocus>Close</button>
     </div>
   </dialog>
 
   <!-- Activate / Rollback Confirmation Dialog -->
   <dialog id="ml-confirm-dialog" class="pc-dialog" closedby="any" aria-labelledby="ml-confirm-dialog-title">
-    <div class="pc-dialog-head d-flex align-items-center justify-content-between gap-2">
+    <div class="pc-dialog-header d-flex align-items-center justify-content-between gap-2">
       <h2 id="ml-confirm-dialog-title" class="h5 fw-bold mb-0">Confirm Model Change</h2>
       <button type="button" class="btn btn-sm btn-outline-secondary" data-close-dialog="cancel" aria-label="Close">
         <i class="bi bi-x-lg"></i>
       </button>
     </div>
     <div id="ml-confirm-dialog-body" class="pc-dialog-body"></div>
-    <div class="pc-dialog-foot d-flex justify-content-end gap-2">
+    <div class="pc-dialog-footer d-flex justify-content-end gap-2">
       <button type="button" class="btn btn-outline-secondary" data-close-dialog="cancel" autofocus>Cancel</button>
       <button type="button" id="ml-confirm-proceed-btn" class="btn btn-primary" data-close-dialog="confirm">Confirm</button>
     </div>

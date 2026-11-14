@@ -1,19 +1,24 @@
 /**
- * Perceptra Phase 1 — Toast Notification System (F-06)
+ * Perceptra — Toast Notification System (Section 5.10)
  * Renders accessible Night Scan toasts in #pc-toast-container.
+ * Levels:
+ * - Interface feedback: 'success', 'info', 'warning', 'error'
+ * - Alerts only: 'critical', 'high', 'medium', 'low'
  */
 
 const LEVEL_META = {
-  critical: { glyph: '⬣', badgeCls: 'pc-threat-critical', toastCls: 'is-critical' },
-  high: { glyph: '▲', badgeCls: 'pc-threat-high', toastCls: 'is-high' },
-  medium: { glyph: '◆', badgeCls: 'pc-threat-medium', toastCls: '' },
-  low: { glyph: '●', badgeCls: 'pc-threat-low', toastCls: '' },
-  success: { glyph: '✓', badgeCls: 'pc-device-online', toastCls: 'is-success' },
-  info: { glyph: '●', badgeCls: 'pc-status-investigating', toastCls: '' }
+  critical: { glyph: '⬣', label: 'CRITICAL', badgeCls: 'pc-threat-critical', toastCls: 'is-critical' },
+  high: { glyph: '▲', label: 'HIGH', badgeCls: 'pc-threat-high', toastCls: 'is-high' },
+  medium: { glyph: '◆', label: 'MEDIUM', badgeCls: 'pc-threat-medium', toastCls: '' },
+  low: { glyph: '●', label: 'LOW', badgeCls: 'pc-threat-low', toastCls: '' },
+  success: { glyph: '✓', label: 'SUCCESS', badgeCls: 'pc-pill--success', toastCls: 'is-success' },
+  info: { glyph: '●', label: 'INFO', badgeCls: 'pc-pill--info', toastCls: '' },
+  warning: { glyph: '▲', label: 'WARNING', badgeCls: 'pc-pill--warning', toastCls: '' },
+  error: { glyph: '✕', label: 'ERROR', badgeCls: 'pc-pill--danger', toastCls: 'is-critical' }
 };
 
 function ensureToastContainer() {
-  let stack = document.getElementById('pc-toast-container') || document.getElementById('sg-toast-stack');
+  let stack = document.getElementById('pc-toast-container');
   if (!stack) {
     stack = document.createElement('div');
     stack.id = 'pc-toast-container';
@@ -26,7 +31,16 @@ function ensureToastContainer() {
 
 /**
  * Spawn a toast notification in the bottom-right stack.
- * @param {{ level?: string, title: string, body?: string, linkHref?: string, linkText?: string, durationMs?: number }} opts
+ * @param {{
+ *   level?: 'success'|'info'|'warning'|'error'|'critical'|'high'|'medium'|'low',
+ *   title: string,
+ *   body?: string,
+ *   action?: { label: string, href?: string, route?: string, params?: object },
+ *   linkHref?: string,
+ *   linkText?: string,
+ *   duration?: number,
+ *   durationMs?: number
+ * }} opts
  */
 export function showToast(opts = {}) {
   const stack = ensureToastContainer();
@@ -35,8 +49,9 @@ export function showToast(opts = {}) {
 
   const toast = document.createElement('div');
   toast.className = `pc-toast ${meta.toastCls}`.trim();
-  toast.setAttribute('role', levelKey === 'critical' ? 'alert' : 'status');
-  toast.setAttribute('aria-live', levelKey === 'critical' ? 'assertive' : 'polite');
+  const isUrgent = levelKey === 'critical' || levelKey === 'error';
+  toast.setAttribute('role', isUrgent ? 'alert' : 'status');
+  toast.setAttribute('aria-live', isUrgent ? 'assertive' : 'polite');
 
   const content = document.createElement('div');
   content.className = 'flex-grow-1';
@@ -46,7 +61,7 @@ export function showToast(opts = {}) {
 
   const badge = document.createElement('span');
   badge.className = `pc-badge ${meta.badgeCls}`;
-  badge.textContent = `${meta.glyph} ${levelKey.toUpperCase()}`;
+  badge.textContent = `${meta.glyph} ${meta.label}`;
 
   const titleEl = document.createElement('strong');
   titleEl.className = 'pc-small text-dark';
@@ -62,11 +77,25 @@ export function showToast(opts = {}) {
     content.appendChild(bodyEl);
   }
 
-  if (opts.linkHref) {
+  const actionHref = opts.action?.href || opts.linkHref;
+  const actionLabel = opts.action?.label || opts.linkText;
+  if (actionHref) {
     const linkEl = document.createElement('a');
-    linkEl.href = opts.linkHref;
+    linkEl.href = actionHref;
     linkEl.className = 'pc-small fw-semibold d-inline-block mt-1';
-    linkEl.textContent = opts.linkText || 'Open incident →';
+    linkEl.textContent = actionLabel || 'Open incident →';
+    content.appendChild(linkEl);
+  } else if (opts.action?.route) {
+    const linkEl = document.createElement('a');
+    linkEl.href = '#';
+    linkEl.dataset.url = opts.action.route;
+    if (opts.action.params) {
+      Object.entries(opts.action.params).forEach(([k, v]) => {
+        linkEl.setAttribute(`data-url-${k}`, String(v));
+      });
+    }
+    linkEl.className = 'pc-small fw-semibold d-inline-block mt-1';
+    linkEl.textContent = actionLabel || 'Open →';
     content.appendChild(linkEl);
   }
 
@@ -79,7 +108,7 @@ export function showToast(opts = {}) {
   toast.append(content, closeBtn);
   stack.appendChild(toast);
 
-  const timeout = opts.durationMs ?? (levelKey === 'critical' ? 9000 : 5000);
+  const timeout = opts.duration ?? opts.durationMs ?? (levelKey === 'critical' ? 9000 : 5000);
   if (timeout > 0) {
     window.setTimeout(() => {
       if (toast.isConnected) toast.remove();

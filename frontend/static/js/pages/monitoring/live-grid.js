@@ -148,13 +148,13 @@ boot(({ store, toast }) => {
 
       const statusBadge = document.createElement('span');
       if (isOffline) {
-        statusBadge.className = 'pc-badge pc-device-night-offline';
+        statusBadge.className = 'pc-badge pc-device-offline on-night';
         statusBadge.textContent = '○ Offline';
       } else if (isOverLimit) {
         statusBadge.className = 'pc-badge pc-threat-medium';
         statusBadge.textContent = '◆ Stream Limit';
       } else {
-        statusBadge.className = 'pc-badge pc-device-night-online';
+        statusBadge.className = 'pc-badge pc-device-online on-night';
         statusBadge.textContent = '● LIVE · 8 fps';
       }
       leftBadges.appendChild(statusBadge);

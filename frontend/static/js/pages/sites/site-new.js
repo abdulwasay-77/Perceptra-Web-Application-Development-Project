@@ -11,7 +11,7 @@
 
 import { boot } from '../../app.js';
 import * as store from '../../core/store.js';
-import { showToast } from '../../core/toast.js';
+import { flash } from '../../core/flash.js';
 
 export function initSiteNew() {
   const form = document.getElementById('new-site-form');
@@ -109,15 +109,8 @@ export function initSiteNew() {
     // Generate initial pairing code
     store.generatePairingCode(newSite.id);
 
-    showToast({
-      level: 'success',
-      title: `Site "${newSite.name}" registered. Opening pairing setup...`
-    });
-
-    // Redirect to site detail with pairing modal trigger
-    setTimeout(() => {
-      window.location.href = `site_detail.html?id=${encodeURIComponent(newSite.id)}&pair=1`;
-    }, 450);
+    flash('success', `Site "${newSite.name}" registered.`);
+    window.location.href = `site_detail.html?id=${encodeURIComponent(newSite.id)}&pair=1`;
   });
 }
 

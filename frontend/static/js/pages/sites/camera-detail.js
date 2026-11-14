@@ -153,7 +153,7 @@ function renderHeader(camera) {
 
   if (headerStatus) {
     const isOnline = camera.status === 'online';
-    headerStatus.className = `pc-badge ${isOnline ? 'pc-threat-low' : 'pc-badge-neutral'} pc-tabular`;
+    headerStatus.className = `pc-badge ${isOnline ? 'pc-device-online' : 'pc-device-offline'} pc-tabular`;
     headerStatus.innerHTML = `
       <span class="pc-dot-pulse ${isOnline ? 'bg-success' : 'bg-secondary'} me-1"></span>
       <span>${isOnline ? `Online · ${camera.fps || 15} fps` : 'Offline'}</span>
