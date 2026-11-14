@@ -148,11 +148,11 @@
                       <label class="pc-label d-block">Authentication Credentials</label>
                       <div class="row g-2 align-items-center">
                         <div class="col-12 col-sm-6">
-                          <input type="text" id="conn-username" class="form-control pc-input" value="admin" placeholder="Username">
+                          <input type="text" id="conn-username" class="form-control pc-input" value="admin" placeholder="Username" autocomplete="username" aria-label="Camera username">
                         </div>
                         <div class="col-12 col-sm-6">
                           <div class="input-group">
-                            <input type="password" id="conn-password" class="form-control pc-input" value="••••••••" readonly>
+                            <input type="password" id="conn-password" class="form-control pc-input" value="••••••••" readonly autocomplete="current-password" aria-label="Camera password">
                             <button type="button" class="btn-pc-tint btn-sm" id="btn-change-password">
                               Change
                             </button>
@@ -432,17 +432,18 @@
       <button type="button" class="btn-close" id="btn-close-change-pass" aria-label="Close"></button>
     </div>
     <form id="change-pass-form">
+      <input type="text" name="username" value="admin" autocomplete="username" class="visually-hidden" aria-hidden="true" tabindex="-1">
       <div class="pc-dialog-body">
         <p class="pc-small pc-text-secondary mb-3">
           Enter the new camera or recorder password. It will be encrypted and saved locally to the edge PC agent.
         </p>
         <div class="mb-3">
           <label for="new-pass-input" class="pc-label">New Password</label>
-          <input type="password" id="new-pass-input" class="form-control pc-input" placeholder="Enter password" required>
+          <input type="password" id="new-pass-input" class="form-control pc-input" placeholder="Enter password" autocomplete="new-password" required>
         </div>
       </div>
       <div class="pc-dialog-footer">
-        <button type="button" class="btn-pc-tint" id="btn-cancel-change-pass">Cancel</button>
+        <button type="button" class="btn-pc-tint" id="btn-cancel-change-pass" autofocus>Cancel</button>
         <button type="submit" class="btn-pc">Update Password</button>
       </div>
     </form>
