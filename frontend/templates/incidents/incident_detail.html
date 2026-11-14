@@ -54,15 +54,6 @@
 
           <!-- Header Right Controls -->
           <div class="d-flex flex-wrap align-items-center gap-2">
-            <label for="id-incident-switcher" class="visually-hidden">Switch incident</label>
-            <select id="id-incident-switcher" class="form-select pc-input py-1 pc-tabular" style="width: auto; min-width: 215px;">
-              <option value="INC-0042" selected>INC-0042 · Possible robbery (New)</option>
-              <option value="INC-0041">INC-0041 · Weapon detected (Investigating)</option>
-              <option value="INC-0040">INC-0040 · Camera offline (Acknowledged)</option>
-              <option value="INC-0039">INC-0039 · Loitering in front aisle (Acknowledged)</option>
-              <option value="INC-0038">INC-0038 · Camera view blocked (Resolved)</option>
-            </select>
-
             <!-- Legal Hold Toggle (Owner only) -->
             <button
               type="button"
@@ -646,10 +637,9 @@
               class="form-control pc-input pc-tabular"
               pattern="[0-9]{4,6}"
               maxlength="6"
-              value="4826"
               aria-describedby="id-share-pin-hint">
             <div id="id-share-pin-hint" class="pc-field-hint">
-              Leave blank for no PIN, or enter 4–6 digits (demo default: <code>4826</code>).
+              Leave blank for no PIN, or enter 4–6 digits.
             </div>
           </div>
         </div>
@@ -700,8 +690,6 @@
   <!-- Phone Bottom Navigation Partial -->
   <div data-include="partials/app_bottom_nav.html"></div>
 
-  <!-- Mockup Controls Dev Toolbar Partial -->
-  <div data-include="partials/dev_toolbar.html"></div>
 
   <script src="../../static/vendor/bootstrap/bootstrap.bundle.min.js"></script>
   <script type="module" src="../../static/js/pages/incidents/incident-detail.js"></script>

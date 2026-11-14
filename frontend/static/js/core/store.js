@@ -62,7 +62,6 @@ function buildDefaultState() {
 }
 
 let currentState = loadFromStorage();
-applyUrlQueryOverrides();
 
 function loadFromStorage() {
   const defaults = buildDefaultState();
@@ -105,49 +104,6 @@ function notifyListeners() {
       console.error('[Perceptra store.js] Subscriber error:', err);
     }
   });
-}
-
-/**
- * Honour URL query parameters (?role=viewer, ?state=new_org, ?fast=1, ?site=site-tariq).
- */
-export function applyUrlQueryOverrides() {
-  try {
-    const params = new URLSearchParams(window.location.search);
-    let changed = false;
-
-    const roleParam = params.get('role');
-    if (roleParam && ['owner', 'manager', 'operator', 'viewer', 'platform_admin'].includes(roleParam)) {
-      currentState.role = roleParam;
-      changed = true;
-    }
-
-    const stateParam = params.get('state');
-    if (stateParam && ['normal', 'new_org', 'trial_ending', 'expired', 'limit_reached'].includes(stateParam)) {
-      currentState.scenarioState = stateParam;
-      changed = true;
-    }
-
-    const fastParam = params.get('fast');
-    if (fastParam === '1' || fastParam === 'true') {
-      currentState.fastTimers = true;
-      changed = true;
-    } else if (fastParam === '0' || fastParam === 'false') {
-      currentState.fastTimers = false;
-      changed = true;
-    }
-
-    const siteParam = params.get('site');
-    if (siteParam) {
-      currentState.selectedSiteId = siteParam;
-      changed = true;
-    }
-
-    if (changed) {
-      saveToStorage();
-    }
-  } catch {
-    // Ignore URL parsing issues
-  }
 }
 
 export function getState() {

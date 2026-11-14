@@ -215,31 +215,16 @@ export function renderAccessDenied(mainEl, role, requiredPerm) {
   const btnGroup = document.createElement('div');
   btnGroup.className = 'd-flex flex-wrap justify-content-center gap-2 mt-4';
 
-  const switchRoleTarget = requiredPerm.includes('platform') || requiredPerm.includes('ops') || requiredPerm.includes('models')
-    ? 'platform_admin'
-    : 'owner';
-
-  const switchBtn = document.createElement('button');
-  switchBtn.type = 'button';
-  switchBtn.className = 'btn-pc';
-  switchBtn.textContent =
-    switchRoleTarget === 'platform_admin'
-      ? 'Switch to Platform Admin (Demo)'
-      : 'Switch to Owner Role (Demo)';
-  switchBtn.addEventListener('click', () => {
-    setRole(switchRoleTarget);
-  });
-
   const backLink = document.createElement('a');
-  backLink.className = 'btn-pc-tint';
+  backLink.className = 'btn-pc';
   backLink.href = resolveRootPath(
     role === 'platform_admin'
       ? 'templates/ops/platform.html'
       : 'templates/monitoring/dashboard.html'
   );
-  backLink.textContent = role === 'platform_admin' ? 'Go to Platform Dashboard' : 'Go to Operations Dashboard';
+  backLink.textContent = 'Back to dashboard';
 
-  btnGroup.append(switchBtn, backLink);
+  btnGroup.append(backLink);
   card.append(iconWrap, badge, title, desc, btnGroup);
   mainEl.replaceChildren(card);
 }

@@ -69,3 +69,22 @@
   - Headless Chrome crawl of all 49 HTML entry pages served from `frontend/` at `1280px` and `360px` confirmed **0 console errors** and **0 failed asset requests**.
   - Captured `1280px` and `360px` verification screenshots in `scratch/screenshots_r1/`.
 - **Decisions Recorded:** `D-06` (`frontend/` and `backend/` repository separation) added to `docs/DECISIONS.md`.
+
+### Milestone R2 — Remove the Mockup Layer (`MOCK-01`..`05`, `BLK-04` part 1, `DS-06` part 1, `SEC-03` part 1)
+- **Branch:** `chore/R2-remove-mockup`
+- **Audit IDs Closed:** `MOCK-01`, `MOCK-02`, `MOCK-03`, `MOCK-04`, `MOCK-05`, `BLK-04` (part 1), `DS-06` (part 1), `SEC-03` (part 1)
+- **Changes Made:**
+  1. Replaced the Reviewer Hub (`frontend/index.html`) with a clean redirect (`meta http-equiv="refresh"` + `location.replace('./templates/public/landing.html')`) and deleted `frontend/static/js/pages/hub.js` (`MOCK-01`).
+  2. Deleted `frontend/templates/styleguide.html` and `frontend/static/js/pages/styleguide.js` (`MOCK-02`).
+  3. Deleted `frontend/templates/partials/dev_toolbar.html`, removed `<div data-include="partials/dev_toolbar.html"></div>` from all templates, and stripped dev-toolbar bindings from `frontend/static/js/app.js` (`MOCK-03`).
+  4. Removed `applyUrlQueryOverrides()` from `frontend/static/js/core/store.js` so `?state=` / `?role=` / `?fast=` query strings on public pages no longer mutate `localStorage` (`BLK-04` part 1).
+  5. Removed all links to the Developer Hub and Style Guide across `app_topbar.html`, `app_bottom_nav.html`, `public_nav.html`, `public_footer.html`, `bare_header.html`, and `errors/404.html`.
+  6. Removed all in-page demo buttons, state switchers, pre-filled PINs/passwords, printed 2FA/PIN hints, and prototype copy across all templates and JS modules (`MOCK-04`, `MOCK-05`, `DS-06` part 1, `SEC-03` part 1), leaving only the spec-required `"Simulated — no money is charged."` checkout notice.
+  7. Created `docs/STATES.md` from Appendix C documenting how to reach every screen state via real user flows, `?view=` / `?token=` parameters, or `window.perceptraDemo`.
+  8. Deleted `docs/BACKLOG.md` and `docs/screenshots/` and added `docs/screenshots/` to `.gitignore`.
+- **Checks & Verification:**
+  - Verified `http://127.0.0.1:8125/` redirects to `/templates/public/landing.html`.
+  - Verified zero templates include `dev_toolbar.html` and zero forbidden copy (`mockup`, `developer hub`, `style guide`, `phase 1`, `phase 2`, `simulate`, `preview state`, `demo`) remains in HTML/JS outside the allow-listed checkout notice.
+  - Verified `share_portal.html?view=expired` followed by `dashboard.html` leaves `scenarioState` as `'normal'` (`BLK-04`).
+  - Crawled all 47 entry pages in headless Chrome at `1280px` and `360px` (`scratch/screenshots_r2/`) with **0 console/page errors**.
+- **Decisions Recorded:** `D-09` (console helper & `docs/STATES.md`) and `D-12` (share-link PIN display) added to `docs/DECISIONS.md`.

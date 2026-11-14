@@ -101,15 +101,6 @@
         </div>
 
         <div class="d-flex flex-wrap align-items-center gap-2">
-          <label for="rpt-incident-select" class="visually-hidden">Select incident for report</label>
-          <select id="rpt-incident-select" class="form-select form-select-sm bg-dark text-white border-secondary pc-tabular" style="width: auto;">
-            <option value="INC-0042" selected>INC-0042 · Possible robbery</option>
-            <option value="INC-0041">INC-0041 · Weapon detected (knife)</option>
-            <option value="INC-0040">INC-0040 · Camera offline</option>
-            <option value="INC-0039">INC-0039 · Loitering in front aisle</option>
-            <option value="INC-0038">INC-0038 · Camera view blocked</option>
-          </select>
-
           <button type="button" class="btn-pc-on py-1 px-3 pc-small" id="rpt-print-btn">
             <i class="bi bi-printer-fill" aria-hidden="true"></i>
             <span>Print / Save as PDF</span>
@@ -324,8 +315,6 @@
     </article>
   </main>
 
-  <!-- Mockup Controls Dev Toolbar Partial (Hidden in print) -->
-  <div class="d-print-none" data-include="partials/dev_toolbar.html"></div>
 
   <script src="../../static/vendor/bootstrap/bootstrap.bundle.min.js"></script>
   <script type="module" src="../../static/js/pages/incidents/incident-report.js"></script>

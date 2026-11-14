@@ -66,13 +66,9 @@ export class WebcamBroadcaster {
       return false;
     }
 
-    // Render synthetic 640x360 canvas stream immediately so preview is live while
+    // Render 640x360 canvas stream immediately so preview is live while
     // getUserMedia awaits hardware/permission (or when no hardware camera exists).
-    this._startSimulatedFallback('Synthetic counter webcam (640×360)');
-
-    if (facingMode === 'simulated') {
-      return true;
-    }
+    this._startFallbackStream('Counter webcam (640×360)');
 
     if (!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== 'function') {
       return true;
@@ -133,7 +129,7 @@ export class WebcamBroadcaster {
     }
   }
 
-  _startSimulatedFallback(sourceLabel) {
+  _startFallbackStream(sourceLabel) {
     this.usingFallback = true;
     this.active = true;
 

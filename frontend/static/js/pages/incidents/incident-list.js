@@ -59,11 +59,10 @@ boot(({ store, render, permissions, incidentState, modal, toast }) => {
   const bulkFaNote = document.getElementById('inc-bulk-fa-note');
 
   // Header buttons
-  const toggleLoadingBtn = document.getElementById('inc-toggle-loading-btn');
   const exportCsvBtn = document.getElementById('inc-export-csv-btn');
 
   const selectedIds = new Set();
-  let isSimulatedLoading = false;
+  let isLoadingView = false;
 
   // Extra NL-parsed filters (like afterHour or free text keyword)
   const extraFilters = {
@@ -601,7 +600,7 @@ boot(({ store, render, permissions, incidentState, modal, toast }) => {
 
     renderFilterChips();
 
-    if (isSimulatedLoading) {
+    if (isLoadingView) {
       if (loadingSkeleton) loadingSkeleton.hidden = false;
       if (tableWrapper) tableWrapper.hidden = true;
       if (emptyState) emptyState.hidden = true;
@@ -840,23 +839,14 @@ boot(({ store, render, permissions, incidentState, modal, toast }) => {
     });
   }
 
-  // Loading state toggle
-  if (toggleLoadingBtn) {
-    toggleLoadingBtn.addEventListener('click', () => {
-      isSimulatedLoading = !isSimulatedLoading;
-      toggleLoadingBtn.setAttribute('aria-pressed', String(isSimulatedLoading));
-      renderPage();
-    });
-  }
-
   if (exportCsvBtn) {
     exportCsvBtn.addEventListener('click', exportFilteredToCsv);
   }
 
-  // Check URL query parameters (?q=... or ?status=... or ?state=loading)
+  // Check URL query parameters (?q=... or ?status=... or ?view=loading)
   const params = new URLSearchParams(window.location.search);
-  if (params.get('state') === 'loading') {
-    isSimulatedLoading = true;
+  if (params.get('view') === 'loading') {
+    isLoadingView = true;
   }
   if (params.get('status') && statusSelect) {
     statusSelect.value = params.get('status');

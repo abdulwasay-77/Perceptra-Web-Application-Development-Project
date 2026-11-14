@@ -143,19 +143,11 @@
                   </button>
                 </div>
 
-                <!-- Right: Play/Pause + Simulate Stream Limit / Still Watching -->
+                <!-- Right: Play/Pause -->
                 <div class="d-flex flex-wrap align-items-center gap-2">
                   <button type="button" class="btn-pc-on-ghost py-1 px-3 pc-small" id="lv-play-pause-btn">
                     <i class="bi bi-pause-fill" aria-hidden="true" id="lv-play-pause-icon"></i>
                     <span id="lv-play-pause-label">Pause</span>
-                  </button>
-                  <button type="button" class="btn-pc-on-ghost py-1 px-3 pc-small" id="lv-test-still-watching-btn">
-                    <i class="bi bi-clock-history" aria-hidden="true"></i>
-                    <span>Test 15m Prompt</span>
-                  </button>
-                  <button type="button" class="btn-pc-on-ghost py-1 px-3 pc-small" id="lv-test-stream-limit-btn">
-                    <i class="bi bi-exclamation-triangle" aria-hidden="true"></i>
-                    <span>Simulate Stream Limit</span>
                   </button>
                 </div>
               </div>
@@ -235,8 +227,6 @@
   <!-- Phone Bottom Navigation Partial -->
   <div data-include="partials/app_bottom_nav.html"></div>
 
-  <!-- Mockup Controls Dev Toolbar Partial -->
-  <div data-include="partials/dev_toolbar.html"></div>
 
   <script src="../../static/vendor/bootstrap/bootstrap.bundle.min.js"></script>
   <script type="module" src="../../static/js/pages/monitoring/live-view.js"></script>

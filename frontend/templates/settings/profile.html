@@ -217,7 +217,7 @@
                   <div class="flex-grow-1">
                     <div class="fw-semibold pc-small mb-1">1. Scan QR or enter manual key</div>
                     <code class="d-block p-2 rounded bg-white border pc-tabular mb-2">JBSW Y3DP EHPK 3PXP</code>
-                    <p class="pc-small pc-text-secondary mb-0">Enter any 6 digits (e.g. <code>482910</code>) to confirm setup in Phase 1 demo mode.</p>
+                    <p class="pc-small pc-text-secondary mb-0">Enter the 6-digit code from your authenticator app to confirm setup.</p>
                   </div>
                 </div>
 
@@ -232,7 +232,7 @@
                       pattern="[0-9]{6}"
                       maxlength="6"
                       autocomplete="one-time-code"
-                      placeholder="482910"
+                      placeholder="••••••"
                       class="form-control pc-input pc-tabular"
                       required>
                     <button type="submit" class="btn-pc flex-shrink-0">Verify Code</button>
@@ -266,7 +266,6 @@
   </div>
 
   <div data-include="partials/app_bottom_nav.html"></div>
-  <div data-include="partials/dev_toolbar.html"></div>
 
   <script src="../../static/vendor/bootstrap/bootstrap.bundle.min.js"></script>
   <script type="module" src="../../static/js/pages/settings/profile.js"></script>

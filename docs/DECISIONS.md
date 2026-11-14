@@ -29,3 +29,11 @@ This document records assumptions, clarifications, and resolutions where `PERCEP
 ## D-06: Repository Separation into `frontend/` and `backend/`
 - **Context:** Specification v1.1 Section 14.1 places `manage.py`, `templates/`, and `static/` directly at the repository root, which caused Phase 1 static files to occupy the root where Phase 2 adds Django apps (`ARCH-02`).
 - **Decision:** Following Phase 1.5 Master Prompt Section 4, all browser-served files move into `frontend/` (`frontend/templates/` and `frontend/static/`, preserving their relative `../../static/` paths), while `backend/` is reserved for the Phase 2 Django project (`TEMPLATES[0]["DIRS"] = [FRONTEND_DIR / "templates"]` and `STATICFILES_DIRS = [FRONTEND_DIR / "static"]`). `agent/`, `engine/`, and `training/` remain siblings at the repository root.
+
+## D-09: Moving Demo Helpers Out of the UI into `window.perceptraDemo` and `docs/STATES.md`
+- **Context:** The Phase 1 mockup shipped with a 58-button Reviewer Hub (`index.html`), a Design System Style Guide (`templates/styleguide.html`), an in-page floating Dev Toolbar (`templates/partials/dev_toolbar.html`), URL query overrides (`?role=`, `?state=`, `?fast=`), and 40+ in-page simulation buttons and printed hints (`MOCK-01`..`MOCK-05`, `BLK-04`).
+- **Decision:** Remove all mockup chrome, simulation buttons, printed hints, and global URL query overrides so every page renders as a clean product interface. Document all non-default screen states in `docs/STATES.md` (reachable via real user flows, scoped `?view=` / `?token=` parameters, or the opt-in `window.perceptraDemo` console helper enabled only when `localStorage.getItem('perceptra.dev') === '1'`).
+
+## D-12: One-Time Share-Link PIN Display and Empty Portal PIN Field
+- **Context:** In the Phase 1 mockup, the Share Portal (`templates/public/share_portal.html`) printed `(Phase 1 demo PIN: 4826)` above the PIN input, pre-filled `value="4826"`, and accepted the 6-digit TOTP code `482910` as a fallback PIN (`MOCK-05`, `SEC-02`, `SEC-03`).
+- **Decision:** Remove all printed PIN hints, pre-filled PIN values, and the `482910` fallback from `share_portal.html` and `pin-gate.js`. Display the generated 4-digit PIN once when an operator creates a share link in `incident_detail.html`, and document the seeded sample PIN (`4826` for `sh_42_active`) in `docs/STATES.md`.

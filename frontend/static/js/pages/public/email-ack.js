@@ -7,7 +7,7 @@ import { boot } from '../../app.js';
 
 boot(({ store, data, incidentState, toast, resolveRootPath }) => {
   const params = new URLSearchParams(window.location.search);
-  const explicitState = params.get('state');
+  const explicitState = params.get('view');
   const incidentId = params.get('id') || 'INC-0042';
 
   const incidents = store.getState().incidents || data.INCIDENTS || [];

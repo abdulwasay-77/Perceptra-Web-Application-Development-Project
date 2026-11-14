@@ -19,7 +19,7 @@ const KEYFRAMES = [
 
 boot(({ store, data, toast, resolveRootPath }) => {
   const params = new URLSearchParams(window.location.search);
-  const requestedState = params.get('state') || 'valid';
+  const requestedState = params.get('view') || 'valid';
   const incidentId = params.get('id') || 'INC-0042';
 
   const mainEl = document.getElementById('main-content');

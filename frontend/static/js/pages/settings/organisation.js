@@ -120,8 +120,8 @@ boot(({ store, toast }) => {
         store.setScenarioState('new_org');
         toast.showToast({
           level: 'medium',
-          title: 'Organisation deletion simulated',
-          body: 'Switched workspace to clean "New Organisation" demo state.'
+          title: 'Organisation deleted',
+          body: 'Your organisation workspace has been reset.'
         });
       });
     }

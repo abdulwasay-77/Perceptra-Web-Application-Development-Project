@@ -476,8 +476,8 @@ boot(({ data, toast }) => {
   uploadSampleHashBtn?.addEventListener('click', async () => {
     const pipeline = uploadPipeline?.value || 'action';
     const version = (uploadVersion?.value || '2.1.0-rc1').trim();
-    const demoBytes = new TextEncoder().encode(`PERCEPTRA_ONNX_V1|${pipeline}|${version}|quant=int8`);
-    await hashBufferForUpload(demoBytes.buffer, `sample-${pipeline}-${version}.onnx (46 B synthetic weights)`);
+    const sampleBytes = new TextEncoder().encode(`PERCEPTRA_ONNX_V1|${pipeline}|${version}|quant=int8`);
+    await hashBufferForUpload(sampleBytes.buffer, `sample-${pipeline}-${version}.onnx (46 B synthetic weights)`);
   });
 
   uploadForm?.addEventListener('submit', (e) => {

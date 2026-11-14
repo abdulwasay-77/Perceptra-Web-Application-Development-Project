@@ -160,16 +160,6 @@ boot(({ store, render, format, modal, toast }) => {
     });
   }
 
-  // Test 15-minute Still Watching dialog button
-  const testStillBtn = document.getElementById('lv-test-still-watching-btn');
-  if (testStillBtn) {
-    testStillBtn.addEventListener('click', () => {
-      player.pause();
-      syncPlayPauseButton();
-      modal.openModal('lv-still-watching-dialog');
-    });
-  }
-
   const keepWatchingBtn = document.getElementById('lv-keep-watching-btn');
   const stopWatchingBtn = document.getElementById('lv-stop-watching-btn');
   if (keepWatchingBtn) {
@@ -193,14 +183,7 @@ boot(({ store, render, format, modal, toast }) => {
     });
   }
 
-  // Simulate Stream Limit button
-  const testLimitBtn = document.getElementById('lv-test-stream-limit-btn');
   const closeOtherBtn = document.getElementById('lv-close-other-stream-btn');
-  if (testLimitBtn && streamLimitCard) {
-    testLimitBtn.addEventListener('click', () => {
-      streamLimitCard.hidden = !streamLimitCard.hidden;
-    });
-  }
   if (closeOtherBtn && streamLimitCard) {
     closeOtherBtn.addEventListener('click', () => {
       streamLimitCard.hidden = true;
@@ -214,6 +197,11 @@ boot(({ store, render, format, modal, toast }) => {
     });
   }
 
+  const viewMode = params.get('view');
+  if (viewMode === 'limit' && streamLimitCard) {
+    streamLimitCard.hidden = false;
+  }
+
   if (camSelect) {
     camSelect.addEventListener('change', () => {
       loadCamera(camSelect.value);
@@ -223,6 +211,12 @@ boot(({ store, render, format, modal, toast }) => {
   loadCamera(activeCamId);
   player.start();
   startSessionTimer();
+
+  if (viewMode === 'still_watching') {
+    player.pause();
+    syncPlayPauseButton();
+    modal.openModal('lv-still-watching-dialog');
+  }
 
   store.subscribe(() => {
     const state = store.getState();
