@@ -1,0 +1,20 @@
+PERCEPTRA NIGHT SCAN — CRITICAL ALERT
+
+[CRITICAL] Possible robbery detected at Cash counter
+
+Incident ID : INC-0042
+Organisation: Al-Noor Mobile & Electronics
+Site        : Saddar branch (Karachi)
+Camera      : Cash counter
+Time        : 2026-12-04 21:42:07 PKT
+Confidence  : 81% (Rule R-ROB-2 · ST-GCN-lite)
+
+Action Required:
+1) Inspect the 10-second encrypted clip:
+   https://app.perceptra.pk/incidents/INC-0042
+
+2) One-tap acknowledge (stops secondary escalation timer):
+   https://app.perceptra.pk/ack/INC-0042
+
+Privacy Notice: Raw CCTV video is never sent as an email attachment.
+Manage notification settings inside Settings -> Profile.
