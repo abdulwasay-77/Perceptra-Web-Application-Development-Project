@@ -86,4 +86,4 @@ This document tracks all **31 tasks (`F-00` to `F-30`)** across **10 milestones 
 | **F-27** | Done | M | `phase-1`, `accessibility` | Full accessibility & keyboard walk-through across all 34 pages and extra templates (landmarks, labels, contrast, focus trapping, `aria-live`, reduced motion). |
 | **F-28** | Done | M | `phase-1`, `responsive` | Responsive pass at `360 px`, `768 px`, and `1280 px`; verify zero horizontal scroll and `>= 44 px` touch targets. |
 | **F-29** | Done | S | `phase-1`, `test` | Automated dead-link checker, HTML validation, zero console errors verification, sub-path compatibility check. |
-| **F-30** | Pending | S | `phase-1`, `docs` | Final `README.md` with desktop & mobile screenshots, complete `docs/ROUTES.md` & `docs/PHASE2_CONVERSION.md`, GitHub Pages instructions, tag `v0.1.0-mockup`. |
+| **F-30** | Done | S | `phase-1`, `docs` | Final `README.md` with desktop & mobile screenshots, complete `docs/ROUTES.md` & `docs/PHASE2_CONVERSION.md`, GitHub Pages instructions, tag `v0.1.0-mockup`. |
