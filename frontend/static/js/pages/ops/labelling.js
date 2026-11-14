@@ -38,7 +38,7 @@ boot(({ data, toast }) => {
   baseClips.push({
     id: 'lbl-304',
     incidentId: 'INC-0029',
-    orgName: 'Chenab Jewellers (Opt-out guard demo)',
+    orgName: 'Chenab Jewellers (Opted out)',
     camera: 'Parking gate',
     predictedClass: 'intrusion',
     confidencePct: 68,
@@ -280,7 +280,7 @@ boot(({ data, toast }) => {
     const zipBytes = createStoredZip([
       { name: 'manifest.json', data: `${JSON.stringify(manifest, null, 2)}\n` },
       { name: 'annotations.csv', data: `${csvRows.join('\n')}\n` },
-      { name: 'README.txt', data: 'Perceptra Phase 1 Mock Dataset Export (opted-in tenants only; no biometric faces).\n' }
+      { name: 'README.txt', data: 'Perceptra Dataset Export (opted-in tenants only; no biometric faces).\n' }
     ]);
 
     downloadTextFile('perceptra-labelled-dataset.zip', zipBytes, 'application/zip');

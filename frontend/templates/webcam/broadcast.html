@@ -47,23 +47,6 @@
               </span>
             </div>
           </div>
-
-          <!-- Interactive State Simulator Pills -->
-          <div class="d-flex flex-wrap align-items-center gap-1" role="group" aria-label="Simulate webcam state">
-            <span class="pc-small pc-text-secondary me-1">Simulate state:</span>
-            <button type="button" class="btn-pc py-1 px-3 pc-small" data-sim-webcam="sending">
-              Sending · 8 fps
-            </button>
-            <button type="button" class="btn-pc-tint py-1 px-3 pc-small" data-sim-webcam="https">
-              HTTPS Warning
-            </button>
-            <button type="button" class="btn-pc-tint py-1 px-3 pc-small" data-sim-webcam="denied">
-              Permission Denied
-            </button>
-            <button type="button" class="btn-pc-tint py-1 px-3 pc-small" data-sim-webcam="limit">
-              Webcam Limit
-            </button>
-          </div>
         </div>
 
         <!-- Keep-Tab-Open Notice (Exact copy from Section 8.3 #20) -->
@@ -74,11 +57,10 @@
               <div>
                 <strong class="text-dark">Keep this tab open while the camera should be watched.</strong>
                 <span class="pc-text-secondary ms-1">
-                  Nothing is uploaded in Phase 1. Capture stops automatically when Stopped or when this tab stays hidden for more than 5 minutes.
+                  Capture stops automatically when Stopped or when this tab stays hidden for more than 5 minutes.
                 </span>
               </div>
             </div>
-            <span class="pc-badge pc-status-investigating pc-tabular">Phase 1 Local Preview</span>
           </div>
         </div>
 
@@ -159,7 +141,7 @@
                       <span id="wb-hud-status">Sending · 8 fps</span>
                     </span>
                     <span class="pc-badge pc-status-investigating" id="wb-hud-source">
-                      Synthetic counter webcam (640×360)
+                      Counter webcam (640×360)
                     </span>
                   </div>
                   <span class="pc-badge pc-device-night-online pc-tabular">640×360 · 8 fps</span>
@@ -195,7 +177,6 @@
                     <select id="wb-facing-select" class="form-select form-select-sm bg-dark text-white border-secondary" style="width: auto;">
                       <option value="user">Front camera (User-facing)</option>
                       <option value="environment">Rear camera (Phone environment)</option>
-                      <option value="simulated">Synthetic demo feed (640×360)</option>
                     </select>
                   </div>
                 </div>
@@ -265,8 +246,6 @@
   <!-- Phone Bottom Navigation Partial -->
   <div data-include="partials/app_bottom_nav.html"></div>
 
-  <!-- Mockup Controls Dev Toolbar Partial -->
-  <div data-include="partials/dev_toolbar.html"></div>
 
   <script src="../../static/vendor/bootstrap/bootstrap.bundle.min.js"></script>
   <script type="module" src="../../static/js/pages/webcam/broadcast.js"></script>

@@ -17,9 +17,9 @@
       <!-- Step 1: Credentials -->
       <div id="lg-credentials-panel">
         <div class="mb-3">
-          <p class="text-uppercase fw-semibold small text-primary mb-1">Al-Noor Security Portal</p>
+          <p class="text-uppercase fw-semibold small text-primary mb-1">Security Portal</p>
           <h1 id="lg-heading" class="h3 fw-bold mb-1">Log in to Perceptra</h1>
-          <p class="small text-secondary mb-0">Phase 1 demo users: <code>hina@alnoor.example</code> (Owner, 2FA) or <code>bilal@alnoor.example</code> (Operator).</p>
+          <p class="small text-secondary mb-0">Sign in with your workspace email and password.</p>
         </div>
 
         <div id="lg-form-alert" class="alert alert-danger py-2 px-3 small d-flex align-items-start gap-2" role="alert" hidden>
@@ -30,7 +30,7 @@
         <form id="lg-form" novalidate class="d-grid gap-3">
           <div class="pc-field-group">
             <label for="lg-email" class="form-label fw-semibold">Email address</label>
-            <input id="lg-email" name="email" type="email" class="form-control pc-input" autocomplete="username" spellcheck="false" enterkeyhint="next" required value="hina@alnoor.example">
+            <input id="lg-email" name="email" type="email" class="form-control pc-input" autocomplete="username" spellcheck="false" enterkeyhint="next" required placeholder="you@organisation.example">
           </div>
 
           <div class="pc-field-group">
@@ -39,7 +39,7 @@
               <a href="password_reset_request.html" class="small text-decoration-none">Forgot password?</a>
             </div>
             <div class="pc-password-wrap">
-              <input id="lg-password" name="password" type="password" class="form-control pc-input" autocomplete="current-password" enterkeyhint="done" required placeholder="Any 8+ chars in demo">
+              <input id="lg-password" name="password" type="password" class="form-control pc-input" autocomplete="current-password" enterkeyhint="done" required>
               <button type="button" class="pc-password-toggle" data-password-toggle="lg-password" aria-label="Show password" aria-pressed="false">
                 <i class="bi bi-eye" aria-hidden="true"></i>
               </button>
@@ -53,19 +53,14 @@
 
           <button type="submit" class="btn btn-primary btn-lg w-100">Log in</button>
         </form>
-
-        <div class="d-flex flex-wrap justify-content-between gap-2 mt-3">
-          <button type="button" id="lg-sim-fail-btn" class="btn btn-outline-danger btn-sm">Simulate wrong login (5x lockout)</button>
-          <a href="login.html?2fa=1" class="btn btn-outline-secondary btn-sm">Preview 2FA step</a>
-        </div>
       </div>
 
-      <!-- Step 2: 2FA TOTP (?2fa=1) -->
+      <!-- Step 2: 2FA TOTP (?view=2fa) -->
       <div id="lg-2fa-panel" hidden>
         <div class="mb-3">
           <span class="badge text-bg-primary mb-2"><i class="bi bi-shield-lock me-1" aria-hidden="true"></i> Two-Factor Authentication</span>
           <h2 class="h3 fw-bold mb-1">Enter your 6-digit code</h2>
-          <p class="small text-secondary mb-0">Open your authenticator app for Hina Khan (Owner) or enter demo code <code>482910</code>.</p>
+          <p class="small text-secondary mb-0">Enter the 6-digit code from your authenticator app.</p>
         </div>
 
         <div id="lg-2fa-alert" class="alert alert-danger py-2 px-3 small d-flex align-items-start gap-2" role="alert" hidden>

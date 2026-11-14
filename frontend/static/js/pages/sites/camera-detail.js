@@ -204,6 +204,9 @@ function setupConnectionTab(camera) {
   const closeChangePassBtn = document.getElementById('btn-close-change-pass');
   const cancelChangePassBtn = document.getElementById('btn-cancel-change-pass');
   const changePassForm = document.getElementById('change-pass-form');
+  const newPassInput = document.getElementById('new-pass-input');
+  const connPassInput = document.getElementById('conn-password');
+  let lastEnteredPassword = '';
 
   if (changePassBtn && changePassDialog) {
     changePassBtn.addEventListener('click', () => changePassDialog.showModal());
@@ -217,6 +220,10 @@ function setupConnectionTab(camera) {
   if (changePassForm && changePassDialog) {
     changePassForm.addEventListener('submit', (e) => {
       e.preventDefault();
+      lastEnteredPassword = newPassInput ? newPassInput.value.trim() : '';
+      if (connPassInput && lastEnteredPassword) {
+        connPassInput.value = lastEnteredPassword;
+      }
       changePassDialog.close();
       showToast({ level: 'success', title: 'Camera password updated and encrypted in local agent.' });
     });
@@ -224,21 +231,26 @@ function setupConnectionTab(camera) {
 
   // Connection Test Wiring
   const testBtn = document.getElementById('btn-test-connection');
-  const simSuccessBtn = document.getElementById('sim-test-success');
-  const simAuthBtn = document.getElementById('sim-test-auth');
-  const simUnreachableBtn = document.getElementById('sim-test-unreachable');
+
+  function resolveTestOutcome() {
+    const pw = lastEnteredPassword || (connPassInput ? connPassInput.value.trim() : '');
+    const ip = ipInput ? ipInput.value.trim() : '';
+    if (pw === 'wrong') return 'auth';
+    if (ip === '192.168.1.64') return 'unreachable';
+    return 'success';
+  }
 
   if (testBtn) {
-    testBtn.addEventListener('click', () => runConnectionTest('success'));
+    testBtn.addEventListener('click', () => runConnectionTest(resolveTestOutcome()));
   }
-  if (simSuccessBtn) {
-    simSuccessBtn.addEventListener('click', () => runConnectionTest('success'));
-  }
-  if (simAuthBtn) {
-    simAuthBtn.addEventListener('click', () => runConnectionTest('auth'));
-  }
-  if (simUnreachableBtn) {
-    simUnreachableBtn.addEventListener('click', () => runConnectionTest('unreachable'));
+
+  const viewParam = new URLSearchParams(window.location.search).get('view');
+  if (viewParam === 'test_auth') {
+    runConnectionTest('auth');
+  } else if (viewParam === 'test_unreachable') {
+    runConnectionTest('unreachable');
+  } else if (viewParam === 'test_success') {
+    runConnectionTest('success');
   }
 
   // Form submission

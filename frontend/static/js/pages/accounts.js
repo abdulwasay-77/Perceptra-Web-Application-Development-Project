@@ -164,43 +164,31 @@ boot(({ store, data, toast, resolveRootPath }) => {
 
   if (page === 'signup') {
     const form = document.getElementById('su-form');
-    const nameInput = document.getElementById('su-name');
-    const emailInput = document.getElementById('su-email');
     const pwInput = document.getElementById('su-password');
     const pwRulesList = document.getElementById('su-password-rules');
     const bannerErr = document.getElementById('su-form-alert');
     const planNotice = document.getElementById('su-plan-badge');
-    const demoTakenBtn = document.getElementById('su-fill-existing-btn');
     const knownEmails = getKnownEmails(data);
 
     const selectedPlan = params.get('plan');
     if (planNotice && selectedPlan) {
-      planNotice.textContent = `Selected plan: ${selectedPlan.toUpperCase()} (simulated after verification)`;
+      planNotice.textContent = `Selected plan: ${selectedPlan.toUpperCase()}`;
       planNotice.hidden = false;
     }
 
     bindPasswordRuleHints(pwInput, pwRulesList);
 
-    if (demoTakenBtn && emailInput) {
-      demoTakenBtn.addEventListener('click', () => {
-        if (nameInput && !nameInput.value) nameInput.value = 'Tariq Mehmood';
-        emailInput.value = 'hina@alnoor.example';
-        emailInput.focus();
-        validateField(emailInput, customSignupValidator);
-      });
-    }
-
     function customSignupValidator(field) {
       if (field.id === 'su-email') {
         const val = String(field.value || '').trim().toLowerCase();
         if (val && knownEmails.includes(val)) {
-          return `An account with ${val} already exists. Please log in instead.`;
+          return 'An account with this email already exists. Log in or reset your password.';
         }
       }
       if (field.id === 'su-password') {
         const res = evaluatePasswordRules(field.value);
         if (!res.allMet) {
-          return 'Password must meet all 3 security rules above before continuing.';
+          return 'Password must meet all security rules above before continuing.';
         }
       }
       return null;
@@ -212,7 +200,7 @@ boot(({ store, data, toast, resolveRootPath }) => {
         const email = String(fd.get('email') || '').trim();
         setBannerError(bannerErr, '');
         sessionStorage.setItem(PENDING_EMAIL_KEY, email);
-        toast.show('Account created (demo). Check your inbox to verify.', 'success');
+        toast.show('Account created. Check your inbox to verify.', 'success');
         window.location.href = `verify_email.html?email=${encodeURIComponent(email)}`;
       },
       customSignupValidator
@@ -221,7 +209,7 @@ boot(({ store, data, toast, resolveRootPath }) => {
   }
 
   if (page === 'verify_email') {
-    const state = params.get('state') || 'pending';
+    const state = params.get('view') || 'pending';
     const email = params.get('email') || sessionStorage.getItem(PENDING_EMAIL_KEY) || 'owner@newshop.example';
     const pendingPanel = document.getElementById('ve-pending-panel');
     const verifiedPanel = document.getElementById('ve-verified-panel');
@@ -264,15 +252,13 @@ boot(({ store, data, toast, resolveRootPath }) => {
     const totpPanel = document.getElementById('lg-2fa-panel');
     const form = document.getElementById('lg-form');
     const totpForm = document.getElementById('lg-2fa-form');
-    const emailInput = document.getElementById('lg-email');
     const pwInput = document.getElementById('lg-password');
     const otpInput = document.getElementById('lg-otp-code');
     const formAlert = document.getElementById('lg-form-alert');
     const otpAlert = document.getElementById('lg-2fa-alert');
-    const fillWrongBtn = document.getElementById('lg-sim-fail-btn');
     const backCredBtn = document.getElementById('lg-back-creds-btn');
 
-    const is2faQuery = params.get('2fa') === '1';
+    const is2faQuery = params.get('view') === '2fa' || params.get('2fa') === '1';
 
     function showStep(step) {
       if (credentialsPanel) credentialsPanel.hidden = step !== 'creds';
@@ -287,28 +273,17 @@ boot(({ store, data, toast, resolveRootPath }) => {
       sessionStorage.setItem(ATTEMPTS_KEY, String(next));
       const remaining = MAX_LOGIN_ATTEMPTS - next;
       if (remaining <= 0) {
-        const fastMode = Boolean(store.getState().fastTimers) || params.get('fast') === '1';
+        const fastMode = Boolean(store.getState().fastTimers);
         const durationMs = fastMode ? 12000 : 15 * 60 * 1000;
         sessionStorage.setItem(LOCK_UNTIL_KEY, String(Date.now() + durationMs));
-        window.location.href = `lockout.html${fastMode ? '?fast=1' : ''}`;
+        window.location.href = 'lockout.html';
         return;
       }
-      setBannerError(
-        formAlert,
-        `Email or password did not match our Phase 1 demo records. ${remaining} ${remaining === 1 ? 'attempt' : 'attempts'} left before temporary 15-minute lockout.`
-      );
+      setBannerError(formAlert, 'Email or password is incorrect.');
       if (pwInput) {
         pwInput.focus();
         pwInput.select();
       }
-    }
-
-    if (fillWrongBtn) {
-      fillWrongBtn.addEventListener('click', () => {
-        if (emailInput && !emailInput.value) emailInput.value = 'hina@alnoor.example';
-        if (pwInput) pwInput.value = 'wrongpass';
-        recordFailedAttempt();
-      });
     }
 
     if (backCredBtn) {
@@ -348,7 +323,7 @@ boot(({ store, data, toast, resolveRootPath }) => {
       (fd) => {
         const code = String(fd.get('otp') || '').trim();
         if (!/^\d{6}$/.test(code) || code === '000000') {
-          setBannerError(otpAlert, 'Invalid 6-digit verification code. Try demo code 482910.');
+          setBannerError(otpAlert, 'Invalid 6-digit verification code.');
           if (otpInput) otpInput.focus();
           return;
         }
@@ -358,7 +333,7 @@ boot(({ store, data, toast, resolveRootPath }) => {
       },
       (field) => {
         if (field.id === 'lg-otp-code' && !/^\d{6}$/.test(String(field.value || '').trim())) {
-          return 'Enter a valid 6-digit authenticator code (e.g. 482910).';
+          return 'Enter a valid 6-digit authenticator code.';
         }
         return null;
       }
@@ -417,7 +392,7 @@ boot(({ store, data, toast, resolveRootPath }) => {
   }
 
   if (page === 'accept_invite') {
-    const state = params.get('state') || 'valid';
+    const state = params.get('view') || 'valid';
     const validPanel = document.getElementById('ai-valid-panel');
     const invalidPanel = document.getElementById('ai-invalid-panel');
     const invalidHeading = document.getElementById('ai-invalid-heading');
@@ -436,13 +411,13 @@ boot(({ store, data, toast, resolveRootPath }) => {
       if (validPanel) validPanel.hidden = true;
       if (invalidPanel) invalidPanel.hidden = false;
       if (invalidHeading) {
-        invalidHeading.textContent = state === 'used' ? 'This invitation has already been used' : 'This invitation link has expired';
+        invalidHeading.textContent = state === 'used' ? 'This invitation has already been used' : 'This invitation has expired';
       }
       if (invalidBody) {
         invalidBody.textContent =
           state === 'used'
             ? 'Someone has already accepted this team invite. Sign in with your account email to access the dashboard.'
-            : 'Workspace invitations remain valid for 72 hours. Ask Hina Khan or your branch Owner to send a new invite.';
+            : 'This invitation has expired. Ask the person who invited you to send a new one.';
       }
     } else {
       if (validPanel) validPanel.hidden = false;
@@ -461,7 +436,7 @@ boot(({ store, data, toast, resolveRootPath }) => {
       },
       (field) => {
         if (field.id === 'ai-password' && !evaluatePasswordRules(field.value).allMet) {
-          return 'Password must meet all 3 security rules listed above.';
+          return 'Password must meet all security rules listed above.';
         }
         return null;
       }
@@ -473,9 +448,8 @@ boot(({ store, data, toast, resolveRootPath }) => {
     const countdownEl = document.getElementById('lk-countdown');
     const statusText = document.getElementById('lk-status-text');
     const retryBtn = document.getElementById('lk-retry-login-btn');
-    const fastBtn = document.getElementById('lk-fast-btn');
 
-    const fastMode = Boolean(store.getState().fastTimers) || params.get('fast') === '1';
+    const fastMode = Boolean(store.getState().fastTimers);
     let remainingSec = fastMode ? 12 : 15 * 60;
 
     const storedUntil = Number(sessionStorage.getItem(LOCK_UNTIL_KEY) || 0);
@@ -513,14 +487,6 @@ boot(({ store, data, toast, resolveRootPath }) => {
       }
       if (countdownEl) countdownEl.textContent = formatMMSS(remainingSec);
     }, 1000);
-
-    if (fastBtn) {
-      fastBtn.addEventListener('click', () => {
-        remainingSec = 3;
-        if (countdownEl) countdownEl.textContent = formatMMSS(remainingSec);
-        toast.show('Demo timer accelerated to 3 seconds.', 'info');
-      });
-    }
 
     window.addEventListener('pagehide', () => window.clearInterval(timerId));
   }

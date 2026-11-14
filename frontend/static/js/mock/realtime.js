@@ -79,9 +79,9 @@ export function emit(type, data) {
 }
 
 /**
- * Build and store a new simulated incident and emit `alert.new`.
+ * Build and store a new incident and emit `alert.new`.
  */
-export function emitSimulatedAlert({
+export function emitAlert({
   level = 'medium',
   event = 'Loitering in front aisle',
   eventType = 'loitering',
@@ -136,7 +136,7 @@ export function emitSimulatedAlert({
 }
 
 export function triggerCriticalRobbery() {
-  return emitSimulatedAlert({
+  return emitAlert({
     level: 'critical',
     event: 'Possible robbery',
     eventType: 'robbery',
@@ -151,7 +151,7 @@ export function triggerCriticalRobbery() {
 }
 
 export function triggerHighWeapon() {
-  return emitSimulatedAlert({
+  return emitAlert({
     level: 'high',
     event: 'Weapon detected (pistol)',
     eventType: 'weapon',
@@ -166,7 +166,7 @@ export function triggerHighWeapon() {
 }
 
 export function triggerMediumLoitering() {
-  return emitSimulatedAlert({
+  return emitAlert({
     level: 'medium',
     event: 'Loitering in front aisle',
     eventType: 'loitering',
@@ -181,7 +181,7 @@ export function triggerMediumLoitering() {
 }
 
 export function triggerLowTamper() {
-  return emitSimulatedAlert({
+  return emitAlert({
     level: 'low',
     event: 'Camera view blocked 4 s',
     eventType: 'tamper',

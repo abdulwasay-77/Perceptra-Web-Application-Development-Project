@@ -31,7 +31,6 @@ boot(({ store, render, permissions, incidentState, modal, toast }) => {
   const legalHoldIcon = document.getElementById('id-legal-hold-icon');
   const legalHoldLabel = document.getElementById('id-legal-hold-label');
   const reportLink = document.getElementById('id-report-link');
-  const switcherSelect = document.getElementById('id-incident-switcher');
 
   // Clip player elements
   const clipCanvas = document.getElementById('id-clip-canvas');
@@ -332,7 +331,6 @@ boot(({ store, render, permissions, incidentState, modal, toast }) => {
     if (!inc) return;
     activeIncidentId = inc.id;
 
-    if (switcherSelect) switcherSelect.value = inc.id;
     if (breadcrumbNum) breadcrumbNum.textContent = inc.id;
     if (headerNum) headerNum.textContent = inc.id;
     if (headerTitle) headerTitle.textContent = inc.event;
@@ -509,14 +507,6 @@ boot(({ store, render, permissions, incidentState, modal, toast }) => {
       player.setOverlays({ showZones: next });
       zoneBtn.classList.toggle('active', next);
       zoneBtn.setAttribute('aria-pressed', String(next));
-    });
-  }
-
-  // Incident switcher
-  if (switcherSelect) {
-    switcherSelect.addEventListener('change', () => {
-      activeIncidentId = switcherSelect.value;
-      renderPage();
     });
   }
 

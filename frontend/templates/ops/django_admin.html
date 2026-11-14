@@ -28,9 +28,9 @@
                 <li class="breadcrumb-item active" aria-current="page">Django Admin</li>
               </ol>
             </nav>
-            <h1 class="h2 fw-bold mb-1">Django Admin Integration Placeholder</h1>
+            <h1 class="h2 fw-bold mb-1">Django Admin</h1>
             <p class="text-secondary mb-0">
-              Dedicated Phase 2 superadmin interface (<span class="font-monospace">/ops/admin/</span>) wired cleanly from Ops navigation.
+              Superadmin interface (<span class="font-monospace">/ops/admin/</span>) wired from Ops navigation.
             </p>
           </div>
           <a href="platform.html" class="btn btn-outline-secondary">
@@ -40,12 +40,12 @@
 
         <div class="pc-card mb-4" style="border-left: 4px solid var(--pc-night-indigo);">
           <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
-            <span class="pc-pill pc-pill--neutral"><i class="bi bi-lock"></i> Phase 2 Django Runtime Required</span>
+            <span class="pc-pill pc-pill--neutral"><i class="bi bi-lock"></i> Django Runtime</span>
             <span class="small text-secondary font-monospace">FR-AD-01 · perceptra.ops.admin_site</span>
           </div>
-          <h2 class="h4 fw-bold mb-2">Why this page is a static placeholder in Phase 1</h2>
+          <h2 class="h4 fw-bold mb-2">Django admin opens here when the server is running.</h2>
           <p class="text-secondary mb-3">
-            Perceptra Phase 1 renders pure static HTML/CSS/ES modules with zero server-side ORM. In Phase 2 (Django 5 + PostgreSQL), this route mounts the hardened custom <code>AdminSite</code> protected by hardware passkey / TOTP 2FA and an IP allowlist.
+            This route mounts the custom <code>AdminSite</code> protected by hardware passkey / TOTP 2FA and an IP allowlist.
           </p>
           <div class="row g-3">
             <div class="col-md-4">
@@ -73,7 +73,6 @@
   </div>
 
   <div data-include="partials/app_bottom_nav.html"></div>
-  <div data-include="partials/dev_toolbar.html"></div>
 
   <script src="../../static/vendor/bootstrap/bootstrap.bundle.min.js"></script>
   <script type="module" src="../../static/js/pages/ops/django-admin.js"></script>

@@ -58,7 +58,7 @@
               </div>
               <div class="p-3 rounded-3 bg-light border pc-small pc-text-secondary">
                 <i class="bi bi-shield-check text-primary me-1" aria-hidden="true"></i>
-                All Phase 1 payments use simulated test checkout — no real card or wallet charge is made.
+                Plan changes take effect immediately across all branches.
               </div>
             </section>
           </div>
@@ -78,7 +78,7 @@
         <section class="mb-4" aria-labelledby="billing-plans-heading">
           <div class="mb-3">
             <h2 id="billing-plans-heading" class="h5 mb-0">Change Subscription Plan</h2>
-            <span class="pc-small pc-text-secondary">Instant upgrades via simulated PayFast/JazzCash/Easypaisa checkout; downgrades prompt camera selection if over quota</span>
+            <span class="pc-small pc-text-secondary">Instant upgrades via PayFast, JazzCash, or Easypaisa checkout; downgrades prompt camera selection if over quota</span>
           </div>
           <div class="row g-3" id="billing-plans-grid"></div>
         </section>
@@ -114,10 +114,10 @@
     </div>
   </div>
 
-  <!-- Simulated Checkout Modal Dialog -->
+  <!-- Checkout Modal Dialog -->
   <dialog id="checkout-dialog" class="pc-dialog" closedby="any" aria-labelledby="checkout-dialog-title">
     <div class="pc-dialog-header">
-      <h2 id="checkout-dialog-title" class="pc-section-title mb-0">Simulated Checkout</h2>
+      <h2 id="checkout-dialog-title" class="pc-section-title mb-0">Checkout</h2>
       <form method="dialog">
         <button type="submit" value="cancel" class="btn-pc-tint btn-sm" aria-label="Close checkout">
           <i class="bi bi-x-lg" aria-hidden="true"></i>
@@ -128,7 +128,7 @@
       <div class="pc-dialog-body">
         <div class="alert alert-info py-2 px-3 pc-small mb-3" role="note">
           <i class="bi bi-info-circle-fill me-1" aria-hidden="true"></i>
-          <strong>Simulated — no money is charged.</strong> Choose a Phase 1 payment method to test upgrading to <strong id="checkout-target-plan-label">Business</strong> (<span id="checkout-target-price-label">Rs 7,500 / month</span>).
+          <strong>Simulated — no money is charged.</strong> Choose a payment method to upgrade to <strong id="checkout-target-plan-label">Business</strong> (<span id="checkout-target-price-label">Rs 7,500 / month</span>).
         </div>
 
         <fieldset class="mb-3">
@@ -165,7 +165,7 @@
         <button type="button" id="btn-cancel-checkout" class="btn-pc-tint" autofocus>Cancel</button>
         <button type="submit" class="btn-pc">
           <i class="bi bi-shield-check" aria-hidden="true"></i>
-          <span>Confirm Simulated Payment</span>
+          <span>Confirm payment</span>
         </button>
       </div>
     </form>
@@ -228,7 +228,6 @@
   </dialog>
 
   <div data-include="partials/app_bottom_nav.html"></div>
-  <div data-include="partials/dev_toolbar.html"></div>
 
   <script src="../../static/vendor/bootstrap/bootstrap.bundle.min.js"></script>
   <script type="module" src="../../static/js/pages/settings/billing.js"></script>

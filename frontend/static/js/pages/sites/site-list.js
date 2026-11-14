@@ -26,16 +26,7 @@ export function initSiteList() {
     renderSitesList();
   });
 
-  // Manual heartbeat refresh button
-  const refreshBtn = document.getElementById('sites-refresh-heartbeat-btn');
-  if (refreshBtn) {
-    refreshBtn.addEventListener('click', () => {
-      advanceHeartbeats();
-      showToast({ level: 'info', title: 'Agent heartbeats refreshed from edge PCs.' });
-    });
-  }
-
-  // 15-second heartbeat update simulation (Master Prompt Section 8.3 #16)
+  // 15-second heartbeat update (Master Prompt Section 8.3 #16)
   if (heartbeatInterval) clearInterval(heartbeatInterval);
   heartbeatInterval = setInterval(() => {
     advanceHeartbeats();

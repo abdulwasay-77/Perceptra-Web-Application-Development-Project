@@ -313,7 +313,7 @@ boot(({ store, data, toast }) => {
           scenarioCopy.textContent =
             state.scenarioState === 'expired'
               ? data.UX_COPY.subscriptionExpired
-              : 'Select an active plan below using simulated PayFast/JazzCash/Easypaisa checkout to restore full quotas.';
+              : 'Select an active plan below using PayFast, JazzCash, or Easypaisa checkout to restore full quotas.';
         }
       } else {
         scenarioAlert.hidden = true;
@@ -340,7 +340,7 @@ boot(({ store, data, toast }) => {
       toast.showToast({
         level: 'success',
         title: `Switched to ${pendingTargetPlan.name} Plan`,
-        body: 'Simulated checkout approved — quotas updated immediately.'
+        body: 'Payment approved — quotas updated immediately.'
       });
     });
   }

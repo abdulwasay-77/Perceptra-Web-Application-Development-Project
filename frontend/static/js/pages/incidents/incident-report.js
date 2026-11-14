@@ -12,7 +12,6 @@ boot(({ store, render }) => {
   let activeIncidentId = params.get('id') || 'INC-0042';
 
   const backLink = document.getElementById('rpt-back-link');
-  const incidentSelect = document.getElementById('rpt-incident-select');
   const printBtn = document.getElementById('rpt-print-btn');
 
   const docSubtitle = document.getElementById('rpt-doc-subtitle');
@@ -45,7 +44,6 @@ boot(({ store, render }) => {
     if (!inc) return;
     activeIncidentId = inc.id;
 
-    if (incidentSelect) incidentSelect.value = inc.id;
     if (backLink) backLink.href = `incident_detail.html?id=${encodeURIComponent(inc.id)}`;
     if (docSubtitle) {
       docSubtitle.textContent = `Reference: RPT-2026-${inc.id} · Generated: 2026-12-04 21:44:00 PKT (Asia/Karachi)`;
@@ -169,13 +167,6 @@ boot(({ store, render }) => {
         timelineTbody.appendChild(tr);
       }
     }
-  }
-
-  if (incidentSelect) {
-    incidentSelect.addEventListener('change', () => {
-      activeIncidentId = incidentSelect.value;
-      renderReport();
-    });
   }
 
   if (printBtn) {

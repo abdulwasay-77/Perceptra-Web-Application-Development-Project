@@ -286,20 +286,7 @@ boot(({ store, data, render, permissions, incidentState, toast }) => {
     });
   }
 
-  // Load sample data button from New Org onboarding checklist
-  const loadDemoBtn = document.getElementById('dash-load-demo-data-btn');
-  if (loadDemoBtn) {
-    loadDemoBtn.addEventListener('click', () => {
-      store.setScenarioState('normal');
-      toast.showToast({
-        level: 'success',
-        title: 'Sample data loaded',
-        body: 'Restored Al-Noor Mobile & Electronics active workspace.'
-      });
-    });
-  }
-
-  // Refresh snapshots button + 30s simulated snapshot refresh
+  // Refresh snapshots button + 30s snapshot refresh
   const refreshBtn = document.getElementById('dash-refresh-cams-btn');
   const refreshLabel = document.getElementById('dash-refresh-cams-label');
   if (refreshBtn) {

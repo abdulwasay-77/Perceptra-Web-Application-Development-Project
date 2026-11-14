@@ -14,7 +14,7 @@ const HERO_PRESETS = {
     levelClass: 'badge text-bg-danger',
     camLabel: 'Saddar branch · Cash counter',
     ruleLabel: 'Rule R-ROB-2 · 21:42:07 PKT',
-    caption: 'LIVE DEMO · Cash counter · Pistol + hands-up detected'
+    caption: 'LIVE DETECTION · Cash counter · Pistol + hands-up detected'
   },
   entrance_weapon: {
     preset: 'entrance_weapon',
@@ -22,7 +22,7 @@ const HERO_PRESETS = {
     levelClass: 'badge text-bg-danger',
     camLabel: 'Saddar branch · Front entrance',
     ruleLabel: 'Rule R-WPN-1 · 19:04:51 PKT',
-    caption: 'LIVE DEMO · Front entrance · Firearm silhouette detected'
+    caption: 'LIVE DETECTION · Front entrance · Firearm silhouette detected'
   },
   webcam: {
     preset: 'webcam',

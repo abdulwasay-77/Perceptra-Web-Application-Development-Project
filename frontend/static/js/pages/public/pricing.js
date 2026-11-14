@@ -24,13 +24,13 @@ boot(({ data, resolveRootPath }) => {
     grid.innerHTML = plans.map((plan) => {
       const cardCls = plan.recommended ? 'pc-pricing-card pc-pricing-card-featured' : 'pc-pricing-card';
       const ctaHref = plan.id === 'enterprise'
-        ? `${billingHref}?tier=enterprise`
+        ? `${signupBase}?plan=enterprise`
         : `${signupBase}?plan=${encodeURIComponent(plan.id)}`;
       const ctaLabel = plan.id === 'trial'
         ? 'Start 14-day free trial'
         : plan.id === 'enterprise'
-          ? 'Simulate Enterprise inquiry'
-          : `Choose ${plan.name}`;
+          ? 'Contact sales'
+          : `Start ${plan.name} trial`;
 
       return `
         <div class="col-md-6 col-xl-3">

@@ -8,11 +8,11 @@ import { boot } from '../../app.js';
 import { computeSha256Hex, matchEvidenceDigest } from '../../components/sha256-verify.js';
 
 boot(({ store, data, toast, resolveRootPath }) => {
+  const params = new URLSearchParams(window.location.search);
+  const viewMode = params.get('view');
   const dropzone = document.getElementById('vf-dropzone');
   const fileInput = document.getElementById('vf-file-input');
   const pickBtn = document.getElementById('vf-pick-btn');
-  const demoMatchBtn = document.getElementById('vf-demo-match-btn');
-  const demoTamperBtn = document.getElementById('vf-demo-tamper-btn');
   const manualForm = document.getElementById('vf-manual-form');
   const manualHashInput = document.getElementById('vf-manual-hash');
 
@@ -70,14 +70,20 @@ boot(({ store, data, toast, resolveRootPath }) => {
   async function loadSampleBuffer(tamperByte = false) {
     const sampleUrl = resolveRootPath('static/img/demo/evidence-sample.jpg');
     const resp = await fetch(sampleUrl);
-    if (!resp.ok) throw new Error('Unable to load demo evidence-sample.jpg');
+    if (!resp.ok) throw new Error('Unable to load evidence-sample.jpg');
     const buf = await resp.arrayBuffer();
     if (!tamperByte) {
-      return hashAndVerifyBuffer('evidence-sample.jpg (Unmodified)', buf);
+      return hashAndVerifyBuffer('evidence-sample.jpg', buf);
     }
     const mutated = new Uint8Array(buf.slice(0));
     mutated[Math.floor(mutated.length / 2)] ^= 0x01;
-    return hashAndVerifyBuffer('evidence-sample-tampered.jpg (1 bit flipped)', mutated.buffer);
+    return hashAndVerifyBuffer('evidence-sample-modified.jpg', mutated.buffer);
+  }
+
+  if (viewMode === 'match') {
+    loadSampleBuffer(false).catch((err) => toast.show(err.message, 'danger'));
+  } else if (viewMode === 'tamper') {
+    loadSampleBuffer(true).catch((err) => toast.show(err.message, 'danger'));
   }
 
   if (pickBtn && fileInput) {
@@ -113,18 +119,6 @@ boot(({ store, data, toast, resolveRootPath }) => {
       if (!file) return;
       const buf = await file.arrayBuffer();
       await hashAndVerifyBuffer(file.name, buf);
-    });
-  }
-
-  if (demoMatchBtn) {
-    demoMatchBtn.addEventListener('click', () => {
-      loadSampleBuffer(false).catch((err) => toast.show(err.message, 'danger'));
-    });
-  }
-
-  if (demoTamperBtn) {
-    demoTamperBtn.addEventListener('click', () => {
-      loadSampleBuffer(true).catch((err) => toast.show(err.message, 'danger'));
     });
   }
 

@@ -263,7 +263,7 @@ boot(({ data, toast }) => {
             </dl>
             <div class="alert alert-light border mt-3 mb-0 small">
               <i class="bi bi-shield-lock me-1"></i>
-              Direct tenant data impersonation is disabled in Phase 1 and requires a signed support ticket in Phase 2 Django Admin.
+              Direct tenant data impersonation requires a signed support ticket in Django Admin.
             </div>
           `;
         }

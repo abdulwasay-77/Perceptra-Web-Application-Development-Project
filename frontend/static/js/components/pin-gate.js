@@ -22,7 +22,7 @@ export function initPinGate({
   errorEl,
   attemptsBadgeEl,
   maxAttempts = 5,
-  validPins = ['4826', '482910'],
+  validPins = ['4826'],
   onUnlock,
   onLockout
 }) {
@@ -64,7 +64,7 @@ export function initPinGate({
 
       const entered = String(inputEl ? inputEl.value : '').trim();
       if (!/^\d{4,6}$/.test(entered)) {
-        setError('Enter the 4-to-6 digit PIN shared separately (demo PIN: 4826).');
+        setError('Enter the 4-to-6 digit PIN shared separately.');
         if (inputEl) inputEl.focus();
         return;
       }

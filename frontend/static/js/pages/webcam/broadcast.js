@@ -91,11 +91,6 @@ boot(({ store, toast }) => {
     if (limitBanner) limitBanner.hidden = mode !== 'limit';
     if (hiddenBanner) hiddenBanner.hidden = mode !== 'hidden';
 
-    document.querySelectorAll('[data-sim-webcam]').forEach((btn) => {
-      const active = btn.getAttribute('data-sim-webcam') === mode;
-      btn.className = active ? 'btn-pc py-1 px-3 pc-small' : 'btn-pc-tint py-1 px-3 pc-small';
-    });
-
     if (mode === 'sending') {
       if (statusBadge) statusBadge.className = 'pc-badge pc-device-online';
       if (pulsingDot) pulsingDot.hidden = false;
@@ -206,15 +201,9 @@ boot(({ store, toast }) => {
   const resumeBtn = document.getElementById('wb-resume-hidden-btn');
   if (resumeBtn) resumeBtn.addEventListener('click', startBroadcast);
 
-  document.querySelectorAll('[data-sim-webcam]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      applyStateMode(btn.getAttribute('data-sim-webcam') || 'sending');
-    });
-  });
-
   // Initial state from URL or store
   const params = new URLSearchParams(window.location.search);
-  const urlState = params.get('state');
+  const urlState = params.get('view');
   if (urlState && ['sending', 'https', 'denied', 'limit', 'hidden', 'stopped'].includes(urlState)) {
     applyStateMode(urlState);
   } else if (store.getState().scenarioState === 'limit_reached') {
