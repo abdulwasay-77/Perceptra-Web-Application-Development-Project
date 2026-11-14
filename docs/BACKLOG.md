@@ -77,7 +77,7 @@ This document tracks all **31 tasks (`F-00` to `F-30`)** across **10 milestones 
 |---|---|---|---|---|
 | **F-24** | Done | M | `phase-1`, `page`, `ops` | Ops layout + `templates/ops/platform.html` (organisations, active agents, cameras online, alerts/hour Chart.js, failed jobs & notifications) + `templates/ops/ai_usage.html` (calls, tokens, PKR/USD cost per org & month, Gemini/Groq split) + Django admin placeholder card. (Spec FR-AD-01, FR-AD-05..06) |
 | **F-25** | Done | L | `phase-1`, `page`, `ops` | `templates/ops/model_lab.html` (Pose/Weapon/Action tabs, versions table, upload modal computing real SHA-256, model card viewer, Activate/Rollback confirmations, shadow comparison 97.9% agreement, −6/+2 alert delta, confusion matrix, F1 bars, disagreements list with Label links, per-camera shadow picker) + `templates/ops/labelling.html` (clip player, keyboard shortcuts `1`–`6`, consent badge, Export ZIP). (Spec 12.5 Fig. 25, FR-ML-01..10) |
-| **F-26** | Pending | M | `phase-1`, `emails`, `page` | `templates/emails/{alert,clip_ready,verify_email,invite,daily_digest}.{html,txt}` (table-based inline-styled HTML emails + plain text) + `templates/errors/404.html` & `500.html`. (Spec 12.5 Fig. 26, 12.7) |
+| **F-26** | Done | M | `phase-1`, `emails`, `page` | `templates/emails/{alert,clip_ready,verify_email,invite,daily_digest}.{html,txt}` (table-based inline-styled HTML emails + plain text) + `templates/errors/404.html` & `500.html`. (Spec 12.5 Fig. 26, 12.7) |
 
 ## Milestone M9: Quality Assurance & Handover
 
