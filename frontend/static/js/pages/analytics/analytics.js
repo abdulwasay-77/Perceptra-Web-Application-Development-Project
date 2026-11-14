@@ -52,7 +52,7 @@ const REASON_LABELS = {
 
 const WEEKDAY_NAMES = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
-boot(({ store, toast, permissions }) => {
+boot(({ store, urls, toast, permissions }) => {
   const mainEl = document.getElementById('main-content');
   const scopeBadge = document.getElementById('analytics-scope-badge');
   const periodBtns = Array.from(document.querySelectorAll('.pc-period-btn'));
@@ -270,6 +270,10 @@ boot(({ store, toast, permissions }) => {
 
     if (customDatesPanel) {
       customDatesPanel.hidden = periodKey !== 'custom';
+    }
+    if (!opts.skipUrlSync) {
+      const periodParam = periodKey === 'custom' ? 'custom' : `${periodKey}d`;
+      urls.syncUrlState({ period: periodParam });
     }
     if (!opts.skipRender) {
       renderAnalytics();
@@ -928,11 +932,17 @@ boot(({ store, toast, permissions }) => {
     });
   }
 
-  // Check URL ?q= parameter
-  const initialQ = new URLSearchParams(window.location.search).get('q');
-  if (initialQ && nlInput) {
-    nlInput.value = initialQ;
-    parseNlQuery(initialQ);
+  // Check URL ?period= and ?q= parameters
+  const params = urls.currentParams();
+  if (params.period) {
+    const rawPeriod = String(params.period).replace(/d$/i, '');
+    if (['7', '30', '90', 'custom'].includes(rawPeriod)) {
+      setPeriod(rawPeriod, { skipRender: true, skipUrlSync: true });
+    }
+  }
+  if (params.q && nlInput) {
+    nlInput.value = params.q;
+    parseNlQuery(params.q);
   }
 
   bindChartDataToggles(document);

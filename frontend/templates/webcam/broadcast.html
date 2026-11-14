@@ -29,9 +29,9 @@
         <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3">
           <div>
             <nav aria-label="Breadcrumb" class="pc-small mb-1">
-              <a href="../monitoring/camera_wall.html" class="text-decoration-none pc-text-secondary">Cameras</a>
+              <a data-url="monitoring:wall" href="#" class="text-decoration-none pc-text-secondary">Cameras</a>
               <span class="mx-1 pc-text-muted">/</span>
-              <a href="../sites/camera_detail.html?id=cam-5" class="text-decoration-none pc-text-secondary">Counter webcam</a>
+              <a id="wb-breadcrumb-cam-link" data-url="sites:camera_detail" data-url-id="cam-5" href="#" class="text-decoration-none pc-text-secondary">Counter webcam</a>
               <span class="mx-1 pc-text-muted">/</span>
               <span class="fw-semibold text-dark">Browser Broadcast</span>
             </nav>
@@ -99,7 +99,7 @@
               <span class="pc-small pc-text-secondary">Business allows 2 browser webcams across your branches.</span>
             </div>
           </div>
-          <a href="../settings/billing.html" class="btn-pc">Upgrade plan</a>
+          <a data-url="settings:billing" href="#" class="btn-pc">Upgrade plan</a>
         </section>
 
         <!-- 4. Hidden Tab Auto-Stop Banner -->
@@ -232,7 +232,7 @@
                   Stops all media tracks immediately on <strong>Stop</strong> or when the tab is hidden for more than 5 minutes.
                 </li>
               </ul>
-              <a href="../sites/camera_detail.html?id=cam-5" class="btn-pc-tint w-100 justify-content-center">
+              <a data-url="sites:camera_detail" data-url-id="cam-5" href="#" class="btn-pc-tint w-100 justify-content-center">
                 <i class="bi bi-sliders" aria-hidden="true"></i>
                 <span>Configure Zones &amp; Detectors</span>
               </a>

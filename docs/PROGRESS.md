@@ -105,3 +105,25 @@
   - `python tools/check_copy.py` passed (`OK: Zero forbidden prototype copy strings found in frontend templates and JS.`).
   - Verified in headless Chrome (`scratch/verify_r3.py`): Bilal login reaches `/templates/monitoring/dashboard.html` and displays the flash toast (`Welcome back, Bilal.`); `.pc-threat-critical` renders `#FEE4E2` background and `#B42318` ink; visiting 10 pages with fast timers produces **exactly 1 `INC-0043`**; public and bare pages show **0 toasts**; captured `1280px` and `360px` screenshots in `scratch/screenshots_r3/` with **0 console errors**.
 - **Decisions Recorded:** None required in R3.
+
+### Milestone R4 — Session, Routing and Guards (`NAV-01`, `NAV-02`, `NAV-03`, `NAV-05`, `NAV-08`, `NAV-09`, `NAV-10`, `SPEC-02`)
+- **Branch:** `feat/R4-session-routing`
+- **Audit IDs Closed:** `NAV-01`, `NAV-02`, `NAV-03`, `NAV-05`, `NAV-08`, `NAV-09`, `NAV-10`, `SPEC-02`
+- **Changes Made:**
+  1. Split `MEMBERS` into `USERS` (`usr-hina`, `usr-ali`, `usr-bilal`, `usr-sana`, `usr-usman`), `ORGANISATIONS` (`org-alnoor` and `org-alnoor-wh`), and `MEMBERSHIPS` in `frontend/static/js/mock/data.js` and `frontend/static/js/core/store.js` so identity (`name`, `email`, `initials`, `twoFactorEnabled`, `isStaff`) comes strictly from the user while workspace role comes from the active organisation's membership (`NAV-02`).
+  2. Implemented `frontend/static/js/core/session.js` with `DEMO_PASSWORD = 'Perceptra#2026'`, `DEMO_2FA_CODE = '482910'`, `getSession()`, `setSession()`, `login()`, `verifyTwoFactor()`, `switchOrganisation()`, `logout()`, `currentUser()`, `currentMembership()`, `currentRole()`, `homeRoute()`, `requireSession({ staff })`, and 5-attempt lockout tracking (`NAV-01`, `SPEC-02`).
+  3. Split `frontend/static/js/pages/accounts.js` into `frontend/static/js/pages/accounts/{_shared,login,signup,verify-email,password-reset,accept-invite,lockout}.js` and updated all 9 `frontend/templates/accounts/*.html` pages (`Section 4.1`).
+  4. Added layout guards (`session.requireSession({ staff: false })` on `app`/`print`, `session.requireSession({ staff: true })` on `ops`), 403 access-denied rendering (`permissions.renderAccessDenied`), and in-shell not-found rendering (`render.renderNotFound`, `.pc-not-found`) (`NAV-01`, `NAV-10`).
+  5. Implemented `frontend/static/js/core/urls.js` with 42 named routes (`ROUTES`), `url()`, `go()`, `currentParams()`, `syncUrlState()` (`history.replaceState`), `resolveNextUrl()`, and `resolveDataUrls()`, and migrated all templates and partials to `data-url="<route>"` (`NAV-03`, `NAV-05`, `NAV-08`, `NAV-09`).
+  6. Updated `incident-detail.js`, `incident-report.js`, `camera-detail.js`, `live-view.js`, `webcam/broadcast.js`, and `site-detail.js` to require `id`, remove default ID fallbacks, show `.pc-not-found` inside `#main-content` when `id` is missing/unknown or non-webcam on `webcam/broadcast.html`, and synchronize tabs/filters/periods (`incident-list.js`, `analytics.js`, `settings/audit.js`, `ops/model-lab.js`) with URL query/hash state (`NAV-03`, `NAV-09`, `NAV-10`).
+  7. Updated the topbar avatar menu (`Profile`, `Notifications`, `Switch organisation` submenu, `Log out`), removed `"Tenant dashboard"` from `ops_sidebar.html`, and updated public landing, pricing, and footer CTAs (`NAV-05`, `NAV-08`).
+- **Checks & Verification:**
+  - `python tools/check_links.py` passed (`OK: Checked 57 HTML files — all relative targets exist.`).
+  - `python tools/check_css_classes.py --undefined-only` passed (`OK: All 208 custom CSS classes used in HTML/JS are defined in frontend/static/css/*.css.`).
+  - `python tools/check_copy.py` passed (`OK: Zero forbidden prototype copy strings found in frontend templates and JS.`).
+  - Verified in headless Chrome (`scratch/verify_r4.py`) at `1280px` and `360px` (`scratch/screenshots_r4/`):
+    - Logged-out visit to `monitoring/dashboard.html` redirects to `accounts/login.html?next=...` and returns to `monitoring/dashboard.html` after login.
+    - Generic login error reads `"Email or password is incorrect."` (`SPEC-02`), and 5 failed attempts redirect to `accounts/lockout.html`.
+    - **J11 (Platform admin):** Usman (`usman@perceptra.example`) logs in with 2FA (`482910`), lands on `ops/platform.html` with ops chrome only, switches Model Lab tabs (`?kind=weapon`), labels clips with keyboard `'2'`, visits Django admin placeholder, and logs out to `accounts/login.html` with flash toast.
+    - **J12 (Sessions, errors, and switching):** `incident_detail.html?id=INC-9999` renders `.pc-not-found` inside the app shell; `errors/404.html` links to `public:landing` when logged out and `monitoring:dashboard` when logged in; from `camera_detail.html?id=cam-1`, `Open live view` opens `cam-1` and `webcam/broadcast.html?id=cam-1` shows `.pc-not-found`, while `cam-5` `Broadcast` opens `Counter webcam`; Hina switches to *Al-Noor Distribution Warehouse* (`Manager` role, identity preserved as *Hina Khan*, Billing hidden) and switches back; phone More sheet `Log out` at `360px` clears session and redirects to `login.html`.
+- **Decisions Recorded:** `D-07` (`USERS` and `MEMBERSHIPS` split) added to `docs/DECISIONS.md`.

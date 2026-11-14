@@ -3,6 +3,8 @@
  * Zero innerHTML for user/mock strings: uses <template> cloning and textContent.
  */
 
+import { url } from './urls.js';
+
 const THREAT_META = {
   critical: { glyph: '⬣', label: 'Critical', cls: 'pc-threat-critical' },
   high: { glyph: '▲', label: 'High', cls: 'pc-threat-high' },
@@ -113,9 +115,6 @@ export function createStatusBadge(status, actor) {
   if (key === 'acknowledged' && actor) {
     const firstName = String(actor).split(' ')[0];
     text.textContent = `Acknowledged by ${firstName}`;
-  } else if (key === 'investigating' && actor && actor !== 'Unassigned') {
-    const firstName = String(actor).split(' ')[0];
-    text.textContent = `Investigating · ${firstName}`;
   } else {
     text.textContent = meta.label;
   }
@@ -166,3 +165,53 @@ export function createDeviceBadge(status, nightSurface = false, customLabel = ''
   badge.append(glyph, ' ', text);
   return badge;
 }
+
+/**
+ * Render an in-shell Not-Found state card (.pc-not-found) when an object ID is missing or unknown.
+ * @param {HTMLElement|null} [targetEl]
+ * @param {{ title?: string, message?: string, backRoute?: string, backParams?: object, backLabel?: string }} [opts={}]
+ */
+export function renderNotFound(
+  targetEl = document.getElementById('main-content') || document.querySelector('main'),
+  {
+    title = "We couldn't find that item.",
+    message = 'It may have been removed or belongs to another organisation.',
+    backRoute = 'monitoring:dashboard',
+    backParams = {},
+    backLabel = 'Back to dashboard'
+  } = {}
+) {
+  if (!targetEl) return;
+
+  const card = document.createElement('section');
+  card.className = 'pc-card pc-not-found';
+  card.setAttribute('aria-labelledby', 'pc-not-found-title');
+
+  const iconWrap = document.createElement('div');
+  iconWrap.className = 'pc-empty-icon mx-auto mb-3';
+  iconWrap.setAttribute('aria-hidden', 'true');
+  const icon = document.createElement('i');
+  icon.className = 'bi bi-search';
+  iconWrap.appendChild(icon);
+
+  const h1 = document.createElement('h1');
+  h1.id = 'pc-not-found-title';
+  h1.className = 'pc-page-title mb-2';
+  h1.textContent = title;
+
+  const p = document.createElement('p');
+  p.className = 'pc-text-secondary mb-4 mx-auto';
+  p.textContent = message;
+
+  const btnWrap = document.createElement('div');
+  btnWrap.className = 'd-flex justify-content-center';
+  const backLink = document.createElement('a');
+  backLink.className = 'btn-pc';
+  backLink.href = url(backRoute, backParams);
+  backLink.textContent = backLabel;
+  btnWrap.appendChild(backLink);
+
+  card.append(iconWrap, h1, p, btnWrap);
+  targetEl.replaceChildren(card);
+}
+

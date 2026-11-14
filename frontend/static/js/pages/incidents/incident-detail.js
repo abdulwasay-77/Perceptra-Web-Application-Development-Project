@@ -15,9 +15,20 @@ import { boot } from '../../app.js';
 import { drawSceneToCanvas } from '../../components/scene.js';
 import { ClipPlayer } from '../../components/clip-player.js';
 
-boot(({ store, render, permissions, incidentState, modal, toast }) => {
-  const params = new URLSearchParams(window.location.search);
-  let activeIncidentId = params.get('id') || 'INC-0042';
+boot(({ store, urls, render, permissions, incidentState, modal, toast }) => {
+  const params = urls.currentParams();
+  const activeIncidentId = params.id;
+  const initialIncident = activeIncidentId ? store.getIncidentById(activeIncidentId) : null;
+
+  if (!initialIncident) {
+    render.renderNotFound(document.getElementById('main-content'), {
+      title: "We couldn't find that incident.",
+      message: 'The incident ID is missing or does not belong to your organisation.',
+      backRoute: 'incidents:list',
+      backLabel: 'Back to incidents'
+    });
+    return;
+  }
 
   // Header elements
   const breadcrumbNum = document.getElementById('id-breadcrumb-number');
@@ -103,11 +114,7 @@ boot(({ store, render, permissions, incidentState, modal, toast }) => {
   });
 
   function getActiveIncident() {
-    const state = store.getState();
-    return (
-      state.incidents.find((i) => i.id === activeIncidentId) ||
-      state.incidents[0]
-    );
+    return store.getIncidentById(activeIncidentId);
   }
 
   function renderSnapshots(inc, camZones) {

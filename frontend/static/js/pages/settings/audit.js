@@ -6,7 +6,7 @@
 import { boot } from '../../app.js';
 import { syncSettingsSubnav } from './_common.js';
 
-boot(({ store, format, toast }) => {
+boot(({ store, urls, format, toast }) => {
   const mainEl = document.getElementById('main-content');
   const actorSelect = document.getElementById('audit-filter-actor');
   const actionSelect = document.getElementById('audit-filter-action');
@@ -212,10 +212,26 @@ boot(({ store, format, toast }) => {
     });
   }
 
+  function syncAuditUrl() {
+    urls.syncUrlState({
+      actor: actorSelect?.value && actorSelect.value !== 'all' ? actorSelect.value : null,
+      action: actionSelect?.value && actionSelect.value !== 'all' ? actionSelect.value : null,
+      from: dateFrom?.value || null,
+      to: dateTo?.value || null,
+      q: (keywordInput?.value || '').trim() || null
+    });
+  }
+
   [actorSelect, actionSelect, dateFrom, dateTo].forEach((el) => {
-    el?.addEventListener('change', renderTable);
+    el?.addEventListener('change', () => {
+      syncAuditUrl();
+      renderTable();
+    });
   });
-  keywordInput?.addEventListener('input', renderTable);
+  keywordInput?.addEventListener('input', () => {
+    syncAuditUrl();
+    renderTable();
+  });
 
   resetBtn?.addEventListener('click', () => {
     if (actorSelect) actorSelect.value = 'all';
@@ -223,6 +239,7 @@ boot(({ store, format, toast }) => {
     if (dateFrom) dateFrom.value = '';
     if (dateTo) dateTo.value = '';
     if (keywordInput) keywordInput.value = '';
+    syncAuditUrl();
     renderTable();
   });
 
@@ -237,6 +254,15 @@ boot(({ store, format, toast }) => {
 
   exportBtn?.addEventListener('click', exportAuditCsv);
 
-  refreshAudit();
+  const initialParams = urls.currentParams();
+  if (initialParams.from && dateFrom) dateFrom.value = initialParams.from;
+  if (initialParams.to && dateTo) dateTo.value = initialParams.to;
+  if (initialParams.q && keywordInput) keywordInput.value = initialParams.q;
+
+  refreshAudit().then(() => {
+    if (initialParams.actor && actorSelect) actorSelect.value = initialParams.actor;
+    if (initialParams.action && actionSelect) actionSelect.value = initialParams.action;
+    renderTable();
+  });
   store.subscribe(refreshAudit);
 });

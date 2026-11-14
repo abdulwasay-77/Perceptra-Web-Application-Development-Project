@@ -8,6 +8,8 @@
  */
 
 import { loadIncludes, resolveRootPath, highlightActiveNav } from './core/include.js';
+import * as urls from './core/urls.js';
+import * as session from './core/session.js';
 import * as store from './core/store.js';
 import * as data from './mock/data.js';
 import * as render from './core/render.js';
@@ -54,7 +56,7 @@ function syncAlertBar() {
       metaEl.textContent = `${recentlyAckedIncident.id} · ${recentlyAckedIncident.camera} · ${recentlyAckedIncident.site}`;
     }
     if (openLink) {
-      openLink.href = resolveRootPath(`templates/incidents/incident_detail.html?id=${recentlyAckedIncident.id}`);
+      openLink.href = urls.url('incidents:detail', { id: recentlyAckedIncident.id });
       openLink.textContent = 'Open the clip';
     }
     if (ackBtn) {
@@ -86,7 +88,7 @@ function syncAlertBar() {
     metaEl.textContent = `${activeAlert.id} · ${activeAlert.site} · Escalates in ${format.formatCountdown(escalationRemainingSec)}`;
   }
   if (openLink) {
-    openLink.href = resolveRootPath(`templates/incidents/incident_detail.html?id=${activeAlert.id}`);
+    openLink.href = urls.url('incidents:detail', { id: activeAlert.id });
     openLink.textContent = 'Open';
   }
   if (ackBtn) {
@@ -150,6 +152,51 @@ export function syncChromeUI() {
   document.querySelectorAll('[data-user-role-label]').forEach((el) => {
     el.textContent = member.roleLabel;
   });
+  document.querySelectorAll('[data-field="org.name"]').forEach((el) => {
+    el.textContent = state.organisation?.name || 'Al-Noor Mobile & Electronics';
+  });
+
+  // 1b. Organisation Switcher Submenu in Avatar Dropdown (NAV-05)
+  document.querySelectorAll('[data-org-switcher-list]').forEach((listEl) => {
+    listEl.replaceChildren();
+    const memberships = store.getMembershipsForUser(state.currentUserId);
+    memberships.forEach((m) => {
+      const org = m.organisation;
+      if (!org) return;
+      const isActive = org.id === state.currentOrgId;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'pc-dropdown-item w-100 border-0 bg-transparent text-start d-flex align-items-center justify-content-between gap-2';
+      if (isActive) {
+        btn.setAttribute('aria-current', 'true');
+      }
+
+      const left = document.createElement('span');
+      left.className = 'text-truncate';
+      const nameSpan = document.createElement('span');
+      nameSpan.className = isActive ? 'd-block fw-semibold pc-small text-truncate' : 'd-block pc-small text-truncate';
+      nameSpan.textContent = org.name;
+      const roleSpan = document.createElement('span');
+      roleSpan.className = 'd-block pc-small pc-text-muted';
+      roleSpan.textContent = m.roleLabel || data.ROLES?.[m.role]?.label || m.role;
+      left.append(nameSpan, roleSpan);
+
+      const right = document.createElement('i');
+      right.className = isActive ? 'bi bi-check2 text-primary fw-bold' : 'bi bi-arrow-left-right pc-small pc-text-muted';
+      right.setAttribute('aria-hidden', 'true');
+
+      btn.append(left, right);
+      btn.addEventListener('click', () => {
+        if (isActive) return;
+        const res = session.switchOrganisation(org.id);
+        if (res.ok) {
+          flash('success', `Switched to ${org.name}.`);
+          urls.go('monitoring:dashboard');
+        }
+      });
+      listEl.appendChild(btn);
+    });
+  });
 
   // 2. Open Incidents Badge Count
   const openCount = store.getOpenIncidentsCount();
@@ -160,16 +207,89 @@ export function syncChromeUI() {
 
   // 3. Selected Branch Site Label & Armed State
   const activeSite =
-    state.sites.find((s) => s.id === state.selectedSiteId) || state.sites[0];
+    state.sites.find((s) => s.id === state.selectedSiteId) || state.sites[0] || null;
   const siteLabel =
-    state.selectedSiteId === 'all' ? 'All sites (2)' : activeSite?.name || 'Saddar branch';
+    state.sites.length === 0
+      ? 'No sites'
+      : state.selectedSiteId === 'all'
+        ? `All sites (${state.sites.length})`
+        : activeSite?.name || state.sites[0]?.name || 'Saddar branch';
 
   document.querySelectorAll('[data-current-site-label]').forEach((el) => {
     el.textContent = siteLabel;
   });
 
+  // Render branch switcher items dynamically when [data-branch-switcher-list] exists
+  document.querySelectorAll('[data-branch-switcher-list]').forEach((listEl) => {
+    listEl.replaceChildren();
+    if (state.sites.length === 0) {
+      const emptyLi = document.createElement('li');
+      emptyLi.className = 'px-3 py-2 pc-small text-white-50';
+      emptyLi.textContent = 'No sites configured yet';
+      listEl.appendChild(emptyLi);
+      return;
+    }
+    state.sites.forEach((site) => {
+      const li = document.createElement('li');
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'dropdown-item d-flex align-items-center justify-content-between py-2';
+      const labelSpan = document.createElement('span');
+      labelSpan.textContent = site.name;
+      const badgeSpan = document.createElement('span');
+      const isOnline = site.agentStatus === 'online';
+      badgeSpan.className = isOnline
+        ? 'pc-badge pc-device-online on-night'
+        : 'pc-badge pc-device-offline on-night';
+      badgeSpan.textContent = `${isOnline ? '●' : '○'} ${site.camerasOnline}/${site.camerasTotal}`;
+      btn.append(labelSpan, badgeSpan);
+      btn.addEventListener('click', () => {
+        store.setSelectedSite(site.id);
+        toast.showToast({
+          level: 'info',
+          title: 'Switched branch view',
+          body: `Showing data for ${site.name}.`
+        });
+      });
+      li.appendChild(btn);
+      listEl.appendChild(li);
+    });
+    if (state.sites.length > 1) {
+      const dividerLi = document.createElement('li');
+      const hr = document.createElement('hr');
+      hr.className = 'dropdown-divider border-secondary';
+      dividerLi.appendChild(hr);
+      listEl.appendChild(dividerLi);
+
+      const allLi = document.createElement('li');
+      const allBtn = document.createElement('button');
+      allBtn.type = 'button';
+      allBtn.className = 'dropdown-item d-flex align-items-center justify-content-between py-2';
+      const allLabel = document.createElement('span');
+      allLabel.textContent = `All sites (${state.sites.length} branches)`;
+      const allBadge = document.createElement('span');
+      allBadge.className = 'badge bg-secondary';
+      allBadge.textContent = 'Overview';
+      allBtn.append(allLabel, allBadge);
+      allBtn.addEventListener('click', () => {
+        store.setSelectedSite('all');
+        toast.showToast({
+          level: 'info',
+          title: 'Switched branch view',
+          body: 'Showing data for All sites.'
+        });
+      });
+      allLi.appendChild(allBtn);
+      listEl.appendChild(allLi);
+    }
+  });
+
   const isArmed = Boolean(activeSite?.armed);
-  const armedText = isArmed ? `Armed until ${activeSite.armedUntil || '10:30'}` : 'Disarmed';
+  const armedText = !activeSite
+    ? 'No sites'
+    : isArmed
+      ? `Armed until ${activeSite.armedUntil || '10:30'}`
+      : 'Disarmed';
 
   document.querySelectorAll('[data-armed-toggle], [data-armed-readonly]').forEach((el) => {
     el.classList.toggle('is-disarmed', !isArmed);
@@ -230,12 +350,13 @@ export function syncChromeUI() {
   });
 
   // 6. Apply RBAC Permissions & Update Alert Bar
-  permissions.applyPermissions(document, state.role);
+  const pageAllowed = permissions.applyPermissions(document, state.role);
   syncAlertBar();
+  return pageAllowed;
 }
 
 function bindChromeInteractions() {
-  // Branch switcher items
+  // Static Branch switcher items fallback
   document.querySelectorAll('[data-site-select]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const siteId = btn.getAttribute('data-site-select');
@@ -245,6 +366,15 @@ function bindChromeInteractions() {
         title: 'Switched branch view',
         body: `Showing data for ${siteId === 'all' ? 'All sites' : siteId === 'site-tariq' ? 'Tariq Road kiosk' : 'Saddar branch'}.`
       });
+    });
+  });
+
+  // Log out actions across topbar, mobile More sheet, and ops sidebar (NAV-05)
+  document.querySelectorAll('[data-action="logout"]').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      session.logout();
+      urls.go('accounts:login');
     });
   });
 
@@ -283,10 +413,7 @@ function bindChromeInteractions() {
       e.preventDefault();
       const input = searchForm.querySelector('input[name="q"]');
       const query = (input?.value || '').trim();
-      const targetUrl = resolveRootPath(
-        `templates/incidents/incident_list.html${query ? `?q=${encodeURIComponent(query)}` : ''}`
-      );
-      window.location.href = targetUrl;
+      urls.go('incidents:list', query ? { q: query } : {});
     });
   }
 
@@ -311,7 +438,7 @@ function bindChromeInteractions() {
         level: 'success',
         title: `${targetAlert.id} Acknowledged`,
         body: data.UX_COPY.acknowledgeDone,
-        linkHref: resolveRootPath(`templates/incidents/incident_detail.html?id=${targetAlert.id}`),
+        linkHref: urls.url('incidents:detail', { id: targetAlert.id }),
         linkText: 'Open incident clip →'
       });
     });
@@ -325,7 +452,7 @@ function bindRealtimeGlobalListeners() {
     escalationRemainingSec = store.getState().fastTimers ? 10 : 180;
     syncChromeUI();
 
-    const detailUrl = resolveRootPath(`templates/incidents/incident_detail.html?id=${inc.id}`);
+    const detailUrl = urls.url('incidents:detail', { id: inc.id });
     toast.showToast({
       level: inc.level,
       title: `${inc.event} · ${inc.camera}`,
@@ -360,10 +487,25 @@ function bindRealtimeGlobalListeners() {
       level: 'success',
       title: `Evidence clip ready (${ev.incidentId})`,
       body: `${ev.durationSec}s MP4 · SHA-256 ${ev.sha256Short}`,
-      linkHref: resolveRootPath(`templates/incidents/incident_detail.html?id=${ev.incidentId}`),
+      linkHref: urls.url('incidents:detail', { id: ev.incidentId }),
       linkText: 'Watch clip →'
     });
   });
+}
+
+function syncPublicAuthNav() {
+  const sess = session.getSession();
+  if (!sess) return;
+  const authActions = document.querySelector('[data-public-auth-actions]');
+  if (!authActions) return;
+  const user = session.currentUser();
+  const targetRoute = session.homeRoute(user);
+  authActions.replaceChildren();
+  const btn = document.createElement('a');
+  btn.className = 'btn-pc';
+  btn.href = urls.url(targetRoute);
+  btn.textContent = 'Open dashboard';
+  authActions.appendChild(btn);
 }
 
 /**
@@ -371,15 +513,35 @@ function bindRealtimeGlobalListeners() {
  * @param {(ctx: object) => void|Promise<void>} [pageCallback]
  */
 export async function boot(pageCallback) {
+  const layout = document.body?.dataset?.layout || 'app';
+
+  // Enforce session & staff/member layout guards before loading page content (Section 5.1)
+  if (layout === 'app' || layout === 'print') {
+    const guard = session.requireSession({ staff: false });
+    if (!guard.allowed) return;
+  } else if (layout === 'ops') {
+    const guard = session.requireSession({ staff: true });
+    if (!guard.allowed) return;
+  } else {
+    // Public / bare pages: if a session exists, ensure store reflects it
+    const active = session.getSession();
+    if (active) {
+      store.setActiveSession({ userId: active.userId, orgId: active.orgId });
+    }
+  }
+
   await loadIncludes();
   highlightActiveNav();
   modal.bindModalTriggers(document);
 
-  const layout = document.body?.dataset?.layout || 'app';
-  bindChromeInteractions();
-  syncChromeUI();
+  if (layout === 'public') {
+    syncPublicAuthNav();
+  }
 
-  if (layout === 'app') {
+  bindChromeInteractions();
+  const pageAllowed = syncChromeUI();
+
+  if (layout === 'app' && pageAllowed !== false) {
     bindRealtimeGlobalListeners();
     startEscalationCountdown();
     realtime.startDefaultRealtimeStream();
@@ -391,10 +553,12 @@ export async function boot(pageCallback) {
     syncChromeUI();
   });
 
-  if (typeof pageCallback === 'function') {
+  if (pageAllowed !== false && typeof pageCallback === 'function') {
     await pageCallback({
       store,
       data,
+      session,
+      urls,
       realtime,
       render,
       format,

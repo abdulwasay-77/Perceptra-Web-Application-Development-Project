@@ -7,9 +7,20 @@
 import { boot } from '../../app.js';
 import { drawSceneToCanvas } from '../../components/scene.js';
 
-boot(({ store, render }) => {
-  const params = new URLSearchParams(window.location.search);
-  let activeIncidentId = params.get('id') || 'INC-0042';
+boot(({ store, urls, render }) => {
+  const params = urls.currentParams();
+  let activeIncidentId = params.id;
+  const initialInc = activeIncidentId ? store.getIncidentById(activeIncidentId) : null;
+
+  if (!initialInc) {
+    render.renderNotFound(document.getElementById('main-content'), {
+      title: "We couldn't find that incident.",
+      message: 'The incident ID is missing or does not belong to your organisation.',
+      backRoute: 'incidents:list',
+      backLabel: 'Back to incidents'
+    });
+    return;
+  }
 
   const backLink = document.getElementById('rpt-back-link');
   const printBtn = document.getElementById('rpt-print-btn');
@@ -38,13 +49,11 @@ boot(({ store, render }) => {
 
   function renderReport() {
     const state = store.getState();
-    const inc =
-      state.incidents.find((i) => i.id === activeIncidentId) ||
-      state.incidents[0];
+    const inc = store.getIncidentById(activeIncidentId);
     if (!inc) return;
     activeIncidentId = inc.id;
 
-    if (backLink) backLink.href = `incident_detail.html?id=${encodeURIComponent(inc.id)}`;
+    if (backLink) backLink.href = urls.url('incidents:detail', { id: inc.id });
     if (docSubtitle) {
       docSubtitle.textContent = `Reference: RPT-2026-${inc.id} · Generated: 2026-12-04 21:44:00 PKT (Asia/Karachi)`;
     }

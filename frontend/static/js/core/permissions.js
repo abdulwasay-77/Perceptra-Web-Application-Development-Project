@@ -3,8 +3,7 @@
  * Roles: owner, manager, operator, viewer, platform_admin
  */
 
-import { setRole } from './store.js';
-import { resolveRootPath } from './include.js';
+import { url } from './urls.js';
 
 const ROLE_PERMISSIONS = {
   owner: new Set([
@@ -164,23 +163,54 @@ export function applyPermissions(rootEl = document, role = 'owner') {
   // 4. Enforce page-level permission on body[data-perm]
   const pagePerm = document.body?.dataset?.perm;
   const mainEl = document.getElementById('main-content') || document.querySelector('main');
-  if (!pagePerm || !mainEl) return;
+  if (!pagePerm || !mainEl) return true;
 
-  // Store original page children once so switching role in Dev Toolbar can restore the page without reload
+  // Store original page children once
   if (!mainEl._originalNodes) {
     mainEl._originalNodes = Array.from(mainEl.childNodes);
   }
 
   if (!can(role, pagePerm)) {
     renderAccessDenied(mainEl, role, pagePerm);
-  } else if (mainEl.dataset.showing403 === 'true' && mainEl._originalNodes) {
+    return false;
+  }
+  if (mainEl.dataset.showing403 === 'true' && mainEl._originalNodes) {
     mainEl.dataset.showing403 = 'false';
     mainEl.replaceChildren(...mainEl._originalNodes);
   }
+  return true;
+}
+
+const ROLE_SIMPLE_NAMES = {
+  owner: 'Owner',
+  manager: 'Manager',
+  operator: 'Operator',
+  viewer: 'Viewer',
+  platform_admin: 'Platform admin'
+};
+
+function resolvePageDisplayName(requiredPerm) {
+  const titleText = document.title.split('—')[0].split('·')[0].trim();
+  const map = {
+    'billing.manage': 'Billing',
+    'org.manage': 'Organisation settings',
+    'org.settings': 'Organisation settings',
+    'team.manage': 'Team',
+    'audit.view': 'Audit log',
+    'live.view': 'Live View',
+    'cameras.live': 'Live View',
+    'site.manage': titleText || 'Site management',
+    'sites.manage': titleText || 'Site management',
+    'ai.summary': 'Incident Report',
+    'incident.report': 'Incident Report',
+    'ops.access': 'Platform Administration',
+    'ops.view': 'Platform Administration'
+  };
+  return map[requiredPerm] || titleText || 'this page';
 }
 
 /**
- * Render the HTTP 403 Access Denied card inside mainEl.
+ * Render the HTTP 403 Access Denied card inside mainEl (Section 5.9).
  * @param {HTMLElement} mainEl
  * @param {string} role
  * @param {string} requiredPerm
@@ -208,20 +238,19 @@ export function renderAccessDenied(mainEl, role, requiredPerm) {
   title.className = 'pc-page-title mb-2';
   title.textContent = "You don't have access to this page";
 
+  const roleWord = ROLE_SIMPLE_NAMES[role] || role;
+  const pageWord = resolvePageDisplayName(requiredPerm);
+
   const desc = document.createElement('p');
   desc.className = 'pc-text-secondary mb-3 mx-auto';
-  desc.textContent = `You are currently viewing as ${ROLE_LABELS[role] || role}. This page requires the "${requiredPerm}" permission.`;
+  desc.textContent = `Your role (${roleWord}) can't open ${pageWord}. Ask an owner if you need it.`;
 
   const btnGroup = document.createElement('div');
   btnGroup.className = 'd-flex flex-wrap justify-content-center gap-2 mt-4';
 
   const backLink = document.createElement('a');
   backLink.className = 'btn-pc';
-  backLink.href = resolveRootPath(
-    role === 'platform_admin'
-      ? 'templates/ops/platform.html'
-      : 'templates/monitoring/dashboard.html'
-  );
+  backLink.href = url(role === 'platform_admin' ? 'ops:platform' : 'monitoring:dashboard');
   backLink.textContent = 'Back to dashboard';
 
   btnGroup.append(backLink);

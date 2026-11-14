@@ -59,8 +59,8 @@
         <!-- Breadcrumb & Header -->
         <nav aria-label="Breadcrumb" class="mb-3">
           <ol class="breadcrumb pc-breadcrumb mb-0">
-            <li class="breadcrumb-item"><a href="site_list.html">Sites</a></li>
-            <li class="breadcrumb-item"><a href="site_detail.html?id=site-saddar" id="disc-site-breadcrumb">Saddar branch</a></li>
+            <li class="breadcrumb-item"><a data-url="sites:list" href="#">Sites</a></li>
+            <li class="breadcrumb-item"><a data-url="sites:detail" data-url-id="site-saddar" href="#" id="disc-site-breadcrumb">Saddar branch</a></li>
             <li class="breadcrumb-item active" aria-current="page">Discover Cameras</li>
           </ol>
         </nav>
@@ -78,7 +78,7 @@
           </div>
 
           <div class="d-flex flex-wrap align-items-center gap-2">
-            <a href="camera_new.html?site=site-saddar" class="btn-pc-tint" id="disc-manual-add-link">
+            <a data-url="sites:camera_new" data-url-site="site-saddar" href="#" class="btn-pc-tint" id="disc-manual-add-link">
               <i class="bi bi-pencil-square me-1" aria-hidden="true"></i>
               <span>Manual Add</span>
             </a>
@@ -148,7 +148,7 @@
               <p class="pc-small pc-text-secondary mb-2">
                 Make sure the camera is connected to the same switch or VLAN as the shop PC. Ensure ONVIF authentication is enabled on the camera's web configuration interface.
               </p>
-              <a href="camera_new.html?site=site-saddar" class="btn-pc-tint btn-sm" id="disc-troubleshoot-manual-link">
+              <a data-url="sites:camera_new" data-url-site="site-saddar" href="#" class="btn-pc-tint btn-sm" id="disc-troubleshoot-manual-link">
                 <i class="bi bi-arrow-right me-1" aria-hidden="true"></i>
                 <span>Enter RTSP stream manually</span>
               </a>

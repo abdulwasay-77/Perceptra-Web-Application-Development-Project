@@ -29,7 +29,7 @@
         <div class="d-flex flex-wrap align-items-start justify-content-between gap-3 mb-4">
           <div>
             <nav aria-label="Breadcrumb" class="pc-small mb-1 d-flex align-items-center gap-2">
-              <a href="incident_list.html" class="text-decoration-none pc-text-secondary">Incidents</a>
+              <a data-url="incidents:list" href="#" class="text-decoration-none pc-text-secondary">Incidents</a>
               <span class="pc-text-muted">/</span>
               <span class="fw-semibold text-dark pc-tabular" id="id-breadcrumb-number">INC-0042</span>
             </nav>
@@ -67,7 +67,7 @@
 
             <!-- Printable PDF Evidence Report -->
             <a
-              href="report.html?id=INC-0042"
+              data-url="incidents:report" data-url-id="INC-0042" href="#"
               class="btn-pc-tint"
               id="id-report-link"
               data-perm="incident.report">
@@ -236,7 +236,7 @@
                     Click any snapshot to seek the clip player. Each frame is hashed at capture with SHA-256.
                   </p>
                 </div>
-                <a href="../public/verify.html" class="btn-pc-tint py-1 px-3 pc-small">
+                <a data-url="public:verify" href="#" class="btn-pc-tint py-1 px-3 pc-small">
                   <i class="bi bi-shield-check" aria-hidden="true"></i>
                   <span>Verify hashes</span>
                 </a>
@@ -679,7 +679,7 @@
 
         <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 pc-small">
           <span>PIN code: <code class="fw-bold" id="id-share-created-pin">4826</code></span>
-          <a href="../public/share_portal.html" class="fw-bold text-primary text-decoration-none" id="id-share-open-portal-link">
+          <a data-url="public:share" href="#" class="fw-bold text-primary text-decoration-none" id="id-share-open-portal-link">
             Open Evidence Share Portal →
           </a>
         </div>

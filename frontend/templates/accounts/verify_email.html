@@ -38,8 +38,8 @@
           Your Perceptra account is active. Next step: pair your shop CCTV agent or connect a browser webcam.
         </p>
         <div class="d-grid gap-2">
-          <a href="../monitoring/dashboard.html" class="btn btn-primary">Continue to dashboard</a>
-          <a href="login.html" class="btn btn-outline-secondary">Go to login</a>
+          <a data-url="monitoring:dashboard" href="#" class="btn btn-primary">Continue to dashboard</a>
+          <a data-url="accounts:login" href="#" class="btn btn-outline-secondary">Go to login</a>
         </div>
       </div>
 
@@ -54,7 +54,7 @@
         </p>
         <div class="d-grid gap-2">
           <button type="button" id="ve-request-fresh-btn" class="btn btn-primary">Send a fresh verification link</button>
-          <a href="signup.html" class="btn btn-outline-secondary">Back to sign up</a>
+          <a data-url="accounts:signup" href="#" class="btn btn-outline-secondary">Back to sign up</a>
         </div>
       </div>
     </section>
@@ -63,6 +63,6 @@
   <div data-include="partials/public_footer.html"></div>
 
   <script src="../../static/vendor/bootstrap/bootstrap.bundle.min.js"></script>
-  <script type="module" src="../../static/js/pages/accounts.js"></script>
+  <script type="module" src="../../static/js/pages/accounts/verify-email.js"></script>
 </body>
 </html>

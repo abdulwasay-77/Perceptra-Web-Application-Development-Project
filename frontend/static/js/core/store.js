@@ -11,6 +11,9 @@
 
 import {
   ORGANISATION,
+  ORGANISATIONS,
+  USERS,
+  MEMBERSHIPS,
   MEMBERS,
   SITES,
   CAMERAS,
@@ -31,7 +34,12 @@ function cloneDeep(value) {
 }
 
 function buildDefaultState() {
+  const defaultSites = cloneDeep(SITES).map((s) => ({ orgId: 'org-alnoor', ...s }));
+  const defaultCameras = cloneDeep(CAMERAS).map((c) => ({ orgId: 'org-alnoor', ...c }));
+  const defaultIncidents = cloneDeep(INCIDENTS).map((i) => ({ orgId: 'org-alnoor', ...i }));
   return {
+    currentUserId: 'usr-hina',
+    currentOrgId: 'org-alnoor',
     role: 'owner',
     scenarioState: 'normal', // 'normal' | 'new_org' | 'trial_ending' | 'expired' | 'limit_reached'
     selectedSiteId: 'site-saddar',
@@ -42,10 +50,16 @@ function buildDefaultState() {
     nextIncidentCounter: 43,
     unreadNotifications: 3,
     organisation: cloneDeep(ORGANISATION),
+    organisations: cloneDeep(ORGANISATIONS),
+    users: cloneDeep(USERS),
+    memberships: cloneDeep(MEMBERSHIPS),
     members: cloneDeep(MEMBERS),
-    sites: cloneDeep(SITES),
-    cameras: cloneDeep(CAMERAS),
-    incidents: cloneDeep(INCIDENTS),
+    allSites: defaultSites,
+    allCameras: defaultCameras,
+    allIncidents: defaultIncidents,
+    sites: cloneDeep(defaultSites),
+    cameras: cloneDeep(defaultCameras),
+    incidents: cloneDeep(defaultIncidents),
     payments: cloneDeep(PAYMENTS),
     shareLinks: cloneDeep(SHARE_LINKS),
     auditLogs: cloneDeep(AUDIT_LOGS),
@@ -71,24 +85,33 @@ function loadFromStorage() {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (!raw) return defaults;
     const parsed = JSON.parse(raw);
-    return {
+    const merged = {
       ...defaults,
       ...parsed,
+      currentUserId: parsed.currentUserId || 'usr-hina',
+      currentOrgId: parsed.currentOrgId || 'org-alnoor',
       scriptedAlertFired: Boolean(parsed.scriptedAlertFired),
       nextIncidentCounter:
         typeof parsed.nextIncidentCounter === 'number' && parsed.nextIncidentCounter >= 43
           ? parsed.nextIncidentCounter
           : 43,
       organisation: { ...defaults.organisation, ...(parsed.organisation || {}) },
+      organisations: Array.isArray(parsed.organisations) && parsed.organisations.length > 0 ? parsed.organisations : defaults.organisations,
+      users: Array.isArray(parsed.users) && parsed.users.length > 0 ? parsed.users : defaults.users,
+      memberships: Array.isArray(parsed.memberships) && parsed.memberships.length > 0 ? parsed.memberships : defaults.memberships,
       notificationPrefs: { ...defaults.notificationPrefs, ...(parsed.notificationPrefs || {}) },
-      incidents: Array.isArray(parsed.incidents) && parsed.incidents.length > 0 ? parsed.incidents : defaults.incidents,
-      sites: Array.isArray(parsed.sites) && parsed.sites.length > 0 ? parsed.sites : defaults.sites,
-      cameras: Array.isArray(parsed.cameras) && parsed.cameras.length > 0 ? parsed.cameras : defaults.cameras,
+      allSites: Array.isArray(parsed.allSites) && parsed.allSites.length > 0 ? parsed.allSites : defaults.allSites,
+      allCameras: Array.isArray(parsed.allCameras) && parsed.allCameras.length > 0 ? parsed.allCameras : defaults.allCameras,
+      allIncidents: Array.isArray(parsed.allIncidents) && parsed.allIncidents.length > 0 ? parsed.allIncidents : defaults.allIncidents,
+      incidents: Array.isArray(parsed.incidents) ? parsed.incidents : defaults.incidents,
+      sites: Array.isArray(parsed.sites) ? parsed.sites : defaults.sites,
+      cameras: Array.isArray(parsed.cameras) ? parsed.cameras : defaults.cameras,
       payments: Array.isArray(parsed.payments) && parsed.payments.length > 0 ? parsed.payments : defaults.payments,
       pendingInvites: Array.isArray(parsed.pendingInvites) ? parsed.pendingInvites : defaults.pendingInvites,
       sessions: Array.isArray(parsed.sessions) && parsed.sessions.length > 0 ? parsed.sessions : defaults.sessions,
       userOrganisations: Array.isArray(parsed.userOrganisations) && parsed.userOrganisations.length > 0 ? parsed.userOrganisations : defaults.userOrganisations
     };
+    return merged;
   } catch (err) {
     console.warn('[Perceptra store.js] Failed to read localStorage, using defaults:', err);
     return defaults;
@@ -130,15 +153,140 @@ export function markScriptedAlertFired() {
 }
 
 export function getCurrentMember() {
-  return (
-    currentState.members.find((m) => m.role === currentState.role) ||
-    currentState.members[0]
+  const userId = currentState.currentUserId || 'usr-hina';
+  const orgId = currentState.currentOrgId || 'org-alnoor';
+  const user =
+    (currentState.users || []).find((u) => u.id === userId) ||
+    (currentState.members || []).find((m) => m.id === userId) ||
+    currentState.members[0];
+
+  if (user && user.isStaff) {
+    return {
+      ...user,
+      role: 'platform_admin',
+      roleLabel: 'Platform admin',
+      alertEmails: 'Platform Ops',
+      alertMinLevel: 'critical',
+      status: 'active',
+      lastActive: '21:44:00'
+    };
+  }
+
+  const membership = (currentState.memberships || []).find(
+    (m) => m.userId === user?.id && m.orgId === orgId
   );
+
+  const role = membership?.role || currentState.role || user?.role || 'owner';
+  const roleLabelMap = {
+    owner: 'Owner',
+    manager: 'Manager',
+    operator: 'Operator',
+    viewer: 'Viewer',
+    platform_admin: 'Platform admin'
+  };
+  const roleLabel = membership?.roleLabel || roleLabelMap[role] || 'Member';
+
+  return {
+    ...user,
+    role,
+    roleLabel,
+    alertEmails: membership?.alertEmails || user?.alertEmails || 'From High',
+    alertMinLevel: membership?.alertMinLevel || user?.alertMinLevel || 'high',
+    status: membership?.status || user?.status || 'active',
+    lastActive: membership?.lastLogin || user?.lastActive || '21:44:00'
+  };
+}
+
+export function getMembershipsForUser(userId = currentState.currentUserId) {
+  const list = (currentState.memberships || []).filter((m) => m.userId === userId);
+  return list.map((m) => {
+    const org = (currentState.organisations || []).find((o) => o.id === m.orgId);
+    return {
+      ...m,
+      organisation: org || null,
+      orgName: org?.name || m.orgId,
+      orgCity: org?.city || 'Karachi',
+      active: m.orgId === currentState.currentOrgId
+    };
+  });
+}
+
+export function getOrganisationById(orgId = currentState.currentOrgId) {
+  return (
+    (currentState.organisations || []).find((o) => o.id === orgId) ||
+    currentState.organisation
+  );
+}
+
+export function setActiveSession({ userId, orgId }) {
+  if (userId) currentState.currentUserId = userId;
+  const user = (currentState.users || []).find((u) => u.id === currentState.currentUserId);
+
+  if (user?.isStaff) {
+    currentState.role = 'platform_admin';
+    saveToStorage();
+    notifyListeners();
+    return;
+  }
+
+  if (orgId) {
+    currentState.currentOrgId = orgId;
+  }
+
+  const activeOrgId = currentState.currentOrgId || 'org-alnoor';
+  const membership = (currentState.memberships || []).find(
+    (m) => m.userId === currentState.currentUserId && m.orgId === activeOrgId
+  );
+
+  if (membership) {
+    currentState.role = membership.role;
+  }
+
+  const orgObj = (currentState.organisations || []).find((o) => o.id === activeOrgId);
+  if (orgObj) {
+    currentState.organisation = cloneDeep(orgObj);
+  }
+
+  // Scope sites, cameras, and incidents to activeOrgId
+  currentState.sites = (currentState.allSites || []).filter(
+    (s) => (s.orgId || 'org-alnoor') === activeOrgId
+  );
+  currentState.cameras = (currentState.allCameras || []).filter(
+    (c) => (c.orgId || 'org-alnoor') === activeOrgId
+  );
+  currentState.incidents = (currentState.allIncidents || []).filter(
+    (i) => (i.orgId || 'org-alnoor') === activeOrgId
+  );
+
+  if (currentState.sites.length === 0) {
+    currentState.scenarioState = 'new_org';
+    currentState.selectedSiteId = 'all';
+  } else {
+    if (currentState.scenarioState === 'new_org') {
+      currentState.scenarioState = 'normal';
+    }
+    if (!currentState.sites.some((s) => s.id === currentState.selectedSiteId)) {
+      currentState.selectedSiteId = currentState.sites[0].id;
+    }
+  }
+
+  // Sync userOrganisations active flags
+  currentState.userOrganisations = (currentState.userOrganisations || []).map((uo) => ({
+    ...uo,
+    active: uo.id === activeOrgId
+  }));
+
+  saveToStorage();
+  notifyListeners();
 }
 
 export function setRole(role) {
   if (!['owner', 'manager', 'operator', 'viewer', 'platform_admin'].includes(role)) return;
   currentState.role = role;
+  const matchingUser = (currentState.members || []).find((m) => m.role === role);
+  if (matchingUser) {
+    currentState.currentUserId = matchingUser.id;
+  }
   saveToStorage();
   notifyListeners();
 }
@@ -196,6 +344,7 @@ export function addSite(siteData) {
   const slug = (siteData.name || 'new-site').toLowerCase().replace(/[^a-z0-9]+/g, '-');
   const newSite = {
     id: `site-${slug}-${Date.now().toString(36).slice(-4)}`,
+    orgId: currentState.currentOrgId || 'org-alnoor',
     name: siteData.name,
     city: siteData.city || 'Karachi',
     address: siteData.address || '',
@@ -218,6 +367,8 @@ export function addSite(siteData) {
     ...siteData
   };
   currentState.sites.push(newSite);
+  if (!Array.isArray(currentState.allSites)) currentState.allSites = [];
+  currentState.allSites.push(newSite);
   addAuditLogEntry({ action: 'Site created', target: newSite.name });
   saveToStorage();
   notifyListeners();
@@ -228,6 +379,8 @@ export function updateSite(siteId, partial) {
   const site = currentState.sites.find((s) => s.id === siteId);
   if (!site) return null;
   Object.assign(site, partial);
+  const inAll = (currentState.allSites || []).find((s) => s.id === siteId);
+  if (inAll && inAll !== site) Object.assign(inAll, partial);
   addAuditLogEntry({ action: 'Site updated', target: site.name });
   saveToStorage();
   notifyListeners();
@@ -240,6 +393,8 @@ export function deleteSite(siteId) {
   const siteName = currentState.sites[idx].name;
   currentState.sites.splice(idx, 1);
   currentState.cameras = currentState.cameras.filter((c) => c.siteId !== siteId);
+  currentState.allSites = (currentState.allSites || []).filter((s) => s.id !== siteId);
+  currentState.allCameras = (currentState.allCameras || []).filter((c) => c.siteId !== siteId);
   addAuditLogEntry({ action: 'Site deleted', target: siteName });
   saveToStorage();
   notifyListeners();

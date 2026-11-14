@@ -10,7 +10,28 @@
 import { boot } from '../../app.js';
 import { WebcamBroadcaster } from '../../components/webcam.js';
 
-boot(({ store, toast }) => {
+boot(({ store, urls, render, toast }) => {
+  const params = urls.currentParams();
+  const camId = params.id;
+  const webcamCam = camId ? store.getCameraById(camId) : null;
+  const isWebcam =
+    webcamCam && (webcamCam.sourceType === 'webcam' || webcamCam.sourceType === 'browser_webcam');
+
+  if (!webcamCam || !isWebcam) {
+    render.renderNotFound(document.getElementById('main-content'), {
+      title: webcamCam
+        ? "We couldn't find a browser webcam for that camera."
+        : "We couldn't find that camera.",
+      message: webcamCam
+        ? `${webcamCam.name} (${webcamCam.id}) uses an on-site RTSP agent stream rather than browser webcam broadcast.`
+        : 'The camera ID is missing or does not belong to your organisation.',
+      backRoute: webcamCam ? 'sites:camera_detail' : 'monitoring:wall',
+      backParams: webcamCam ? { id: webcamCam.id } : {},
+      backLabel: webcamCam ? `Back to ${webcamCam.name}` : 'Back to cameras'
+    });
+    return;
+  }
+
   const videoEl = document.getElementById('wb-video-el');
   const fallbackCanvasEl = document.getElementById('wb-fallback-canvas');
   const statusBadge = document.getElementById('wb-status-badge');
@@ -40,6 +61,15 @@ boot(({ store, toast }) => {
   const sendFpsEl = document.getElementById('wb-metric-send-fps');
   const framesEl = document.getElementById('wb-metric-frames');
 
+  // Populate header & breadcrumb for the loaded webcam camera
+  const pageTitle = document.querySelector('#main-content .pc-page-title');
+  if (pageTitle) pageTitle.textContent = `${webcamCam.name} (Browser Mode)`;
+  const camBreadcrumbLink = document.getElementById('wb-breadcrumb-cam-link');
+  if (camBreadcrumbLink) {
+    camBreadcrumbLink.textContent = webcamCam.name;
+    camBreadcrumbLink.href = urls.url('sites:camera_detail', { id: webcamCam.id });
+  }
+
   if (timerApiEl && videoEl) {
     timerApiEl.textContent =
       typeof videoEl.requestVideoFrameCallback === 'function'
@@ -48,10 +78,6 @@ boot(({ store, toast }) => {
   }
 
   let currentMode = 'sending';
-
-  const state = store.getState();
-  const webcamCam =
-    state.cameras.find((c) => c.sourceType === 'webcam' || c.id === 'cam-5') || state.cameras[0];
 
   const broadcaster = new WebcamBroadcaster({
     videoEl,
@@ -202,8 +228,7 @@ boot(({ store, toast }) => {
   if (resumeBtn) resumeBtn.addEventListener('click', startBroadcast);
 
   // Initial state from URL or store
-  const params = new URLSearchParams(window.location.search);
-  const urlState = params.get('view');
+  const urlState = params.view;
   if (urlState && ['sending', 'https', 'denied', 'limit', 'hidden', 'stopped'].includes(urlState)) {
     applyStateMode(urlState);
   } else if (store.getState().scenarioState === 'limit_reached') {

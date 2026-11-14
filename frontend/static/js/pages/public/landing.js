@@ -34,7 +34,7 @@ const HERO_PRESETS = {
   }
 };
 
-boot(({ data, resolveRootPath }) => {
+boot(({ data, session, urls }) => {
   const heroCanvas = document.getElementById('ld-hero-canvas');
   const heroLevelBadge = document.getElementById('ld-hero-level-badge');
   const heroCamLabel = document.getElementById('ld-hero-cam-label');
@@ -131,13 +131,19 @@ boot(({ data, resolveRootPath }) => {
 
   function renderPricingTeaser() {
     if (!pricingGrid || !Array.isArray(data.PLANS)) return;
-    const signupBase = resolveRootPath('templates/accounts/signup.html');
+    const isOwnerLoggedIn = Boolean(session.getSession() && session.currentRole() === 'owner');
     pricingGrid.innerHTML = data.PLANS.map((plan) => {
       const featuredCls = plan.recommended ? 'pc-pricing-card pc-pricing-card-featured' : 'pc-pricing-card';
-      const ctaHref = plan.id === 'enterprise'
-        ? `${resolveRootPath('templates/public/pricing.html')}#enterprise`
-        : `${signupBase}?plan=${encodeURIComponent(plan.id)}`;
-      const ctaLabel = plan.id === 'enterprise' ? 'View enterprise details' : `Start with ${plan.name}`;
+      const ctaHref = isOwnerLoggedIn
+        ? urls.url('settings:billing')
+        : plan.id === 'enterprise'
+          ? urls.url('public:pricing', {}, { hash: 'enterprise' })
+          : urls.url('accounts:signup', { plan: plan.id });
+      const ctaLabel = isOwnerLoggedIn
+        ? 'Manage plan in Billing'
+        : plan.id === 'enterprise'
+          ? 'View enterprise details'
+          : `Start with ${plan.name}`;
       return `
         <div class="col-md-6 col-xl-3">
           <div class="${featuredCls}">

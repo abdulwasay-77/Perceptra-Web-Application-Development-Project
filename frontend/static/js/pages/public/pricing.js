@@ -12,25 +12,26 @@ const PLAN_NOTES = {
   enterprise: 'Custom SLA, dedicated model tuning, 90-day archive, and 50+ cameras.'
 };
 
-boot(({ data, resolveRootPath }) => {
+boot(({ data, session, urls }) => {
   const grid = document.getElementById('pr-plans-grid');
   const compareBody = document.getElementById('pr-compare-body');
   const plans = Array.isArray(data.PLANS) ? data.PLANS : [];
 
   if (grid && plans.length) {
-    const signupBase = resolveRootPath('templates/accounts/signup.html');
-    const billingHref = resolveRootPath('templates/settings/billing.html');
+    const isOwnerLoggedIn = Boolean(session.getSession() && session.currentRole() === 'owner');
 
     grid.innerHTML = plans.map((plan) => {
       const cardCls = plan.recommended ? 'pc-pricing-card pc-pricing-card-featured' : 'pc-pricing-card';
-      const ctaHref = plan.id === 'enterprise'
-        ? `${signupBase}?plan=enterprise`
-        : `${signupBase}?plan=${encodeURIComponent(plan.id)}`;
-      const ctaLabel = plan.id === 'trial'
-        ? 'Start 14-day free trial'
-        : plan.id === 'enterprise'
-          ? 'Contact sales'
-          : `Start ${plan.name} trial`;
+      const ctaHref = isOwnerLoggedIn
+        ? urls.url('settings:billing')
+        : urls.url('accounts:signup', { plan: plan.id });
+      const ctaLabel = isOwnerLoggedIn
+        ? 'Manage in Billing'
+        : plan.id === 'trial'
+          ? 'Start 14-day free trial'
+          : plan.id === 'enterprise'
+            ? 'Contact sales'
+            : `Start ${plan.name} trial`;
 
       return `
         <div class="col-md-6 col-xl-3">

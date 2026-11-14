@@ -68,7 +68,7 @@ const SHADOW_DISAGREEMENTS = [
   }
 ];
 
-boot(({ data, toast }) => {
+boot(({ data, urls, toast }) => {
   const models = {
     pose: (data.MODEL_VERSIONS?.pose || []).map((m) => ({
       ...m,
@@ -88,7 +88,16 @@ boot(({ data, toast }) => {
   const shadowCameraIds = new Set(['cam-2', 'cam-3']);
 
   const tablist = document.getElementById('ml-pipeline-tablist');
-  setupFocusgroupTabs(tablist);
+  const tabController = setupFocusgroupTabs(tablist, (targetKey) => {
+    if (targetKey) {
+      urls.syncUrlState({ kind: targetKey });
+    }
+  });
+
+  const initialKind = urls.currentParams().kind;
+  if (initialKind && ['pose', 'weapon', 'action'].includes(initialKind)) {
+    tabController.activate(initialKind, false);
+  }
 
   const openUploadBtn = document.getElementById('ml-open-upload-btn');
   const uploadDialog = document.getElementById('ml-upload-dialog');

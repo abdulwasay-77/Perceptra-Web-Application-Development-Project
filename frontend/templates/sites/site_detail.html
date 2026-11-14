@@ -28,7 +28,7 @@
         <!-- Breadcrumb & Header -->
         <nav aria-label="Breadcrumb" class="mb-3">
           <ol class="breadcrumb pc-breadcrumb mb-0">
-            <li class="breadcrumb-item"><a href="site_list.html">Sites</a></li>
+            <li class="breadcrumb-item"><a data-url="sites:list" href="#">Sites</a></li>
             <li class="breadcrumb-item active" id="site-breadcrumb-name" aria-current="page">Saddar branch</li>
           </ol>
         </nav>
@@ -58,11 +58,11 @@
               <i class="bi bi-shield-slash" id="site-arm-icon" aria-hidden="true"></i>
               <span id="site-arm-text">Disarm now</span>
             </button>
-            <a href="discovery.html?site=site-saddar" class="btn-pc-tint" id="site-discover-link" data-perm="site.manage">
+            <a data-url="sites:discover" data-url-site="site-saddar" href="#" class="btn-pc-tint" id="site-discover-link" data-perm="site.manage">
               <i class="bi bi-radar me-1" aria-hidden="true"></i>
               <span>Discover Cameras</span>
             </a>
-            <a href="camera_new.html?site=site-saddar" class="btn-pc" id="site-add-camera-link" data-perm="site.manage">
+            <a data-url="sites:camera_new" data-url-site="site-saddar" href="#" class="btn-pc" id="site-add-camera-link" data-perm="site.manage">
               <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>
               <span>Add Camera</span>
             </a>
@@ -194,11 +194,11 @@
                 </div>
 
                 <div class="d-flex align-items-center gap-2">
-                  <a href="discovery.html?site=site-saddar" class="btn-pc-tint btn-sm" id="cameras-discover-btn" data-perm="site.manage">
+                  <a data-url="sites:discover" data-url-site="site-saddar" href="#" class="btn-pc-tint btn-sm" id="cameras-discover-btn" data-perm="site.manage">
                     <i class="bi bi-radar me-1" aria-hidden="true"></i>
                     <span>Discover ONVIF</span>
                   </a>
-                  <a href="camera_new.html?site=site-saddar" class="btn-pc btn-sm" id="cameras-add-btn" data-perm="site.manage">
+                  <a data-url="sites:camera_new" data-url-site="site-saddar" href="#" class="btn-pc btn-sm" id="cameras-add-btn" data-perm="site.manage">
                     <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>
                     <span>Add Camera</span>
                   </a>

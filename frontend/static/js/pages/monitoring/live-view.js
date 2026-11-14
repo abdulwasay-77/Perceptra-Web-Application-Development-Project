@@ -11,7 +11,21 @@
 import { boot } from '../../app.js';
 import { LiveCanvasPlayer } from '../../components/live-canvas.js';
 
-boot(({ store, render, format, modal, toast }) => {
+boot(({ store, urls, render, format, modal, toast }) => {
+  const params = urls.currentParams();
+  let activeCamId = params.id;
+  const initialCam = activeCamId ? store.getCameraById(activeCamId) : null;
+
+  if (!initialCam) {
+    render.renderNotFound(document.getElementById('main-content'), {
+      title: "We couldn't find that camera.",
+      message: 'The camera ID is missing or does not belong to your organisation.',
+      backRoute: 'monitoring:wall',
+      backLabel: 'Back to cameras'
+    });
+    return;
+  }
+
   const canvasEl = document.getElementById('lv-live-canvas');
   const camSelect = document.getElementById('lv-camera-select');
   const breadcrumbEl = document.getElementById('lv-breadcrumb-name');
@@ -29,9 +43,6 @@ boot(({ store, render, format, modal, toast }) => {
   const metaLatencyEl = document.getElementById('lv-meta-latency');
   const metaZonesEl = document.getElementById('lv-meta-zones');
 
-  const params = new URLSearchParams(window.location.search);
-  let activeCamId = params.get('id') || 'cam-2';
-
   const player = new LiveCanvasPlayer(canvasEl, {
     preset: 'cash_counter_robbery',
     caption: 'Cash counter',
@@ -43,14 +54,16 @@ boot(({ store, render, format, modal, toast }) => {
 
   function loadCamera(camId) {
     const state = store.getState();
-    const cam = state.cameras.find((c) => c.id === camId) || state.cameras[1] || state.cameras[0];
+    const cam = store.getCameraById(camId);
     if (!cam) return;
     activeCamId = cam.id;
 
     if (camSelect) camSelect.value = cam.id;
     if (breadcrumbEl) breadcrumbEl.textContent = cam.name;
     if (pageTitleEl) pageTitleEl.textContent = `${cam.name} · Live View`;
-    if (editZonesLink) editZonesLink.href = `../sites/camera_detail.html?id=${cam.id}`;
+    if (editZonesLink) {
+      editZonesLink.href = urls.url('sites:camera_detail', { id: cam.id }, { hash: 'zones' });
+    }
 
     if (playerTile) {
       playerTile.classList.toggle('is-alerting', Boolean(cam.alerting));
@@ -90,7 +103,7 @@ boot(({ store, render, format, modal, toast }) => {
 
       if (threatSlot) threatSlot.appendChild(render.createThreatBadge(item.level));
       if (statusSlot) statusSlot.appendChild(render.createStatusBadge(item.status, item.acknowledgedBy));
-      if (openLink) openLink.href = `../incidents/incident_detail.html?id=${item.id}`;
+      if (openLink) openLink.href = urls.url('incidents:detail', { id: item.id });
     });
   }
 
@@ -197,13 +210,14 @@ boot(({ store, render, format, modal, toast }) => {
     });
   }
 
-  const viewMode = params.get('view');
+  const viewMode = params.view;
   if (viewMode === 'limit' && streamLimitCard) {
     streamLimitCard.hidden = false;
   }
 
   if (camSelect) {
     camSelect.addEventListener('change', () => {
+      urls.syncUrlState({ id: camSelect.value });
       loadCamera(camSelect.value);
     });
   }
