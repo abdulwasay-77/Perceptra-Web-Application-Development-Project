@@ -1,0 +1,10 @@
+PERCEPTRA — VERIFY YOUR EMAIL ADDRESS
+
+Hello Hina Khan,
+
+Confirm your email address (hina@alnoor.example) to finish setting up Al-Noor Mobile & Electronics on Perceptra:
+
+https://app.perceptra.pk/accounts/verify/?token=ver-89a4d2c1
+
+This link expires in 24 hours.
+If you did not sign up for Perceptra, you can safely ignore this email.
