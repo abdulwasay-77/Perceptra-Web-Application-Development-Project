@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 Page Not Found · Perceptra</title>
+  <link rel="icon" type="image/svg+xml" href="../../static/img/favicon.svg" />
+  <link rel="stylesheet" href="../../static/vendor/bootstrap/bootstrap.min.css" />
+  <link rel="stylesheet" href="../../static/vendor/bootstrap-icons/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="../../static/css/perceptra.css" />
+</head>
+<body data-root="../.." data-layout="bare">
+  <a class="pc-skip-link" href="#main-content">Skip to main content</a>
+  <div data-include="partials/bare_header.html"></div>
+
+  <main id="main-content" class="pc-error-shell" tabindex="-1">
+    <section class="pc-card pc-error-card p-4 p-md-5 text-center" aria-labelledby="err-404-heading">
+      <div class="d-inline-flex align-items-center justify-content-center rounded-circle mb-3" style="width: 56px; height: 56px; background: rgba(79,70,229,0.1); color: var(--pc-night-indigo);">
+        <i class="bi bi-compass fs-3" aria-hidden="true"></i>
+      </div>
+      <div class="pc-error-code mb-2">404</div>
+      <h1 id="err-404-heading" class="h4 fw-bold mb-2">We couldn't find that camera or route</h1>
+      <p class="text-secondary mb-4">
+        The link may have expired, or the incident / camera ID does not exist in this organisation. Live edge detection on your sites continues uninterrupted.
+      </p>
+
+      <div class="p-3 rounded-3 border bg-light text-start small mb-4">
+        <div class="fw-semibold text-dark mb-1"><i class="bi bi-shield-check text-success me-1"></i> Monitoring status unaffected</div>
+        <div class="text-secondary">Edge agents remain armed on schedule and critical email alerts still deliver normally.</div>
+      </div>
+
+      <div class="d-flex flex-column flex-sm-row justify-content-center gap-2">
+        <a href="../monitoring/dashboard.html" class="btn btn-primary">
+          <i class="bi bi-grid-1x2 me-1"></i> Open Live Dashboard
+        </a>
+        <a href="../../index.html" class="btn btn-outline-secondary">
+          <i class="bi bi-house me-1"></i> Developer Hub
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <script src="../../static/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script type="module" src="../../static/js/pages/errors/error-page.js"></script>
+</body>
+</html>

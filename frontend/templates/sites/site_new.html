@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Add New Site — Perceptra</title>
+  <link rel="icon" href="../../static/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../static/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="../../static/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../../static/css/perceptra.css">
+</head>
+<body data-root="../.." data-layout="app" data-nav="sites" data-perm="site.manage">
+  <a class="pc-skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="pc-shell">
+    <!-- Night Scan Sidebar Partial -->
+    <div data-include="partials/app_sidebar.html"></div>
+
+    <div class="pc-main">
+      <!-- Topbar Partial -->
+      <div data-include="partials/app_topbar.html"></div>
+
+      <!-- Sticky Critical Alert Bar Partial -->
+      <div data-include="partials/alert_bar.html"></div>
+
+      <!-- Main Form Content -->
+      <main id="main-content" class="pc-content" tabindex="-1">
+        <!-- Breadcrumb & Header -->
+        <nav aria-label="Breadcrumb" class="mb-3">
+          <ol class="breadcrumb pc-breadcrumb mb-0">
+            <li class="breadcrumb-item"><a href="site_list.html">Sites</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Add New Site</li>
+          </ol>
+        </nav>
+
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+          <div>
+            <span class="pc-eyebrow d-block">NEW BRANCH / LOCATION SETUP</span>
+            <h1 class="pc-page-title mb-0">Add New Site</h1>
+          </div>
+          <a href="site_list.html" class="btn-pc-tint">
+            <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>
+            <span>Back to Sites</span>
+          </a>
+        </div>
+
+        <!-- Plan Site-Limit State Banner (Shown if Starter plan limit of 1 site is reached) -->
+        <div id="new-site-limit-card" class="pc-card border-warning mb-4 d-none">
+          <div class="d-flex align-items-start gap-3">
+            <div class="pc-avatar bg-warning bg-opacity-10 text-warning" style="width: 44px; height: 44px;">
+              <i class="bi bi-exclamation-triangle-fill fs-5" aria-hidden="true"></i>
+            </div>
+            <div class="flex-grow-1">
+              <h2 class="h5 mb-1 text-warning">Starter Plan Site Limit Reached</h2>
+              <p class="pc-text-secondary mb-3" id="new-site-limit-copy">
+                Your Starter plan allows 1 site. Upgrade to Business to add more sites, or manage your existing site.
+              </p>
+              <div class="d-flex flex-wrap gap-2">
+                <a href="../settings/billing.html" class="btn-pc">
+                  <i class="bi bi-arrow-up-circle me-1" aria-hidden="true"></i>
+                  <span>Upgrade to Business Plan</span>
+                </a>
+                <a href="site_list.html" class="btn-pc-tint">
+                  <span>Manage Existing Sites</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Registration Form Card -->
+        <div class="row">
+          <div class="col-12 col-lg-8">
+            <div class="pc-card">
+              <form id="new-site-form" novalidate>
+                <div class="mb-4">
+                  <h2 class="h5 mb-1">Location Profile</h2>
+                  <p class="pc-text-secondary pc-small mb-0">
+                    Enter the physical details of this shop, warehouse, or facility.
+                  </p>
+                </div>
+
+                <!-- Site Name -->
+                <div class="mb-3">
+                  <label for="site-name" class="pc-label">
+                    Site name <span class="text-danger">*</span>
+                  </label>
+                  <span id="site-name-hint" class="pc-field-hint">A distinctive name for this branch or store.</span>
+                  <input
+                    type="text"
+                    id="site-name"
+                    name="siteName"
+                    class="form-control pc-input"
+                    placeholder="e.g. Gulshan Branch"
+                    required
+                    maxlength="60"
+                    autocomplete="off"
+                    aria-describedby="site-name-hint site-name-error">
+                  <div id="site-name-error" class="pc-field-error d-none" role="alert">
+                    <i class="bi bi-exclamation-circle-fill" aria-hidden="true"></i>
+                    <span id="site-name-error-text">Please enter a site name.</span>
+                  </div>
+                </div>
+
+                <!-- City & Timezone Grid -->
+                <div class="row g-3 mb-3">
+                  <div class="col-12 col-md-6">
+                    <label for="site-city" class="pc-label">
+                      City <span class="text-danger">*</span>
+                    </label>
+                    <select id="site-city" name="city" class="form-select pc-input" required>
+                      <option value="Karachi" selected>Karachi</option>
+                      <option value="Lahore">Lahore</option>
+                      <option value="Islamabad">Islamabad</option>
+                      <option value="Rawalpindi">Rawalpindi</option>
+                      <option value="Faisalabad">Faisalabad</option>
+                      <option value="Peshawar">Peshawar</option>
+                      <option value="Multan">Multan</option>
+                      <option value="Quetta">Quetta</option>
+                      <option value="Other">Other</option>
+                    </select>
+                  </div>
+
+                  <div class="col-12 col-md-6">
+                    <label for="site-timezone" class="pc-label">
+                      Time zone
+                    </label>
+                    <select id="site-timezone" name="timezone" class="form-select pc-input" disabled>
+                      <option value="Asia/Karachi" selected>Asia/Karachi (PKT UTC+5)</option>
+                    </select>
+                    <span class="pc-field-hint">All incident timestamps and arming schedules adhere to PKT.</span>
+                  </div>
+                </div>
+
+                <!-- Street Address -->
+                <div class="mb-3">
+                  <label for="site-address" class="pc-label">Physical street address</label>
+                  <textarea
+                    id="site-address"
+                    name="address"
+                    class="form-control pc-input"
+                    rows="2"
+                    placeholder="e.g. Shop 24-B, Main Boulevard, Gulshan-e-Iqbal, Karachi"></textarea>
+                  <span class="pc-field-hint">Used on evidence reports and police dispatch verification.</span>
+                </div>
+
+                <!-- Alert Escalation Minutes -->
+                <div class="mb-4">
+                  <label for="site-escalation" class="pc-label">
+                    Critical alert escalation delay <span class="text-danger">*</span>
+                  </label>
+                  <div class="input-group" style="max-width: 240px;">
+                    <input
+                      type="number"
+                      id="site-escalation"
+                      name="escalationMinutes"
+                      class="form-control pc-input pc-tabular"
+                      value="3"
+                      min="1"
+                      max="10"
+                      required>
+                    <span class="input-group-text bg-light-subtle">minutes</span>
+                  </div>
+                  <span class="pc-field-hint">
+                    If an amber or red alert is unacknowledged within this window, emergency contacts receive urgent notifications.
+                  </span>
+                </div>
+
+                <hr class="my-4">
+
+                <!-- Form Submit Actions -->
+                <div class="d-flex flex-wrap align-items-center gap-2">
+                  <button type="submit" class="btn-pc" id="btn-submit-site">
+                    <i class="bi bi-plus-circle me-1" aria-hidden="true"></i>
+                    <span>Register Site &amp; Generate Pairing Code</span>
+                  </button>
+                  <a href="site_list.html" class="btn-pc-tint">Cancel</a>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- Onboarding / Info Side Panel -->
+          <div class="col-12 col-lg-4 mt-4 mt-lg-0">
+            <div class="pc-card mb-3">
+              <h2 class="h6 mb-2">What happens next?</h2>
+              <ol class="pc-small ps-3 mb-0 d-flex flex-column gap-2 pc-text-secondary">
+                <li>
+                  <strong class="pc-text-primary">Instant pairing code:</strong> You will receive a 15-minute one-time code (e.g. <code>K7Q4-M2XD</code>) to enter into the Perceptra Agent.
+                </li>
+                <li>
+                  <strong class="pc-text-primary">Shop PC setup:</strong> Download the installer on the shop computer and run the background edge daemon.
+                </li>
+                <li>
+                  <strong class="pc-text-primary">Camera auto-discovery:</strong> The agent automatically scans your local IP cameras via ONVIF.
+                </li>
+              </ol>
+            </div>
+
+            <div class="pc-card bg-light-subtle">
+              <div class="d-flex align-items-center gap-2 mb-2">
+                <i class="bi bi-shield-lock-fill text-primary" aria-hidden="true"></i>
+                <h3 class="h6 mb-0">Local Edge Security</h3>
+              </div>
+              <p class="pc-small pc-text-secondary mb-0">
+                Perceptra AI runs detection inference on your shop PC agent. Full video feeds never leave your local premises; only 10-second threat clips and anonymised metadata are transmitted over TLS.
+              </p>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Phone Bottom Navigation Partial -->
+  <div data-include="partials/app_bottom_nav.html"></div>
+
+  <!-- Mockup Controls Dev Toolbar Partial -->
+  <div data-include="partials/dev_toolbar.html"></div>
+
+  <script src="../../static/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script type="module" src="../../static/js/pages/sites/site-new.js"></script>
+</body>
+</html>

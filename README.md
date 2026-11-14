@@ -17,9 +17,9 @@ No build tools, Node.js, or database are required. All third-party libraries (`B
    cd Perceptra-Web-Application-Development-Project
    ```
 
-2. **Start a local HTTP server from the repository root:**
+2. **Start a local HTTP server from the `frontend/` directory:**
    ```bash
-   python -m http.server 8000
+   python -m http.server 8000 -d frontend
    ```
 
 3. **Open in your browser:**

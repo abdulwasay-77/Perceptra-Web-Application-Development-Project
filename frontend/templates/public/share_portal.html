@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Evidence Share Portal — Perceptra</title>
+  <link rel="icon" type="image/svg+xml" href="../../static/img/favicon.svg">
+  <link rel="stylesheet" href="../../static/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="../../static/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../../static/css/perceptra.css">
+</head>
+<body data-root="../.." data-layout="bare">
+  <div data-include="partials/bare_header.html"></div>
+
+  <main id="main-content" class="pc-bare-main" tabindex="-1">
+    <h1 class="visually-hidden">Incident Evidence Share Portal</h1>
+    <!-- PIN Gate View (?state=valid / default) -->
+    <section id="sp-pin-panel" class="pc-card p-4" aria-labelledby="sp-pin-heading">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+        <span class="badge text-bg-dark"><i class="bi bi-shield-lock me-1" aria-hidden="true"></i> PIN-Protected Evidence Link</span>
+        <span id="sp-attempts-badge" class="badge text-bg-light text-dark border">5 of 5 attempts remaining</span>
+      </div>
+
+      <h2 id="sp-pin-heading" class="h4 fw-bold mb-1">Unlock incident evidence package</h2>
+      <p class="small text-secondary mb-3">
+        Shared by <strong>Al-Noor Mobile &amp; Electronics</strong> for Preedy Police Station &mdash; SHO Duty Officer. Link valid until <code>2026-12-07 21:43 PKT</code>.
+      </p>
+
+      <div id="sp-pin-error" class="alert alert-danger py-2 px-3 small d-flex align-items-start gap-2" role="alert" hidden>
+        <i class="bi bi-exclamation-octagon-fill mt-1 flex-shrink-0" aria-hidden="true"></i>
+        <span data-alert-text></span>
+      </div>
+
+      <form id="sp-pin-form" novalidate class="d-grid gap-3">
+        <div class="pc-field-group">
+          <label for="sp-pin-input" class="form-label fw-semibold">Security PIN</label>
+          <div id="sp-pin-hint" class="form-text mt-0 mb-2">Enter the PIN provided separately by the sender (Phase 1 demo PIN: <code>4826</code>).</div>
+          <input id="sp-pin-input" name="pin" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{4,6}" enterkeyhint="go" required aria-describedby="sp-pin-hint" class="form-control pc-otp-input" placeholder="4826">
+        </div>
+        <button type="submit" class="btn btn-primary btn-lg w-100" style="min-height: 44px;">Unlock evidence clip</button>
+      </form>
+
+      <hr class="my-4">
+      <div class="d-flex flex-wrap justify-content-center gap-3 small">
+        <span class="text-secondary">Preview portal states:</span>
+        <a href="share_portal.html" class="text-decoration-none">PIN Gate</a>
+        <a href="share_portal.html?state=unlocked" class="text-decoration-none">Unlocked</a>
+        <a href="share_portal.html?state=expired" class="text-decoration-none">Expired</a>
+        <a href="share_portal.html?state=revoked" class="text-decoration-none">Revoked</a>
+      </div>
+    </section>
+
+    <!-- Unlocked Evidence Package (?state=unlocked or valid PIN entered) -->
+    <section id="sp-unlocked-panel" class="d-grid gap-3" hidden aria-labelledby="sp-inc-title">
+      <article class="pc-card p-3 p-md-4">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+          <span class="badge text-bg-danger">CRITICAL &middot; VERIFIED EVIDENCE</span>
+          <span class="small text-secondary">Recipient: <strong id="sp-recipient-label">Preedy Police Station</strong></span>
+        </div>
+        <h2 id="sp-inc-title" class="h4 fw-bold mb-1">INC-0042 &mdash; Possible robbery</h2>
+        <p id="sp-inc-meta" class="small text-secondary mb-2"></p>
+        <p id="sp-inc-summary" class="small mb-0"></p>
+      </article>
+
+      <!-- Clip Player -->
+      <article class="pc-card overflow-hidden">
+        <div class="ratio ratio-16x9 bg-dark">
+          <canvas id="sp-clip-canvas" width="760" height="428" aria-label="10-second incident clip playback canvas"></canvas>
+        </div>
+        <div class="p-3 border-top bg-light d-grid gap-2">
+          <input id="sp-scrubber" type="range" class="form-range" min="0" max="100" value="50" aria-label="Clip timeline position">
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+            <div class="d-flex flex-wrap align-items-center gap-2">
+              <button type="button" id="sp-play-btn" class="btn btn-primary btn-sm" style="min-height: 44px;">
+                <i class="bi bi-play-fill me-1" aria-hidden="true"></i>Play
+              </button>
+              <button type="button" id="sp-back1s-btn" class="btn btn-outline-secondary btn-sm" style="min-height: 44px;">-1s</button>
+              <button type="button" id="sp-fwd1s-btn" class="btn btn-outline-secondary btn-sm" style="min-height: 44px;">+1s</button>
+            </div>
+            <span id="sp-time-hud" class="small font-monospace text-secondary">0.0s / 10s</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Export Actions -->
+      <article class="pc-card p-3">
+        <div class="d-flex flex-wrap gap-2">
+          <a href="../../static/img/demo/evidence-sample.jpg" download="INC-0042-evidence-sample.jpg" class="btn btn-dark btn-sm d-inline-flex align-items-center" style="min-height: 44px;">
+            <i class="bi bi-download me-2" aria-hidden="true"></i>Download Sample Evidence (JPG)
+          </a>
+          <button type="button" id="sp-download-png-btn" class="btn btn-outline-secondary btn-sm" style="min-height: 44px;">
+            <i class="bi bi-image me-2" aria-hidden="true"></i>Save Active Frame (PNG)
+          </button>
+          <a id="sp-report-link" href="../incidents/report.html?id=INC-0042" class="btn btn-outline-secondary btn-sm d-inline-flex align-items-center" style="min-height: 44px;">
+            <i class="bi bi-printer me-2" aria-hidden="true"></i>Printable Report
+          </a>
+          <a href="verify.html" class="btn btn-outline-primary btn-sm d-inline-flex align-items-center" style="min-height: 44px;">
+            <i class="bi bi-patch-check me-2" aria-hidden="true"></i>Verify File Hash
+          </a>
+        </div>
+      </article>
+
+      <!-- Keyframes -->
+      <article class="pc-card p-3">
+        <h3 class="h6 fw-bold mb-3">Forensic keyframes (tap Seek to inspect frame)</h3>
+        <div id="sp-snapshots-grid" class="pc-snapshot-grid"></div>
+      </article>
+
+      <!-- SHA-256 Chain of Custody Table -->
+      <article class="pc-card p-3">
+        <h3 class="h6 fw-bold mb-3">SHA-256 Chain of Custody Checksums</h3>
+        <div class="pc-table-wrap">
+          <table class="pc-table pc-table-stack">
+            <thead>
+              <tr>
+                <th scope="col">Evidence artifact</th>
+                <th scope="col">Algorithm</th>
+                <th scope="col">Digest</th>
+                <th scope="col">Status</th>
+                <th scope="col" class="text-md-end">Copy</th>
+              </tr>
+            </thead>
+            <tbody id="sp-checksum-body"></tbody>
+          </table>
+        </div>
+      </article>
+
+      <div class="d-flex flex-wrap justify-content-center gap-3 small py-2">
+        <a href="share_portal.html" class="text-decoration-none">Lock again (PIN view)</a>
+        <a href="share_portal.html?state=expired" class="text-decoration-none">Expired view</a>
+        <a href="share_portal.html?state=revoked" class="text-decoration-none">Revoked view</a>
+      </div>
+    </section>
+
+    <!-- Expired / Revoked Panel -->
+    <section id="sp-status-panel" class="pc-card p-4 text-center" hidden aria-labelledby="sp-status-heading">
+      <div>
+        <span id="sp-status-badge" class="badge text-bg-warning mb-2">Expired</span>
+      </div>
+      <h2 id="sp-status-heading" class="h4 fw-bold mb-2">Evidence link expired</h2>
+      <p id="sp-status-body" class="text-secondary mb-4"></p>
+      <div class="d-flex flex-wrap justify-content-center gap-2">
+        <a href="share_portal.html" class="btn btn-outline-primary">Return to PIN demo</a>
+        <a href="verify.html" class="btn btn-dark">Verify offline file hash</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="../../static/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script type="module" src="../../static/js/pages/public/share-portal.js"></script>
+</body>
+</html>
