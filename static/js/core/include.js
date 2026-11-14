@@ -13,7 +13,7 @@
 export function resolveRootPath(targetPath) {
   if (!targetPath) return '#';
   if (/^(https?:|mailto:|tel:|#)/i.test(targetPath)) return targetPath;
-  const rawRoot = (document.body?.dataset?.root || '.').replace(/\/+$/, '');
+  const rawRoot = (document.body?.dataset?.root || document.documentElement?.dataset?.root || '.').replace(/\/+$/, '');
   const cleanTarget = targetPath.replace(/^\/+/, '');
   return `${rawRoot}/${cleanTarget}`;
 }
