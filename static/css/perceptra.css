@@ -2726,3 +2726,190 @@ dialog::backdrop {
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
   gap: 0.75rem;
 }
+
+/* ==========================================================================
+   17. Ops Console, Model Lab, Labelling & Error Pages (Milestone M8)
+   ========================================================================== */
+
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Pseudo-element border underline for focusgroup tabs (forced-colors safe) */
+.pc-tabs-fg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  border-bottom: 1px solid var(--pc-border);
+}
+
+.pc-tabs-fg [role="tab"] {
+  position: relative;
+  min-block-size: 44px;
+  padding: 10px 16px;
+  background: transparent;
+  border: none;
+  color: var(--pc-ink-secondary);
+  font-family: var(--pc-font);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pc-tabs-fg [role="tab"]:hover {
+  color: var(--pc-ink);
+}
+
+.pc-tabs-fg [role="tab"][aria-selected="true"] {
+  color: var(--pc-ink);
+}
+
+.pc-tabs-fg [role="tab"][aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  border-bottom: 3px solid var(--pc-night-indigo);
+}
+
+/* Model Lab confusion matrix & per-class F1 bars */
+.pc-confusion-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.pc-confusion-grid {
+  width: 100%;
+  min-width: 440px;
+  border-collapse: separate;
+  border-spacing: 4px;
+  font-size: 0.8125rem;
+}
+
+.pc-confusion-grid th {
+  font-weight: 600;
+  color: var(--pc-ink-secondary);
+  padding: 6px 8px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.pc-confusion-grid th.pc-cm-rowhead {
+  text-align: left;
+  color: var(--pc-ink);
+}
+
+.pc-confusion-cell {
+  border-radius: 6px;
+  padding: 8px 6px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  border: 1px solid var(--pc-border);
+}
+
+.pc-confusion-cell.is-diag {
+  background-color: rgba(79, 70, 229, 0.14);
+  border-color: rgba(79, 70, 229, 0.35);
+  color: var(--pc-night-indigo);
+}
+
+.pc-confusion-cell.is-off-low {
+  background-color: #ffffff;
+  color: var(--pc-ink-secondary);
+}
+
+.pc-confusion-cell.is-off-warn {
+  background-color: rgba(217, 119, 6, 0.14);
+  border-color: rgba(217, 119, 6, 0.35);
+  color: #92400e;
+}
+
+.pc-f1-track {
+  height: 10px;
+  border-radius: 999px;
+  background-color: var(--pc-surface-muted);
+  overflow: hidden;
+  border: 1px solid var(--pc-border);
+}
+
+.pc-f1-fill {
+  height: 100%;
+  border-radius: 999px;
+  background-color: var(--pc-night-indigo);
+  transition: width 0.25s ease;
+}
+
+.pc-f1-fill.is-baseline {
+  background-color: #64748b;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pc-f1-fill {
+    transition: none;
+  }
+}
+
+/* Labelling keyboard hints & consent banner */
+.pc-kbd-key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 6px;
+  border-radius: 6px;
+  border: 1px solid var(--pc-border-strong);
+  background-color: #ffffff;
+  color: var(--pc-ink);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+  box-shadow: 0 1px 0 var(--pc-border-strong);
+}
+
+.pc-label-choice {
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  text-align: left;
+  font-weight: 600;
+}
+
+.pc-label-choice.is-selected {
+  border-color: var(--pc-night-indigo);
+  background-color: rgba(79, 70, 229, 0.08);
+  color: var(--pc-night-indigo);
+}
+
+/* Error pages */
+.pc-error-shell {
+  min-height: calc(100vh - 80px);
+  display: grid;
+  place-items: center;
+  padding: 32px 16px;
+}
+
+.pc-error-card {
+  max-width: 560px;
+  width: 100%;
+}
+
+.pc-error-code {
+  font-family: "Space Grotesk", var(--pc-font);
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--pc-night-indigo);
+}
