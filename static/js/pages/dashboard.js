@@ -175,7 +175,6 @@ boot(({ store, data, render, permissions, incidentState, toast }) => {
           const ackBtn = document.createElement('button');
           ackBtn.type = 'button';
           ackBtn.className = 'btn-pc py-1 px-2 pc-small';
-          ackBtn.style.minBlockSize = '34px';
           ackBtn.textContent = 'Acknowledge';
           ackBtn.addEventListener('click', () => {
             incidentState.transitionIncident(item.id, 'acknowledged');
@@ -191,7 +190,6 @@ boot(({ store, data, render, permissions, incidentState, toast }) => {
         const openLink = document.createElement('a');
         openLink.href = `../incidents/incident_detail.html?id=${item.id}`;
         openLink.className = 'btn-pc-tint py-1 px-2 pc-small';
-        openLink.style.minBlockSize = '34px';
         openLink.textContent = 'Open';
         actionsSlot.appendChild(openLink);
       }
@@ -273,7 +271,6 @@ boot(({ store, data, render, permissions, incidentState, toast }) => {
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = site.armed ? 'btn-pc-confirm py-1 px-3 pc-small' : 'btn-pc-tint py-1 px-3 pc-small';
-          btn.style.minBlockSize = '36px';
           btn.textContent = site.armed ? `Armed (${site.armedUntil})` : 'Arm site';
           btn.addEventListener('click', () => {
             store.toggleSiteArmed(site.id);

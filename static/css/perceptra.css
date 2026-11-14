@@ -2926,3 +2926,35 @@ dialog::backdrop {
   letter-spacing: -0.04em;
   color: var(--pc-night-indigo);
 }
+
+/* ==========================================================================
+   18. Mobile Touch Target Accessibility Pass (Milestone M9: F-28)
+   ========================================================================== */
+
+@media (max-width: 767.98px) {
+  button.btn,
+  a.btn,
+  .btn-pc,
+  .btn-pc-tint,
+  .btn-pc-confirm,
+  .btn-pc-danger,
+  .btn-pc-on,
+  .btn-pc-on-ghost,
+  button.pc-chip-ai,
+  .pc-dev-chip,
+  .pc-period-btn,
+  [role="tab"],
+  .form-select,
+  .form-control:not(textarea) {
+    min-block-size: 44px;
+    min-inline-size: 44px;
+  }
+
+  button.btn,
+  a.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+  }
+}
