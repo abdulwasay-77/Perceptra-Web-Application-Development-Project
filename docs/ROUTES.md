@@ -32,19 +32,20 @@ This table maps every Phase 1 static mockup file in `templates/` to its Phase 2 
 | 19 | Member App | Camera detail | `sites/camera_detail.html` | `/app/cameras/<id>/` | `sites.CameraDetailView` | `app` | `dashboard.view` (edit: `site.manage`) |
 | 20 | Member App | Webcam broadcast | `webcam/broadcast.html` | `/app/cameras/<id>/webcam/` | `webcam.BroadcastView` | `app` | `site.manage` |
 | 21 | Member App | Analytics | `analytics/analytics.html` | `/app/analytics/` | `analytics.AnalyticsView` | `app` | `analytics.view` |
-| 22 | Settings | Profile | `settings/profile.html` | `/app/settings/profile/` | `accounts.ProfileView` | `app` | `dashboard.view` (logged in) |
-| 23 | Settings | Notifications | `settings/notifications.html` | `/app/settings/notifications/` | `alerts.NotificationSettingsView` | `app` | `dashboard.view` (logged in) |
-| 24 | Settings | Organisation | `settings/organisation.html` | `/app/settings/organisation/` | `accounts.OrganisationView` | `app` | `org.settings` (owner) |
+| 22 | Settings | Profile | `settings/profile.html` | `/app/settings/profile/` | `accounts.ProfileView` | `app` | `logged_in` |
+| 23 | Settings | Notifications | `settings/notifications.html` | `/app/settings/notifications/` | `alerts.NotificationSettingsView` | `app` | `logged_in` |
+| 24 | Settings | Organisation | `settings/organisation.html` | `/app/settings/organisation/` | `accounts.OrganisationView` | `app` | `org.manage` (owner) |
 | 25 | Settings | Team | `settings/team.html` | `/app/settings/team/` | `accounts.TeamView` | `app` | `team.manage` (owner, manager) |
 | 26 | Settings | Billing | `settings/billing.html` | `/app/settings/billing/` | `billing.BillingView` | `app` | `billing.manage` (owner) |
 | 27 | Settings | Audit log | `settings/audit.html` | `/app/settings/audit/` | `audit.AuditLogView` | `app` | `audit.view` (owner) |
 | 28 | Public Links | Evidence share portal | `public/share_portal.html` | `/e/<token>/` | `incidents.SharePortalView` | `bare` | Valid link (+ PIN) |
 | 29 | Public Links | Verify evidence | `public/verify.html` | `/verify/` | `incidents.VerifyView` | `bare` | Public |
 | 30 | Public Links | Email acknowledge | `public/email_ack.html` | `/a/<token>/` | `alerts.EmailAckView` | `bare` | Signed link (24h, single use) |
-| 31 | Ops | Platform dashboard | `ops/platform.html` | `/ops/` | `audit.PlatformView` | `ops` | `ops.staff` (Platform admin) |
-| 32 | Ops | AI usage | `ops/ai_usage.html` | `/ops/usage/` | `audit.UsageView` | `ops` | `ops.staff` (Platform admin) |
-| 33 | Ops | Model Lab | `ops/model_lab.html` | `/ops/models/` | `modellab.ModelLabView` | `ops` | `ops.staff` (Platform admin) |
-| 34 | Ops | Labelling queue | `ops/labelling.html` | `/ops/labelling/` | `modellab.LabellingView` | `ops` | `ops.staff` (Platform admin) |
+| 31 | Ops | Platform dashboard | `ops/platform.html` | `/ops/` | `audit.PlatformView` | `ops` | `ops.view` (Phase 1) / `ops.staff` (Platform admin) |
+| 32 | Ops | AI usage | `ops/ai_usage.html` | `/ops/usage/` | `audit.UsageView` | `ops` | `ops.view` (Phase 1) / `ops.staff` (Platform admin) |
+| 33 | Ops | Model Lab | `ops/model_lab.html` | `/ops/models/` | `modellab.ModelLabView` | `ops` | `ops.view` (Phase 1) / `ops.staff` (Platform admin) |
+| 34 | Ops | Labelling queue | `ops/labelling.html` | `/ops/labelling/` | `modellab.LabellingView` | `ops` | `ops.view` (Phase 1) / `ops.staff` (Platform admin) |
+| 35 | Ops | Django Admin Console (placeholder) | `ops/django_admin.html` | `/ops/admin/` | `django.contrib.admin` | `ops` | `ops.view` (Phase 1) / `is_staff` (Platform admin) |
 | — | Emails | Alert email | `emails/alert.html` (`.txt`) | *(Email template)* | `alerts.emails.send_alert` | `bare` | — |
 | — | Emails | Clip ready email | `emails/clip_ready.html` (`.txt`) | *(Email template)* | `alerts.emails.send_clip_ready` | `bare` | — |
 | — | Emails | Verify email | `emails/verify_email.html` (`.txt`) | *(Email template)* | `accounts.emails.send_verify` | `bare` | — |
