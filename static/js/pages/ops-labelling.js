@@ -123,7 +123,7 @@ boot(({ data, toast }) => {
             data-select-clip="${idx}"
           >
             <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
-              <span class="font-monospace fw-bold small">${escapeHtml(clip.incidentId)}</span>
+              <span class="font-monospace fw-bold small text-nowrap flex-shrink-0">${escapeHtml(clip.incidentId)}</span>
               ${formatLabelBadge(clip.humanLabel)}
             </div>
             <div class="small fw-semibold">${escapeHtml(clip.camera)}</div>
