@@ -14,6 +14,8 @@
 
 import { boot } from '../../app.js';
 import * as store from '../../core/store.js';
+import * as urls from '../../core/urls.js';
+import * as render from '../../core/render.js';
 import { escapeHtml } from '../../core/format.js';
 import { can } from '../../core/permissions.js';
 import { showToast } from '../../core/toast.js';
@@ -27,20 +29,18 @@ let countdownSeconds = 15 * 60; // 15 minutes
 let scheduleEditorInstance = null;
 
 export function initSiteDetail() {
-  const params = new URLSearchParams(window.location.search);
-  const state = store.getState();
-
-  currentSiteId = params.get('id') || (state.sites[0] ? state.sites[0].id : 'site-saddar');
-  let site = store.getSiteById(currentSiteId);
+  const params = urls.currentParams();
+  currentSiteId = params.id;
+  const site = currentSiteId ? store.getSiteById(currentSiteId) : null;
 
   if (!site) {
-    if (state.sites.length > 0) {
-      site = state.sites[0];
-      currentSiteId = site.id;
-    } else {
-      window.location.href = 'site_list.html';
-      return;
-    }
+    render.renderNotFound(document.getElementById('main-content'), {
+      title: "We couldn't find that site.",
+      message: 'The site ID is missing or does not belong to your organisation.',
+      backRoute: 'sites:list',
+      backLabel: 'Back to sites'
+    });
+    return;
   }
 
   renderSiteDetail();
@@ -60,7 +60,7 @@ export function initSiteDetail() {
   }, 15000);
 
   // If ?pair=1 in URL (e.g. from new site creation), automatically pop pairing modal
-  if (params.get('pair') === '1') {
+  if (params.pair === '1') {
     openPairingModal();
   }
 }
@@ -138,11 +138,12 @@ export function renderSiteDetail() {
   const camerasDiscoverBtn = document.getElementById('cameras-discover-btn');
   const camerasAddBtn = document.getElementById('cameras-add-btn');
 
-  const siteQuery = `site=${encodeURIComponent(site.id)}`;
-  if (discoverLink) discoverLink.href = `discovery.html?${siteQuery}`;
-  if (addCameraLink) addCameraLink.href = `camera_new.html?${siteQuery}`;
-  if (camerasDiscoverBtn) camerasDiscoverBtn.href = `discovery.html?${siteQuery}`;
-  if (camerasAddBtn) camerasAddBtn.href = `camera_new.html?${siteQuery}`;
+  const discoverUrl = urls.url('sites:discover', { site: site.id });
+  const addCameraUrl = urls.url('sites:camera_new', { site: site.id });
+  if (discoverLink) discoverLink.href = discoverUrl;
+  if (addCameraLink) addCameraLink.href = addCameraUrl;
+  if (camerasDiscoverBtn) camerasDiscoverBtn.href = discoverUrl;
+  if (camerasAddBtn) camerasAddBtn.href = addCameraUrl;
 
   // Agent Card Rendering
   renderAgentCard(site);
@@ -273,13 +274,14 @@ function renderCamerasTable(site) {
   }
 
   if (siteCameras.length === 0) {
+    const addCamUrl = urls.url('sites:camera_new', { site: site.id });
     tbody.innerHTML = `
       <tr>
         <td colspan="6" class="text-center py-4 pc-text-secondary">
           <i class="bi bi-camera-video-off fs-4 d-block mb-2 text-muted" aria-hidden="true"></i>
           No cameras attached to this site.
           <div class="mt-2">
-            <a href="camera_new.html?site=${encodeURIComponent(site.id)}" class="btn-pc-tint btn-sm">Add First Camera</a>
+            <a href="${escapeHtml(addCamUrl)}" class="btn-pc-tint btn-sm">Add First Camera</a>
           </div>
         </td>
       </tr>
@@ -290,7 +292,10 @@ function renderCamerasTable(site) {
   tbody.innerHTML = siteCameras.map((cam, idx) => {
     const isOnline = cam.status === 'online';
     const isAlerting = cam.alerting;
-    const isWebcam = cam.sourceType === 'browser_webcam';
+    const isWebcam = cam.sourceType === 'webcam' || cam.sourceType === 'browser_webcam';
+    const detailUrl = urls.url('sites:camera_detail', { id: cam.id });
+    const liveUrl = urls.url('monitoring:live', { id: cam.id });
+    const broadcastUrl = urls.url('webcam:broadcast', { id: cam.id });
 
     return `
       <tr data-camera-id="${escapeHtml(cam.id)}">
@@ -299,7 +304,7 @@ function renderCamerasTable(site) {
           <div class="d-flex align-items-center gap-2">
             <i class="bi ${isWebcam ? 'bi-webcam text-info' : 'bi-camera-video text-primary'}" aria-hidden="true"></i>
             <div>
-              <a href="../sites/camera_detail.html?id=${encodeURIComponent(cam.id)}" class="fw-medium text-decoration-none pc-text-primary hover-underline">
+              <a href="${escapeHtml(detailUrl)}" class="fw-medium text-decoration-none pc-text-primary hover-underline">
                 ${escapeHtml(cam.name)}
               </a>
               ${isWebcam ? '<span class="badge bg-info-subtle text-info pc-small ms-1">Browser Webcam</span>' : ''}
@@ -328,16 +333,16 @@ function renderCamerasTable(site) {
         </td>
         <td class="text-end">
           <div class="d-inline-flex align-items-center gap-1">
-            <a href="../monitoring/live_view.html?cam=${encodeURIComponent(cam.id)}" class="btn-pc-tint btn-sm py-1 px-2" title="Live stream">
+            <a href="${escapeHtml(liveUrl)}" class="btn-pc-tint btn-sm py-1 px-2" title="Live stream">
               <i class="bi bi-play-circle" aria-hidden="true"></i>
               <span class="d-none d-md-inline ms-1">Live</span>
             </a>
-            <a href="../sites/camera_detail.html?id=${encodeURIComponent(cam.id)}" class="btn-pc-tint btn-sm py-1 px-2" title="Configure & Zones">
+            <a href="${escapeHtml(detailUrl)}" class="btn-pc-tint btn-sm py-1 px-2" title="Configure & Zones">
               <i class="bi bi-sliders" aria-hidden="true"></i>
               <span class="d-none d-md-inline ms-1">Zones</span>
             </a>
             ${isWebcam ? `
-              <a href="../webcam/broadcast.html?cam=${encodeURIComponent(cam.id)}" class="btn-pc-tint btn-sm py-1 px-2 text-info" title="Broadcast feed">
+              <a href="${escapeHtml(broadcastUrl)}" class="btn-pc-tint btn-sm py-1 px-2 text-info" title="Broadcast feed">
                 <i class="bi bi-broadcast" aria-hidden="true"></i>
               </a>
             ` : ''}
@@ -529,7 +534,7 @@ function setupEventListeners() {
       const siteName = site.name;
       store.deleteSite(currentSiteId);
       flash('info', `Site "${siteName}" and attached cameras were permanently deleted.`);
-      window.location.href = 'site_list.html';
+      urls.go('sites:list');
     });
   }
 }

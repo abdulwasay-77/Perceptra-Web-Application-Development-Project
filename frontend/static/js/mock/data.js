@@ -6,6 +6,7 @@
 
 export const DEMO_NOW_ISO = '2026-12-04T21:44:00+05:00';
 export const DEMO_DATE_DISPLAY = 'Friday, 4 December 2026 · 21:44 PKT';
+export const SEED_VERSION = '2026-11-14-v2.0';
 
 export const UX_COPY = {
   emptyDashboard:
@@ -56,6 +57,7 @@ export const ORGANISATION = {
   id: 'org-alnoor',
   name: 'Al-Noor Mobile & Electronics',
   slug: 'alnoor-electronics',
+  city: 'Karachi',
   location: 'Saddar, Karachi',
   address: 'Shop 14, Abdullah Haroon Road, Saddar, Karachi 74400',
   timezone: 'Asia/Karachi',
@@ -75,8 +77,176 @@ export const ORGANISATION = {
   webcamsUsed: 1,
   webcamsLimit: 2,
   aiSummariesUsed: 142,
-  aiSummariesLimit: 500
+  aiSummariesLimit: 500,
+  subscription: {
+    planId: 'business',
+    status: 'active',
+    trialEndsAt: null,
+    currentPeriodEnd: '2026-12-31'
+  }
 };
+
+export const ORGANISATIONS = [
+  ORGANISATION,
+  {
+    id: 'org-alnoor-wh',
+    name: 'Al-Noor Distribution Warehouse',
+    slug: 'alnoor-warehouse',
+    city: 'Korangi, Karachi',
+    location: 'Korangi, Karachi',
+    address: 'Plot 22, Sector 15, Korangi Industrial Area, Karachi',
+    timezone: 'Asia/Karachi',
+    planId: 'trial',
+    planName: 'Trial',
+    planPricePkr: 0,
+    status: 'trialing',
+    trialDaysLeft: 14,
+    retentionDays: 7,
+    escalationWaitMinutes: 3,
+    trainingDataOptIn: false,
+    camerasUsed: 0,
+    camerasLimit: 2,
+    sitesUsed: 0,
+    sitesLimit: 1,
+    liveStreamsLimit: 1,
+    webcamsUsed: 0,
+    webcamsLimit: 1,
+    aiSummariesUsed: 0,
+    aiSummariesLimit: 20,
+    subscription: {
+      planId: 'trial',
+      status: 'trialing',
+      trialEndsAt: '2026-12-18T21:44:00+05:00',
+      currentPeriodEnd: '2026-12-18'
+    }
+  }
+];
+
+export const USERS = [
+  {
+    id: 'usr-hina',
+    name: 'Hina Khan',
+    initials: 'HK',
+    title: 'Managing Director',
+    email: 'hina@alnoor.example',
+    phone: '+92 300 8214401',
+    twoFactorEnabled: true,
+    isStaff: false,
+    browserNotifications: true,
+    soundEnabled: true,
+    dailyDigest: true
+  },
+  {
+    id: 'usr-ali',
+    name: 'Ali Raza',
+    initials: 'AR',
+    title: 'Branch Security Manager',
+    email: 'ali@alnoor.example',
+    phone: '+92 321 2491088',
+    twoFactorEnabled: true,
+    isStaff: false,
+    browserNotifications: true,
+    soundEnabled: true,
+    dailyDigest: true
+  },
+  {
+    id: 'usr-bilal',
+    name: 'Bilal Ahmed',
+    initials: 'BA',
+    title: 'Night Guard (Control Room)',
+    email: 'bilal@alnoor.example',
+    phone: '+92 333 3901120',
+    twoFactorEnabled: false,
+    isStaff: false,
+    browserNotifications: true,
+    soundEnabled: true,
+    dailyDigest: false
+  },
+  {
+    id: 'usr-sana',
+    name: 'Sana Iqbal',
+    initials: 'SI',
+    title: 'Senior Accountant',
+    email: 'sana@alnoor.example',
+    phone: '+92 345 8110294',
+    twoFactorEnabled: false,
+    isStaff: false,
+    browserNotifications: false,
+    soundEnabled: false,
+    dailyDigest: true
+  },
+  {
+    id: 'usr-usman',
+    name: 'Usman Tariq',
+    initials: 'UT',
+    title: 'Perceptra ML & Ops Lead',
+    email: 'usman@perceptra.example',
+    phone: '+92 301 5550199',
+    twoFactorEnabled: true,
+    isStaff: true,
+    browserNotifications: true,
+    soundEnabled: true,
+    dailyDigest: true
+  }
+];
+
+export const MEMBERSHIPS = [
+  {
+    id: 'mem-hina-alnoor',
+    userId: 'usr-hina',
+    orgId: 'org-alnoor',
+    role: 'owner',
+    roleLabel: 'Owner',
+    status: 'active',
+    lastLogin: '21:43:12',
+    alertEmails: 'From High',
+    alertMinLevel: 'high'
+  },
+  {
+    id: 'mem-hina-wh',
+    userId: 'usr-hina',
+    orgId: 'org-alnoor-wh',
+    role: 'manager',
+    roleLabel: 'Manager',
+    status: 'active',
+    lastLogin: 'Yesterday',
+    alertEmails: 'From High',
+    alertMinLevel: 'high'
+  },
+  {
+    id: 'mem-ali-alnoor',
+    userId: 'usr-ali',
+    orgId: 'org-alnoor',
+    role: 'manager',
+    roleLabel: 'Manager',
+    status: 'active',
+    lastLogin: '21:38:04',
+    alertEmails: 'From Medium',
+    alertMinLevel: 'medium'
+  },
+  {
+    id: 'mem-bilal-alnoor',
+    userId: 'usr-bilal',
+    orgId: 'org-alnoor',
+    role: 'operator',
+    roleLabel: 'Operator',
+    status: 'active',
+    lastLogin: '21:44:00',
+    alertEmails: 'Dashboard plus email from High',
+    alertMinLevel: 'high'
+  },
+  {
+    id: 'mem-sana-alnoor',
+    userId: 'usr-sana',
+    orgId: 'org-alnoor',
+    role: 'viewer',
+    roleLabel: 'Viewer',
+    status: 'active',
+    lastLogin: '18:15:30',
+    alertEmails: '—',
+    alertMinLevel: 'none'
+  }
+];
 
 export const MEMBERS = [
   {
@@ -158,7 +328,7 @@ export const MEMBERS = [
     role: 'platform_admin',
     roleLabel: 'Platform admin',
     title: 'Perceptra ML & Ops Lead',
-    email: 'usman@perceptra.pk',
+    email: 'usman@perceptra.example',
     phone: '+92 301 5550199',
     alertEmails: 'Platform Ops',
     alertMinLevel: 'critical',

@@ -28,8 +28,8 @@
         <!-- Breadcrumb & Header -->
         <nav aria-label="Breadcrumb" class="mb-3">
           <ol class="breadcrumb pc-breadcrumb mb-0">
-            <li class="breadcrumb-item"><a href="site_list.html">Sites</a></li>
-            <li class="breadcrumb-item"><a href="site_detail.html?id=site-saddar" id="cam-breadcrumb-site">Saddar branch</a></li>
+            <li class="breadcrumb-item"><a data-url="sites:list" href="#">Sites</a></li>
+            <li class="breadcrumb-item"><a data-url="sites:detail" data-url-id="site-saddar" href="#" id="cam-breadcrumb-site">Saddar branch</a></li>
             <li class="breadcrumb-item active" id="cam-breadcrumb-name" aria-current="page">Cash counter</li>
           </ol>
         </nav>
@@ -51,11 +51,11 @@
           </div>
 
           <div class="d-flex flex-wrap align-items-center gap-2">
-            <a href="../monitoring/live_view.html?cam=cam-2" class="btn-pc" id="cam-view-live-btn">
+            <a data-url="monitoring:live" data-url-id="cam-2" href="#" class="btn-pc" id="cam-view-live-btn">
               <i class="bi bi-play-circle me-1" aria-hidden="true"></i>
               <span>Open Live View</span>
             </a>
-            <a href="../webcam/broadcast.html?cam=cam-2" class="btn-pc-tint d-none" id="cam-webcam-broadcast-btn">
+            <a data-url="webcam:broadcast" data-url-id="cam-2" href="#" class="btn-pc-tint d-none" id="cam-webcam-broadcast-btn">
               <i class="bi bi-broadcast me-1 text-info" aria-hidden="true"></i>
               <span>Broadcast Webcam</span>
             </a>
@@ -102,7 +102,7 @@
                   <strong>Browser Webcam Feed.</strong> This camera runs directly via browser WebRTC/getUserMedia rather than an on-premise CCTV agent.
                 </div>
               </div>
-              <a href="../webcam/broadcast.html?cam=cam-2" class="btn-pc-tint btn-sm">Open Broadcast Page</a>
+              <a data-url="webcam:broadcast" data-url-id="cam-2" href="#" class="btn-pc-tint btn-sm">Open Broadcast Page</a>
             </div>
 
             <div class="row g-4">

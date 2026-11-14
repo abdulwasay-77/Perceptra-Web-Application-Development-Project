@@ -28,8 +28,8 @@
         <!-- Breadcrumb & Header -->
         <nav aria-label="Breadcrumb" class="mb-3">
           <ol class="breadcrumb pc-breadcrumb mb-0">
-            <li class="breadcrumb-item"><a href="site_list.html">Sites</a></li>
-            <li class="breadcrumb-item"><a href="site_detail.html?id=site-saddar" id="cam-new-site-breadcrumb">Saddar branch</a></li>
+            <li class="breadcrumb-item"><a data-url="sites:list" href="#">Sites</a></li>
+            <li class="breadcrumb-item"><a data-url="sites:detail" data-url-id="site-saddar" href="#" id="cam-new-site-breadcrumb">Saddar branch</a></li>
             <li class="breadcrumb-item active" aria-current="page">Add Camera</li>
           </ol>
         </nav>
@@ -40,7 +40,7 @@
             <h1 class="pc-page-title mb-0">Add Camera</h1>
           </div>
           <div class="d-flex align-items-center gap-2">
-            <a href="discovery.html?site=site-saddar" class="btn-pc-tint" id="cam-new-discovery-link">
+            <a data-url="sites:discover" data-url-site="site-saddar" href="#" class="btn-pc-tint" id="cam-new-discovery-link">
               <i class="bi bi-radar me-1" aria-hidden="true"></i>
               <span>Discover ONVIF</span>
             </a>
@@ -56,7 +56,7 @@
               <span id="cam-plan-limit-copy">Your Starter plan allows 4 cameras. Upgrade to add more, or disable a camera first.</span>
             </div>
           </div>
-          <a href="../settings/billing.html" class="btn-pc-tint btn-sm">Upgrade Plan</a>
+          <a data-url="settings:billing" href="#" class="btn-pc-tint btn-sm">Upgrade Plan</a>
         </div>
 
         <!-- Webcam Limit Alert (Section 7.3) -->
@@ -68,7 +68,7 @@
               <span id="cam-webcam-limit-copy">Your plan allows 1 browser webcam. Upgrade to add more.</span>
             </div>
           </div>
-          <a href="../settings/billing.html" class="btn-pc-tint btn-sm">Upgrade Plan</a>
+          <a data-url="settings:billing" href="#" class="btn-pc-tint btn-sm">Upgrade Plan</a>
         </div>
 
         <form id="new-camera-form" novalidate>
@@ -257,7 +257,7 @@
               <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>
               <span>Save Camera &amp; Configure Zones</span>
             </button>
-            <a href="site_detail.html?id=site-saddar" class="btn-pc-tint" id="cam-cancel-link">Cancel</a>
+            <a data-url="sites:detail" data-url-id="site-saddar" href="#" class="btn-pc-tint" id="cam-cancel-link">Cancel</a>
           </div>
         </form>
       </main>

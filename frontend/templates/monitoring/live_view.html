@@ -29,7 +29,7 @@
         <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
           <div>
             <nav aria-label="Breadcrumb" class="pc-small mb-1">
-              <a href="camera_wall.html" class="text-decoration-none pc-text-secondary">Cameras</a>
+              <a data-url="monitoring:wall" href="#" class="text-decoration-none pc-text-secondary">Cameras</a>
               <span class="mx-1 pc-text-muted">/</span>
               <span class="fw-semibold text-dark" id="lv-breadcrumb-name">Cash counter</span>
             </nav>
@@ -52,11 +52,11 @@
               <option value="cam-4">4. Back door (Offline)</option>
             </select>
 
-            <a href="../sites/camera_detail.html?id=cam-2" class="btn-pc-tint" id="lv-edit-zones-link" data-perm="site.manage">
+            <a data-url="sites:camera_detail" data-url-id="cam-2" href="#" class="btn-pc-tint" id="lv-edit-zones-link" data-perm="site.manage">
               <i class="bi bi-bounding-box" aria-hidden="true"></i>
               <span>Zones &amp; Detectors</span>
             </a>
-            <a href="live_grid.html" class="btn-pc-tint">
+            <a data-url="monitoring:grid" href="#" class="btn-pc-tint">
               <i class="bi bi-grid-3x3-gap" aria-hidden="true"></i>
               <span>Multi-Stream Grid</span>
             </a>
@@ -79,7 +79,7 @@
               <button type="button" class="btn-pc-on-ghost" id="lv-close-other-stream-btn">
                 Close oldest stream &amp; watch here
               </button>
-              <a href="../settings/billing.html" class="btn-pc-on" data-perm="billing.manage">Upgrade plan</a>
+              <a data-url="settings:billing" href="#" class="btn-pc-on" data-perm="billing.manage">Upgrade plan</a>
             </div>
           </div>
         </section>
@@ -180,7 +180,7 @@
                   </div>
                   <div class="d-flex align-items-center justify-content-between gap-2">
                     <span data-slot="status-badge"></span>
-                    <a href="#" class="btn-pc-tint py-1 px-3 pc-small" data-alert-open-link>Open clip →</a>
+                    <a href="#" class="btn-pc-tint py-1 px-3 pc-small" data-url="incidents:detail" data-alert-open-link>Open clip →</a>
                   </div>
                 </article>
               </template>

@@ -26,7 +26,7 @@
           <button type="button" id="ea-confirm-btn" class="btn btn-primary btn-lg" style="min-height: 48px;">
             <i class="bi bi-check2-circle me-2" aria-hidden="true"></i>Confirm &amp; stop escalation
           </button>
-          <a href="../incidents/incident_detail.html?id=INC-0042" data-ea-detail-link class="btn btn-outline-secondary" style="min-height: 44px;">Inspect clip first in app</a>
+          <a data-url="incidents:detail" data-url-id="INC-0042" href="#" data-ea-detail-link class="btn btn-outline-secondary" style="min-height: 44px;">Inspect clip first in app</a>
         </div>
       </div>
 
@@ -39,8 +39,8 @@
         <p class="small text-secondary mb-2" data-ea-inc-summary></p>
         <p id="ea-done-copy" class="mb-4"></p>
         <div class="d-grid gap-2">
-          <a href="../incidents/incident_detail.html?id=INC-0042" data-ea-detail-link class="btn btn-primary btn-lg" style="min-height: 44px;">Open incident clip &amp; details</a>
-          <a href="../monitoring/dashboard.html" class="btn btn-outline-secondary" style="min-height: 44px;">Open live dashboard</a>
+          <a data-url="incidents:detail" data-url-id="INC-0042" href="#" data-ea-detail-link class="btn btn-primary btn-lg" style="min-height: 44px;">Open incident clip &amp; details</a>
+          <a data-url="monitoring:dashboard" href="#" class="btn btn-outline-secondary" style="min-height: 44px;">Open live dashboard</a>
         </div>
       </div>
 
@@ -54,7 +54,7 @@
         <p class="text-secondary mb-4">
           This quick-acknowledge token has already been used by <strong id="ea-used-actor">Ali Raza</strong>. Escalation has been stopped.
         </p>
-        <a href="../incidents/incident_detail.html?id=INC-0042" data-ea-detail-link class="btn btn-primary w-100" style="min-height: 44px;">View incident timeline</a>
+        <a data-url="incidents:detail" data-url-id="INC-0042" href="#" data-ea-detail-link class="btn btn-primary w-100" style="min-height: 44px;">View incident timeline</a>
       </div>
 
       <!-- Expired State (?state=expired) -->
@@ -67,7 +67,7 @@
         <p class="text-secondary mb-4">
           One-tap email links expire after 24 hours for account safety. Sign in to Perceptra to update this incident.
         </p>
-        <a href="../accounts/login.html" class="btn btn-primary w-100" style="min-height: 44px;">Sign in to Perceptra</a>
+        <a data-url="accounts:login" href="#" class="btn btn-primary w-100" style="min-height: 44px;">Sign in to Perceptra</a>
       </div>
     </section>
   </main>

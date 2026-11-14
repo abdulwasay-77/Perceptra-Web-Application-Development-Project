@@ -34,7 +34,7 @@
               <span class="pc-small pc-text-secondary">Upgrade to Starter or Business so 24/7 threat detection and evidence retention continue without interruption.</span>
             </div>
           </div>
-          <a href="../settings/billing.html" class="btn-pc" data-perm="billing.manage">Upgrade plan</a>
+          <a data-url="settings:billing" href="#" class="btn-pc" data-perm="billing.manage">Upgrade plan</a>
         </section>
 
         <!-- 2. Subscription Expired Banner (shown when ?state=expired — exact copy Sec 7.3) -->
@@ -46,7 +46,7 @@
               <span class="pc-small pc-text-secondary">Historical clips and SHA-256 evidence reports remain accessible during your 30-day grace window.</span>
             </div>
           </div>
-          <a href="../settings/billing.html" class="btn-pc-danger" data-perm="billing.manage">Renew subscription</a>
+          <a data-url="settings:billing" href="#" class="btn-pc-danger" data-perm="billing.manage">Renew subscription</a>
         </section>
 
         <!-- 3. Plan Limit Reached Banner (shown when ?state=limit_reached — exact copy Sec 7.3) -->
@@ -58,7 +58,7 @@
               <span class="pc-small pc-text-secondary">All 4 camera slots on Saddar branch are currently assigned.</span>
             </div>
           </div>
-          <a href="../settings/billing.html" class="btn-pc" data-perm="billing.manage">Upgrade to Business</a>
+          <a data-url="settings:billing" href="#" class="btn-pc" data-perm="billing.manage">Upgrade to Business</a>
         </section>
 
         <!-- 4. Welcome Gradient Hero Banner (Spec 12.4 & Fig. 21) -->
@@ -76,7 +76,7 @@
               </p>
             </div>
             <div class="d-flex flex-wrap align-items-center gap-2">
-              <a href="live_view.html?id=cam-2" class="btn-pc-on" data-perm="live.view">
+              <a data-url="monitoring:live" data-url-id="cam-2" href="#" class="btn-pc-on" data-perm="live.view">
                 <i class="bi bi-broadcast" aria-hidden="true"></i>
                 <span>Open live view</span>
               </a>
@@ -84,7 +84,7 @@
                 <i class="bi bi-eye" aria-hidden="true"></i>
                 <span>Viewer mode · Snapshots only</span>
               </span>
-              <a href="../incidents/incident_list.html" class="btn-pc-on-ghost">
+              <a data-url="incidents:list" href="#" class="btn-pc-on-ghost">
                 <i class="bi bi-shield-exclamation" aria-hidden="true"></i>
                 <span>All incidents</span>
               </a>
@@ -116,7 +116,7 @@
                   <h3 class="h6 fw-bold">Create a site</h3>
                   <p class="pc-small pc-text-secondary">Add your first shop, warehouse, or clinic branch and set its time zone.</p>
                 </div>
-                <a href="../sites/site_new.html" class="btn-pc w-100 mt-2">Create site</a>
+                <a data-url="sites:new" href="#" class="btn-pc w-100 mt-2">Create site</a>
               </div>
             </div>
             <div class="col-12 col-md-6 col-xl-3">
@@ -126,7 +126,7 @@
                   <h3 class="h6 fw-bold">Connect a camera</h3>
                   <p class="pc-small pc-text-secondary">Pair the Perceptra Agent for RTSP recorders or use this computer's webcam.</p>
                 </div>
-                <a href="../sites/camera_new.html" class="btn-pc-tint w-100 mt-2">Connect camera</a>
+                <a data-url="sites:camera_new" href="#" class="btn-pc-tint w-100 mt-2">Connect camera</a>
               </div>
             </div>
             <div class="col-12 col-md-6 col-xl-3">
@@ -136,7 +136,7 @@
                   <h3 class="h6 fw-bold">Draw zones</h3>
                   <p class="pc-small pc-text-secondary">Outline cash counters, restricted doors, or ignore areas like wall TVs.</p>
                 </div>
-                <a href="../sites/camera_detail.html?id=cam-2#zones" class="btn-pc-tint w-100 mt-2">Draw zones</a>
+                <a data-url="sites:camera_detail" data-url-id="cam-2" data-url-hash="zones" href="#" class="btn-pc-tint w-100 mt-2">Draw zones</a>
               </div>
             </div>
             <div class="col-12 col-md-6 col-xl-3">
@@ -146,7 +146,7 @@
                   <h3 class="h6 fw-bold">Check your alert email</h3>
                   <p class="pc-small pc-text-secondary">Send a test alert email and allow browser notifications for critical threats.</p>
                 </div>
-                <a href="../settings/notifications.html" class="btn-pc-tint w-100 mt-2">Test notifications</a>
+                <a data-url="settings:notifications" href="#" class="btn-pc-tint w-100 mt-2">Test notifications</a>
               </div>
             </div>
           </div>
@@ -251,7 +251,7 @@
                       <i class="bi bi-arrow-clockwise" aria-hidden="true"></i>
                       <span id="dash-refresh-cams-label">Refresh (30s)</span>
                     </button>
-                    <a href="camera_wall.html" class="btn-pc-on py-1 px-3 pc-small">
+                    <a data-url="monitoring:wall" href="#" class="btn-pc-on py-1 px-3 pc-small">
                       <i class="bi bi-grid-3x3-gap" aria-hidden="true"></i>
                       <span>Full camera wall</span>
                     </a>
@@ -274,7 +274,7 @@
                           <strong class="text-white" data-field="name">Cash counter</strong>
                           <span class="ms-1 text-white-50 pc-tabular" data-field="lastFrameTime">21:42:07</span>
                         </div>
-                        <a href="#" class="text-info text-decoration-none fw-semibold pc-small" data-cam-action-link>
+                        <a href="#" class="text-info text-decoration-none fw-semibold pc-small" data-url="monitoring:live" data-cam-action-link>
                           Live →
                         </a>
                       </div>
@@ -343,7 +343,7 @@
                       <i class="bi bi-download" aria-hidden="true"></i>
                       <span>Export CSV</span>
                     </button>
-                    <a href="../incidents/incident_list.html" class="btn-pc-tint py-1 px-3">
+                    <a data-url="incidents:list" href="#" class="btn-pc-tint py-1 px-3">
                       <span>View all 35</span>
                     </a>
                   </div>
@@ -371,7 +371,7 @@
                 <template id="dash-inc-row-tpl">
                   <tr>
                     <td data-label="Incident">
-                      <a href="#" class="fw-bold text-decoration-none pc-tabular" data-inc-link data-field="id">INC-0042</a>
+                      <a href="#" class="fw-bold text-decoration-none pc-tabular" data-url="incidents:detail" data-inc-link data-field="id">INC-0042</a>
                     </td>
                     <td data-label="Event &amp; Rule">
                       <div class="fw-semibold" data-field="event">Possible robbery</div>
@@ -399,7 +399,7 @@
                       Sites &amp; Arming
                     </h2>
                   </div>
-                  <a href="../sites/site_list.html" class="btn-pc-tint py-1 px-3 pc-small">Manage</a>
+                  <a data-url="sites:list" href="#" class="btn-pc-tint py-1 px-3 pc-small">Manage</a>
                 </div>
 
                 <div class="d-flex flex-column gap-3" id="dash-sites-list"></div>
@@ -409,7 +409,7 @@
                   <article class="p-3 rounded-3 border bg-light">
                     <div class="d-flex align-items-start justify-content-between gap-2 mb-2">
                       <div>
-                        <a href="#" class="fw-bold text-dark text-decoration-none d-block" data-site-link data-field="name">Saddar branch</a>
+                        <a href="#" class="fw-bold text-dark text-decoration-none d-block" data-url="sites:detail" data-site-link data-field="name">Saddar branch</a>
                         <span class="pc-small pc-text-secondary pc-tabular" data-field="agentStatusLabel">Agent online · v1.0.0 · CPU 38%</span>
                       </div>
                       <span data-slot="agent-badge"></span>

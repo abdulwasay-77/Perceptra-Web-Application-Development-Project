@@ -1,7 +1,7 @@
 <aside class="pc-sidebar" aria-label="Platform administration sidebar">
   <div>
     <!-- Brand Mark & Wordmark -->
-    <a data-href="templates/ops/platform.html" href="#" class="pc-brand">
+    <a data-url="ops:platform" href="#" class="pc-brand">
       <span class="pc-brand-mark" aria-hidden="true">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/>
@@ -27,7 +27,7 @@
     <nav aria-label="Platform administration">
       <ul class="pc-nav-list" role="list">
         <li>
-          <a class="pc-nav-link" data-nav-item="platform" data-href="templates/ops/platform.html" href="#">
+          <a class="pc-nav-link" data-nav-item="platform" data-url="ops:platform" href="#">
             <span class="d-inline-flex align-items-center gap-2">
               <i class="bi bi-speedometer2" aria-hidden="true"></i>
               <span>Platform</span>
@@ -35,7 +35,7 @@
           </a>
         </li>
         <li>
-          <a class="pc-nav-link" data-nav-item="model-lab" data-href="templates/ops/model_lab.html" href="#">
+          <a class="pc-nav-link" data-nav-item="model-lab" data-url="ops:models" href="#">
             <span class="d-inline-flex align-items-center gap-2">
               <i class="bi bi-boxes" aria-hidden="true"></i>
               <span>Model Lab</span>
@@ -43,7 +43,7 @@
           </a>
         </li>
         <li>
-          <a class="pc-nav-link" data-nav-item="labelling" data-href="templates/ops/labelling.html" href="#">
+          <a class="pc-nav-link" data-nav-item="labelling" data-url="ops:labelling" href="#">
             <span class="d-inline-flex align-items-center gap-2">
               <i class="bi bi-tags" aria-hidden="true"></i>
               <span>Labelling</span>
@@ -52,7 +52,7 @@
           </a>
         </li>
         <li>
-          <a class="pc-nav-link" data-nav-item="organisations" data-href="templates/ops/platform.html#orgs-section" href="#">
+          <a class="pc-nav-link" data-nav-item="organisations" data-url="ops:platform" data-url-hash="orgs-section" href="#">
             <span class="d-inline-flex align-items-center gap-2">
               <i class="bi bi-buildings" aria-hidden="true"></i>
               <span>Organisations</span>
@@ -60,7 +60,7 @@
           </a>
         </li>
         <li>
-          <a class="pc-nav-link" data-nav-item="ai-usage" data-href="templates/ops/ai_usage.html" href="#">
+          <a class="pc-nav-link" data-nav-item="ai-usage" data-url="ops:usage" href="#">
             <span class="d-inline-flex align-items-center gap-2">
               <i class="bi bi-stars" aria-hidden="true"></i>
               <span>AI usage</span>
@@ -68,7 +68,7 @@
           </a>
         </li>
         <li>
-          <a class="pc-nav-link" data-nav-item="health" data-href="templates/ops/platform.html#health-section" href="#">
+          <a class="pc-nav-link" data-nav-item="health" data-url="ops:platform" data-url-hash="health-section" href="#">
             <span class="d-inline-flex align-items-center gap-2">
               <i class="bi bi-heart-pulse" aria-hidden="true"></i>
               <span>Health</span>
@@ -76,7 +76,7 @@
           </a>
         </li>
         <li>
-          <a class="pc-nav-link" data-nav-item="django-admin" data-href="templates/ops/django_admin.html" href="#">
+          <a class="pc-nav-link" data-nav-item="django-admin" data-url="ops:admin" href="#">
             <span class="d-inline-flex align-items-center gap-2">
               <i class="bi bi-terminal" aria-hidden="true"></i>
               <span>Django admin</span>
@@ -94,9 +94,9 @@
       <span class="pc-badge pc-device-online on-night">● 99.94%</span>
     </div>
     <p class="pc-small text-white-50 mb-3">Active action model: <code>1.0.0 BiGRU</code> · Shadow: <code>2.0.0-rc1</code></p>
-    <a data-href="templates/monitoring/dashboard.html" href="#" class="btn-pc-on w-100">
-      <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
-      <span>Tenant dashboard</span>
-    </a>
+    <button type="button" class="btn-pc-on-ghost w-100" data-action="logout">
+      <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
+      <span>Log out</span>
+    </button>
   </div>
 </aside>

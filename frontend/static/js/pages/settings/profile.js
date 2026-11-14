@@ -6,7 +6,7 @@
 import { boot } from '../../app.js';
 import { syncSettingsSubnav } from './_common.js';
 
-boot(({ store, toast }) => {
+boot(({ store, data, session, urls, flash, toast }) => {
   const mainEl = document.getElementById('main-content');
   const rolePill = document.getElementById('profile-role-pill');
   const avatarInitials = document.getElementById('profile-avatar-initials');
@@ -76,7 +76,11 @@ boot(({ store, toast }) => {
     // Organisation switcher list
     if (orgListEl) {
       orgListEl.replaceChildren();
-      (state.userOrganisations || []).forEach((org) => {
+      const memberships = store.getMembershipsForUser(state.currentUserId);
+      memberships.forEach((m) => {
+        const org = m.organisation;
+        if (!org) return;
+        const isActive = org.id === state.currentOrgId;
         const row = document.createElement('div');
         row.className = 'p-3 rounded-3 border d-flex align-items-center justify-content-between gap-2';
 
@@ -86,10 +90,10 @@ boot(({ store, toast }) => {
         nameEl.textContent = org.name;
         const subEl = document.createElement('div');
         subEl.className = 'pc-small pc-text-secondary';
-        subEl.textContent = `${org.city} · Role: ${org.roleLabel}`;
+        subEl.textContent = `${org.city || 'Karachi'} · Role: ${data.ROLES[m.role]?.label || m.role}`;
         meta.append(nameEl, subEl);
 
-        if (org.active) {
+        if (isActive) {
           const activeBadge = document.createElement('span');
           activeBadge.className = 'pc-pill pc-pill--success';
           activeBadge.textContent = 'Current';
@@ -100,11 +104,11 @@ boot(({ store, toast }) => {
           switchBtn.className = 'btn-pc-tint btn-sm';
           switchBtn.textContent = 'Switch';
           switchBtn.addEventListener('click', () => {
-            store.switchUserOrganisation(org.id);
-            toast.showToast({
-              level: 'success',
-              title: `Switched active workspace to ${org.name}`
-            });
+            const res = session.switchOrganisation(org.id);
+            if (res.ok) {
+              flash('success', `Switched to ${org.name}.`);
+              urls.go('monitoring:dashboard');
+            }
           });
           row.append(meta, switchBtn);
         }

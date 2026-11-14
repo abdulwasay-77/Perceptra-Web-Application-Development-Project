@@ -69,6 +69,8 @@ boot(({ store, data, render, permissions, incidentState, toast }) => {
         subtitleEl.textContent = data.UX_COPY.emptyDashboard;
       } else if (state.scenarioState === 'expired') {
         subtitleEl.textContent = data.UX_COPY.subscriptionExpired;
+      } else if (!activeSite) {
+        subtitleEl.textContent = `${state.organisation?.name || 'Workspace'} has no sites configured yet · 0 cameras online · 0 open incidents today.`;
       } else {
         subtitleEl.textContent = `${activeSite.name} is ${armedPhrase} · 4 of 5 cameras online · ${openList.length} open incidents today.`;
       }

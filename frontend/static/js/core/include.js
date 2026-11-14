@@ -5,6 +5,8 @@
  * In Phase 2 (Django), [data-include] becomes {% include "partials/..." %}.
  */
 
+import { resolveDataUrls } from './urls.js';
+
 /**
  * Resolve a repository-root-relative path against body[data-root].
  * @param {string} targetPath
@@ -19,10 +21,12 @@ export function resolveRootPath(targetPath) {
 }
 
 /**
- * Rewrite [data-href] and [data-src] attributes inside rootEl using body[data-root].
+ * Rewrite [data-url], [data-href] and [data-src] attributes inside rootEl using body[data-root].
  * @param {ParentNode} [rootEl=document]
  */
 export function resolveDataLinks(rootEl = document) {
+  resolveDataUrls(rootEl);
+
   rootEl.querySelectorAll('[data-href]').forEach((el) => {
     const target = el.getAttribute('data-href');
     if (target) {

@@ -16,7 +16,7 @@ import { drawSceneToCanvas } from '../../components/scene.js';
 const OPEN_STATUSES = ['new', 'acknowledged', 'investigating', 'confirmed'];
 const LEVEL_RANK = { critical: 4, high: 3, medium: 2, low: 1 };
 
-boot(({ store, render, permissions, incidentState, modal, toast }) => {
+boot(({ store, urls, render, permissions, incidentState, modal, toast }) => {
   const tbody = document.getElementById('inc-tbody');
   const emptyState = document.getElementById('inc-empty-state');
   const tableWrapper = document.getElementById('inc-table-wrapper');
@@ -696,11 +696,26 @@ boot(({ store, render, permissions, incidentState, modal, toast }) => {
     });
   }
 
+  function syncFiltersToUrl() {
+    const valOrNull = (sel) => (sel && sel.value && sel.value !== 'all' ? sel.value : null);
+    const qVal = (nlInput?.value || '').trim();
+    urls.syncUrlState({
+      status: valOrNull(statusSelect),
+      level: valOrNull(levelSelect),
+      type: valOrNull(eventSelect),
+      site: valOrNull(siteSelect),
+      camera: valOrNull(cameraSelect),
+      window: valOrNull(dateSelect),
+      q: qVal || null
+    });
+  }
+
   // Bind structured filter selects
   [statusSelect, levelSelect, eventSelect, siteSelect, cameraSelect, dateSelect].forEach((sel) => {
     if (sel) {
       sel.addEventListener('change', () => {
         selectedIds.clear();
+        syncFiltersToUrl();
         renderPage();
       });
     }
@@ -712,6 +727,7 @@ boot(({ store, render, permissions, incidentState, modal, toast }) => {
       e.preventDefault();
       parseNaturalLanguageQuery(nlInput.value);
       selectedIds.clear();
+      syncFiltersToUrl();
       renderPage();
     });
   }
@@ -723,6 +739,7 @@ boot(({ store, render, permissions, incidentState, modal, toast }) => {
       if (nlInput) nlInput.value = query;
       parseNaturalLanguageQuery(query);
       selectedIds.clear();
+      syncFiltersToUrl();
       renderPage();
     });
   });
@@ -731,6 +748,7 @@ boot(({ store, render, permissions, incidentState, modal, toast }) => {
     resetFiltersSilent();
     if (nlInput) nlInput.value = '';
     selectedIds.clear();
+    syncFiltersToUrl();
     renderPage();
   }
 
@@ -843,19 +861,21 @@ boot(({ store, render, permissions, incidentState, modal, toast }) => {
     exportCsvBtn.addEventListener('click', exportFilteredToCsv);
   }
 
-  // Check URL query parameters (?q=... or ?status=... or ?view=loading)
-  const params = new URLSearchParams(window.location.search);
-  if (params.get('view') === 'loading') {
+  // Check URL query parameters (?q=..., ?status=..., ?level=..., ?type=..., ?site=..., ?camera=..., ?window=..., ?view=loading)
+  const params = urls.currentParams();
+  if (params.view === 'loading') {
     isLoadingView = true;
   }
-  if (params.get('status') && statusSelect) {
-    statusSelect.value = params.get('status');
+  if (params.q) {
+    if (nlInput) nlInput.value = params.q;
+    parseNaturalLanguageQuery(params.q);
   }
-  if (params.get('q')) {
-    const qParam = params.get('q');
-    if (nlInput) nlInput.value = qParam;
-    parseNaturalLanguageQuery(qParam);
-  }
+  if (params.status && statusSelect) statusSelect.value = params.status;
+  if (params.level && levelSelect) levelSelect.value = params.level;
+  if (params.type && eventSelect) eventSelect.value = params.type;
+  if (params.site && siteSelect) siteSelect.value = params.site;
+  if (params.camera && cameraSelect) cameraSelect.value = params.camera;
+  if (params.window && dateSelect) dateSelect.value = params.window;
 
   renderPage();
   store.subscribe(() => renderPage());

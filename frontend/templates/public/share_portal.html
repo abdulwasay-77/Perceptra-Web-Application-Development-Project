@@ -82,10 +82,10 @@
           <button type="button" id="sp-download-png-btn" class="btn btn-outline-secondary btn-sm" style="min-height: 44px;">
             <i class="bi bi-image me-2" aria-hidden="true"></i>Save Active Frame (PNG)
           </button>
-          <a id="sp-report-link" href="../incidents/report.html?id=INC-0042" class="btn btn-outline-secondary btn-sm d-inline-flex align-items-center" style="min-height: 44px;">
+          <a id="sp-report-link" data-url="incidents:report" data-url-id="INC-0042" href="#" class="btn btn-outline-secondary btn-sm d-inline-flex align-items-center" style="min-height: 44px;">
             <i class="bi bi-printer me-2" aria-hidden="true"></i>Printable Report
           </a>
-          <a href="verify.html" class="btn btn-outline-primary btn-sm d-inline-flex align-items-center" style="min-height: 44px;">
+          <a data-url="public:verify" href="#" class="btn btn-outline-primary btn-sm d-inline-flex align-items-center" style="min-height: 44px;">
             <i class="bi bi-patch-check me-2" aria-hidden="true"></i>Verify File Hash
           </a>
         </div>
@@ -125,8 +125,8 @@
       <h2 id="sp-status-heading" class="h4 fw-bold mb-2">Evidence link expired</h2>
       <p id="sp-status-body" class="text-secondary mb-4"></p>
       <div class="d-flex flex-wrap justify-content-center gap-2">
-        <a href="landing.html" class="btn btn-outline-primary">Back to Perceptra</a>
-        <a href="verify.html" class="btn btn-dark">Verify offline file hash</a>
+        <a data-url="public:landing" href="#" class="btn btn-outline-primary">Back to Perceptra</a>
+        <a data-url="public:verify" href="#" class="btn btn-dark">Verify offline file hash</a>
       </div>
     </section>
   </main>

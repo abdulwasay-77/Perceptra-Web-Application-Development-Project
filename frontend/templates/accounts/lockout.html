@@ -28,8 +28,8 @@
       </div>
 
       <div class="d-grid gap-2">
-        <a id="lk-retry-login-btn" href="login.html" class="btn btn-primary btn-lg disabled" aria-disabled="true">Return to log in</a>
-        <a href="password_reset_request.html" class="btn btn-outline-secondary">Reset forgotten password</a>
+        <a id="lk-retry-login-btn" data-url="accounts:login" href="#" class="btn btn-primary btn-lg disabled" aria-disabled="true">Return to log in</a>
+        <a data-url="accounts:password_reset" href="#" class="btn btn-outline-secondary">Reset forgotten password</a>
       </div>
     </section>
   </main>
@@ -37,6 +37,6 @@
   <div data-include="partials/public_footer.html"></div>
 
   <script src="../../static/vendor/bootstrap/bootstrap.bundle.min.js"></script>
-  <script type="module" src="../../static/js/pages/accounts.js"></script>
+  <script type="module" src="../../static/js/pages/accounts/lockout.js"></script>
 </body>
 </html>

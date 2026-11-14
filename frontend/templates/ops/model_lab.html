@@ -24,7 +24,7 @@
           <div>
             <nav aria-label="Breadcrumb">
               <ol class="breadcrumb small mb-1">
-                <li class="breadcrumb-item"><a href="platform.html">Ops Console</a></li>
+                <li class="breadcrumb-item"><a data-url="ops:platform" href="#">Ops Console</a></li>
                 <li class="breadcrumb-item active" aria-current="page">Model Lab</li>
               </ol>
             </nav>
@@ -34,7 +34,7 @@
             </p>
           </div>
           <div class="d-flex flex-wrap gap-2">
-            <a href="labelling.html" class="btn btn-outline-secondary">
+            <a data-url="ops:labelling" href="#" class="btn btn-outline-secondary">
               <i class="bi bi-tags me-1"></i> Labelling Queue
             </a>
             <button type="button" id="ml-open-upload-btn" class="btn btn-primary">
@@ -208,7 +208,7 @@
                     <h3 class="h6 fw-bold mb-0">Shadow Disagreements</h3>
                     <p class="small text-secondary mb-0">Jump straight into Labelling Queue to resolve divergent predictions</p>
                   </div>
-                  <a href="labelling.html" class="btn btn-sm btn-outline-secondary">Open Full Queue</a>
+                  <a data-url="ops:labelling" href="#" class="btn btn-sm btn-outline-secondary">Open Full Queue</a>
                 </div>
                 <div id="ml-disagreements-list" class="list-group list-group-flush"></div>
               </div>

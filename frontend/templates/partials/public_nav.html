@@ -1,11 +1,13 @@
 <header class="pc-public-nav">
   <div class="container">
     <nav class="d-flex flex-wrap align-items-center justify-content-between gap-3" aria-label="Public navigation">
-      <a data-href="templates/public/landing.html" href="#" class="d-inline-flex align-items-center gap-2 text-decoration-none">
+      <a data-url="public:landing" href="#"
+        class="d-inline-flex align-items-center gap-2 text-decoration-none">
         <span class="pc-brand-mark" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/>
-            <circle cx="12" cy="11" r="3"/>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z" />
+            <circle cx="12" cy="11" r="3" />
           </svg>
         </span>
         <span class="pc-brand-name text-dark">Perceptra</span>
@@ -13,19 +15,22 @@
 
       <ul class="d-none d-md-flex align-items-center gap-4 list-unstyled mb-0" role="list">
         <li>
-          <a data-nav-item="landing" data-href="templates/public/landing.html" href="#" class="text-decoration-none fw-semibold pc-text-secondary">Product</a>
+          <a data-nav-item="landing" data-url="public:landing" href="#"
+            class="text-decoration-none fw-semibold pc-text-secondary">Product</a>
         </li>
         <li>
-          <a data-nav-item="pricing" data-href="templates/public/pricing.html" href="#" class="text-decoration-none fw-semibold pc-text-secondary">Pricing</a>
+          <a data-nav-item="pricing" data-url="public:pricing" href="#"
+            class="text-decoration-none fw-semibold pc-text-secondary">Pricing</a>
         </li>
         <li>
-          <a data-nav-item="verify" data-href="templates/public/verify.html" href="#" class="text-decoration-none fw-semibold pc-text-secondary">Verify Evidence</a>
+          <a data-nav-item="verify" data-url="public:verify" href="#"
+            class="text-decoration-none fw-semibold pc-text-secondary">Verify Evidence</a>
         </li>
       </ul>
 
-      <div class="d-flex align-items-center gap-2">
-        <a data-href="templates/accounts/login.html" href="#" class="btn-pc-tint">Log in</a>
-        <a data-href="templates/accounts/signup.html" href="#" class="btn-pc">Start free trial</a>
+      <div class="d-flex align-items-center gap-2" data-public-auth-actions>
+        <a data-url="accounts:login" href="#" class="btn-pc-tint">Log in</a>
+        <a data-url="accounts:signup" href="#" class="btn-pc">Start free trial</a>
       </div>
     </nav>
   </div>

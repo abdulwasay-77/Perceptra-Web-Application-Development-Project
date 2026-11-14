@@ -14,12 +14,14 @@
 
 import { boot } from '../../app.js';
 import * as store from '../../core/store.js';
+import * as urls from '../../core/urls.js';
+import * as render from '../../core/render.js';
 import { escapeHtml } from '../../core/format.js';
 import { showToast } from '../../core/toast.js';
 import { mountZoneEditor } from '../../components/zone-editor.js';
 import { drawSceneToCanvas } from '../../components/scene.js';
 
-let currentCameraId = 'cam-2';
+let currentCameraId = null;
 let zoneEditorInstance = null;
 
 const AI_DETECTORS_CATALOG = [
@@ -92,20 +94,18 @@ const AI_DETECTORS_CATALOG = [
 ];
 
 export function initCameraDetail() {
-  const params = new URLSearchParams(window.location.search);
-  const state = store.getState();
-
-  currentCameraId = params.get('id') || (state.cameras[1] ? state.cameras[1].id : 'cam-2');
-  let camera = store.getCameraById(currentCameraId);
+  const params = urls.currentParams();
+  currentCameraId = params.id;
+  const camera = currentCameraId ? store.getCameraById(currentCameraId) : null;
 
   if (!camera) {
-    if (state.cameras.length > 0) {
-      camera = state.cameras[0];
-      currentCameraId = camera.id;
-    } else {
-      window.location.href = 'site_list.html';
-      return;
-    }
+    render.renderNotFound(document.getElementById('main-content'), {
+      title: "We couldn't find that camera.",
+      message: 'The camera ID is missing or does not belong to your organisation.',
+      backRoute: 'monitoring:wall',
+      backLabel: 'Back to cameras'
+    });
+    return;
   }
 
   // Populate Header & Navigation
@@ -123,11 +123,28 @@ export function initCameraDetail() {
   // Initialize Tab 4: Health
   setupHealthTab(camera);
 
-  // Check URL tab hash (e.g. #zones)
-  if (window.location.hash === '#zones') {
-    const zonesTabBtn = document.getElementById('tab-zones-btn');
-    if (zonesTabBtn) zonesTabBtn.click();
+  // Sync tab selection with URL hash (#connection, #zones, #detectors, #health)
+  const hashMap = {
+    '#connection': 'tab-connection-btn',
+    '#zones': 'tab-zones-btn',
+    '#detectors': 'tab-detectors-btn',
+    '#health': 'tab-health-btn'
+  };
+  const initialBtnId = hashMap[window.location.hash];
+  if (initialBtnId) {
+    const tabBtn = document.getElementById(initialBtnId);
+    if (tabBtn) tabBtn.click();
   }
+
+  document.querySelectorAll('#camera-tabs [data-bs-toggle="tab"]').forEach((btn) => {
+    btn.addEventListener('shown.bs.tab', () => {
+      const target = btn.getAttribute('data-bs-target') || '';
+      const tabHash = target.replace('#tab-', '');
+      if (tabHash) {
+        urls.syncUrlState({}, { hash: tabHash });
+      }
+    });
+  });
 }
 
 function renderHeader(camera) {
@@ -146,7 +163,7 @@ function renderHeader(camera) {
 
   if (breadcrumbSite) {
     breadcrumbSite.textContent = siteName;
-    breadcrumbSite.href = `site_detail.html?id=${encodeURIComponent(camera.siteId || 'site-saddar')}`;
+    breadcrumbSite.href = urls.url('sites:detail', { id: camera.siteId || 'site-saddar' });
   }
   if (breadcrumbName) breadcrumbName.textContent = camera.name;
   if (headerTitle) headerTitle.textContent = `Cam ${camera.number || 2}: ${camera.name}`;
@@ -169,17 +186,24 @@ function renderHeader(camera) {
   }
 
   if (viewLiveBtn) {
-    viewLiveBtn.href = `../monitoring/live_view.html?cam=${encodeURIComponent(camera.id)}`;
+    viewLiveBtn.href = urls.url('monitoring:live', { id: camera.id });
   }
 
-  if (camera.sourceType === 'browser_webcam') {
-    if (webcamBroadcastBtn) {
-      webcamBroadcastBtn.classList.remove('d-none');
-      webcamBroadcastBtn.href = `../webcam/broadcast.html?cam=${encodeURIComponent(camera.id)}`;
-    }
-    if (webcamNotice) {
-      webcamNotice.classList.remove('d-none');
-    }
+  const broadcastUrl = urls.url('webcam:broadcast', { id: camera.id });
+  if (webcamBroadcastBtn) {
+    webcamBroadcastBtn.href = broadcastUrl;
+  }
+  if (webcamNotice) {
+    const noticeLink = webcamNotice.querySelector('a');
+    if (noticeLink) noticeLink.href = broadcastUrl;
+  }
+
+  const isWebcam = camera.sourceType === 'webcam' || camera.sourceType === 'browser_webcam';
+  if (webcamBroadcastBtn) {
+    webcamBroadcastBtn.classList.toggle('d-none', !isWebcam);
+  }
+  if (webcamNotice) {
+    webcamNotice.classList.toggle('d-none', !isWebcam);
   }
 }
 

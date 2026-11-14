@@ -1,6 +1,6 @@
 <!-- Phone Night Top Bar (< 992px — Section 6.7) -->
 <div class="pc-phone-topbar" role="region" aria-label="Mobile workspace bar">
-  <a data-href="templates/monitoring/dashboard.html" href="#" class="d-inline-flex align-items-center gap-2 text-decoration-none text-white">
+  <a data-url="monitoring:dashboard" href="#" class="d-inline-flex align-items-center gap-2 text-decoration-none text-white">
     <span class="pc-brand-mark" aria-hidden="true">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/>
@@ -12,7 +12,7 @@
 
   <div class="d-flex align-items-center gap-2">
     <span class="pc-badge pc-device-online on-night text-truncate" data-current-site-label>Saddar branch</span>
-    <a data-href="templates/incidents/incident_list.html" href="#" class="btn-pc-on-ghost px-2 py-1 position-relative" aria-label="View notifications and alerts">
+    <a data-url="incidents:list" href="#" class="btn-pc-on-ghost px-2 py-1 position-relative" aria-label="View notifications and alerts">
       <i class="bi bi-bell" aria-hidden="true"></i>
       <span class="pc-unread-dot" data-unread-dot aria-hidden="true"></span>
     </a>
@@ -84,21 +84,21 @@
           <button type="button" class="btn btn-link btn-sm p-0 text-decoration-none" data-mark-notifications-read>Mark all read</button>
         </div>
         <div id="pc-notif-dropdown-list" class="d-flex flex-column gap-1 mb-2">
-          <a data-href="templates/incidents/incident_detail.html?id=INC-0042" href="#" class="pc-dropdown-item align-items-start">
+          <a data-url="incidents:detail" data-url-id="INC-0042" href="#" class="pc-dropdown-item align-items-start">
             <span class="pc-badge pc-threat-critical">⬣</span>
             <div>
               <div class="fw-semibold">Possible robbery · Cash counter</div>
               <div class="pc-small pc-text-muted pc-tabular">INC-0042 · 21:42:07 PKT · Saddar branch</div>
             </div>
           </a>
-          <a data-href="templates/incidents/incident_detail.html?id=INC-0041" href="#" class="pc-dropdown-item align-items-start">
+          <a data-url="incidents:detail" data-url-id="INC-0041" href="#" class="pc-dropdown-item align-items-start">
             <span class="pc-badge pc-threat-high">▲</span>
             <div>
               <div class="fw-semibold">Weapon detected (knife) · Entrance</div>
               <div class="pc-small pc-text-muted pc-tabular">INC-0041 · 19:05:41 PKT · Investigating</div>
             </div>
           </a>
-          <a data-href="templates/incidents/incident_detail.html?id=INC-0040" href="#" class="pc-dropdown-item align-items-start">
+          <a data-url="incidents:detail" data-url-id="INC-0040" href="#" class="pc-dropdown-item align-items-start">
             <span class="pc-badge pc-threat-medium">◆</span>
             <div>
               <div class="fw-semibold">Camera offline · Storeroom</div>
@@ -106,7 +106,7 @@
             </div>
           </a>
         </div>
-        <a data-href="templates/incidents/incident_list.html" href="#" class="btn-pc-tint w-100">View all incidents</a>
+        <a data-url="incidents:list" href="#" class="btn-pc-tint w-100">View all incidents</a>
       </div>
     </div>
 
@@ -133,29 +133,30 @@
           <span class="pc-badge pc-status-new mt-1" data-user-role-label>Owner</span>
         </li>
         <li>
-          <a class="pc-dropdown-item" data-href="templates/settings/profile.html" href="#">
+          <a class="pc-dropdown-item" data-url="settings:profile" href="#">
             <i class="bi bi-person-circle" aria-hidden="true"></i>
             <span>Profile</span>
           </a>
         </li>
         <li>
-          <a class="pc-dropdown-item" data-href="templates/settings/notifications.html" href="#">
+          <a class="pc-dropdown-item" data-url="settings:notifications" href="#">
             <i class="bi bi-bell" aria-hidden="true"></i>
             <span>Notifications</span>
           </a>
         </li>
-        <li>
-          <a class="pc-dropdown-item" data-href="templates/settings/organisation.html" href="#">
+        <li data-org-switcher-section class="border-top mt-1 pt-1">
+          <div class="px-3 py-1 pc-small pc-text-muted fw-semibold d-flex align-items-center gap-1">
             <i class="bi bi-building-gear" aria-hidden="true"></i>
             <span>Switch organisation</span>
-          </a>
+          </div>
+          <div data-org-switcher-list class="d-flex flex-column gap-1 px-1"></div>
         </li>
         <li><hr class="dropdown-divider"></li>
         <li>
-          <a class="pc-dropdown-item text-danger" data-href="templates/accounts/login.html" href="#">
+          <button type="button" class="pc-dropdown-item text-danger w-100 border-0 bg-transparent text-start" data-action="logout">
             <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
             <span>Log out</span>
-          </a>
+          </button>
         </li>
       </ul>
     </div>

@@ -1,7 +1,7 @@
 <aside class="pc-sidebar" aria-label="Workspace sidebar">
   <div>
     <!-- Brand Mark & Wordmark -->
-    <a data-href="templates/monitoring/dashboard.html" href="#" class="pc-brand">
+    <a data-url="monitoring:dashboard" href="#" class="pc-brand">
       <span class="pc-brand-mark" aria-hidden="true">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/>
@@ -34,27 +34,29 @@
       </button>
       <ul class="dropdown-menu dropdown-menu-dark w-100 shadow-lg border-secondary" aria-labelledby="pc-branch-dropdown-btn">
         <li><h6 class="dropdown-header text-uppercase small">Select Active Branch</h6></li>
-        <li>
-          <button type="button" class="dropdown-item d-flex align-items-center justify-content-between py-2" data-site-select="site-saddar">
-            <span>Saddar branch</span>
-            <span class="pc-badge pc-device-online on-night">● 3/3</span>
-          </button>
-        </li>
-        <li>
-          <button type="button" class="dropdown-item d-flex align-items-center justify-content-between py-2" data-site-select="site-tariq">
-            <span>Tariq Road kiosk</span>
-            <span class="pc-badge pc-device-offline on-night">○ 0/1</span>
-          </button>
-        </li>
-        <li><hr class="dropdown-divider border-secondary"></li>
-        <li>
-          <button type="button" class="dropdown-item d-flex align-items-center justify-content-between py-2" data-site-select="all">
-            <span>All sites (2 branches)</span>
-            <span class="badge bg-secondary">Overview</span>
-          </button>
-        </li>
+        <div data-branch-switcher-list>
+          <li>
+            <button type="button" class="dropdown-item d-flex align-items-center justify-content-between py-2" data-site-select="site-saddar">
+              <span>Saddar branch</span>
+              <span class="pc-badge pc-device-online on-night">● 3/3</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="dropdown-item d-flex align-items-center justify-content-between py-2" data-site-select="site-tariq">
+              <span>Tariq Road kiosk</span>
+              <span class="pc-badge pc-device-offline on-night">○ 0/1</span>
+            </button>
+          </li>
+          <li><hr class="dropdown-divider border-secondary"></li>
+          <li>
+            <button type="button" class="dropdown-item d-flex align-items-center justify-content-between py-2" data-site-select="all">
+              <span>All sites (2 branches)</span>
+              <span class="badge bg-secondary">Overview</span>
+            </button>
+          </li>
+        </div>
         <li data-perm="sites.manage">
-          <a class="dropdown-item py-2 text-info" data-href="templates/sites/site_new.html" href="#">
+          <a class="dropdown-item py-2 text-info" data-url="sites:new" href="#">
             <i class="bi bi-plus-circle me-1" aria-hidden="true"></i> Add new site
           </a>
         </li>
@@ -65,7 +67,7 @@
     <nav aria-label="Primary">
       <ul class="pc-nav-list" role="list">
         <li>
-          <a class="pc-nav-link" data-nav-item="dashboard" data-href="templates/monitoring/dashboard.html" href="#">
+          <a class="pc-nav-link" data-nav-item="dashboard" data-url="monitoring:dashboard" href="#">
             <span class="d-inline-flex align-items-center gap-2">
               <i class="bi bi-grid-1x2" aria-hidden="true"></i>
               <span>Dashboard</span>
@@ -73,7 +75,7 @@
           </a>
         </li>
         <li>
-          <a class="pc-nav-link" data-nav-item="cameras" data-href="templates/monitoring/camera_wall.html" href="#">
+          <a class="pc-nav-link" data-nav-item="cameras" data-url="monitoring:wall" href="#">
             <span class="d-inline-flex align-items-center gap-2">
               <i class="bi bi-camera-video" aria-hidden="true"></i>
               <span>Cameras</span>
@@ -81,7 +83,7 @@
           </a>
         </li>
         <li>
-          <a class="pc-nav-link" data-nav-item="incidents" data-href="templates/incidents/incident_list.html" href="#">
+          <a class="pc-nav-link" data-nav-item="incidents" data-url="incidents:list" href="#">
             <span class="d-inline-flex align-items-center gap-2">
               <i class="bi bi-shield-exclamation" aria-hidden="true"></i>
               <span>Incidents</span>
@@ -90,7 +92,7 @@
           </a>
         </li>
         <li>
-          <a class="pc-nav-link" data-nav-item="sites" data-href="templates/sites/site_list.html" href="#">
+          <a class="pc-nav-link" data-nav-item="sites" data-url="sites:list" href="#">
             <span class="d-inline-flex align-items-center gap-2">
               <i class="bi bi-building" aria-hidden="true"></i>
               <span>Sites</span>
@@ -98,7 +100,7 @@
           </a>
         </li>
         <li>
-          <a class="pc-nav-link" data-nav-item="analytics" data-href="templates/analytics/analytics.html" href="#">
+          <a class="pc-nav-link" data-nav-item="analytics" data-url="analytics:index" href="#">
             <span class="d-inline-flex align-items-center gap-2">
               <i class="bi bi-bar-chart-line" aria-hidden="true"></i>
               <span>Analytics</span>
@@ -106,7 +108,7 @@
           </a>
         </li>
         <li>
-          <a class="pc-nav-link" data-nav-item="settings" data-href="templates/settings/profile.html" href="#">
+          <a class="pc-nav-link" data-nav-item="settings" data-url="settings:profile" href="#">
             <span class="d-inline-flex align-items-center gap-2">
               <i class="bi bi-gear" aria-hidden="true"></i>
               <span>Settings</span>
@@ -130,7 +132,7 @@
     <div class="pc-progress mb-3" role="progressbar" aria-label="Camera quota usage" aria-valuenow="33" aria-valuemin="0" aria-valuemax="100">
       <div class="pc-progress-bar" data-plan-usage-bar style="width: 33%"></div>
     </div>
-    <a data-href="templates/settings/billing.html" href="#" class="btn-pc w-100" data-perm="billing.manage">
+    <a data-url="settings:billing" href="#" class="btn-pc w-100" data-perm="billing.manage">
       <i class="bi bi-lightning-charge" aria-hidden="true"></i>
       <span>Upgrade plan</span>
     </a>
