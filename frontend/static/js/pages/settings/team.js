@@ -152,7 +152,7 @@ boot(({ store, toast }) => {
         const td2fa = document.createElement('td');
         td2fa.setAttribute('data-label', '2FA');
         const b2fa = document.createElement('span');
-        b2fa.className = `pc-badge ${m.twoFactorEnabled ? 'pc-threat-low' : 'pc-badge-neutral'}`;
+        b2fa.className = `pc-pill ${m.twoFactorEnabled ? 'pc-pill--success' : 'pc-pill--neutral'}`;
         b2fa.textContent = m.twoFactorEnabled ? 'Enabled' : 'Off';
         td2fa.appendChild(b2fa);
 
@@ -166,7 +166,7 @@ boot(({ store, toast }) => {
         const tdStatus = document.createElement('td');
         tdStatus.setAttribute('data-label', 'Status');
         const bStatus = document.createElement('span');
-        bStatus.className = `pc-badge ${m.status === 'active' ? 'pc-threat-low' : 'pc-threat-critical'}`;
+        bStatus.className = `pc-pill ${m.status === 'active' ? 'pc-pill--success' : 'pc-pill--danger'}`;
         bStatus.textContent = m.status === 'active' ? 'Active' : 'Deactivated';
         tdStatus.appendChild(bStatus);
 

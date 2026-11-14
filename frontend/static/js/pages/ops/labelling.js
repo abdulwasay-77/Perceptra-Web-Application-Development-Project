@@ -96,12 +96,12 @@ boot(({ data, toast }) => {
 
   function formatLabelBadge(humanLabel) {
     if (!humanLabel || humanLabel === 'unlabelled') {
-      return '<span class="pc-pill pc-pill--high">Unlabelled</span>';
+      return '<span class="pc-pill pc-pill--warning">Unlabelled</span>';
     }
     if (humanLabel === 'skip') {
       return '<span class="pc-pill pc-pill--neutral">Skipped</span>';
     }
-    return `<span class="pc-pill pc-pill--low">${escapeHtml(humanLabel)}</span>`;
+    return `<span class="pc-pill pc-pill--success">${escapeHtml(humanLabel)}</span>`;
   }
 
   function renderQueue() {
@@ -156,7 +156,7 @@ boot(({ data, toast }) => {
       clipHeaderMeta.textContent = `Recorded ${clip.recordedAt} PKT · ${clip.durationSec}s preview · ${clip.orgName}`;
     }
     if (consentBadgeEl) {
-      consentBadgeEl.className = clip.optedIn ? 'pc-pill pc-pill--low' : 'pc-pill pc-pill--critical';
+      consentBadgeEl.className = clip.optedIn ? 'pc-pill pc-pill--success' : 'pc-pill pc-pill--danger';
       consentBadgeEl.innerHTML = `<i class="bi ${clip.optedIn ? 'bi-shield-check' : 'bi-shield-slash'}"></i> ${escapeHtml(clip.consentText)}`;
     }
     if (predictedMetaEl) {
@@ -206,7 +206,10 @@ boot(({ data, toast }) => {
     if (!clip) return;
 
     if (!clip.optedIn && value !== 'skip') {
-      toast.warning(`${clip.incidentId} belongs to an opt-out tenant; label saved locally for QA only (excluded from ZIP export).`);
+      toast.showToast({
+        level: 'warning',
+        title: `${clip.incidentId} belongs to an opt-out tenant; label saved locally for QA only (excluded from ZIP export).`
+      });
     }
 
     clip.humanLabel = value;
@@ -215,7 +218,7 @@ boot(({ data, toast }) => {
     const msg = `${clip.incidentId} tagged as "${value}".`;
     if (liveAnnouncerEl) liveAnnouncerEl.textContent = msg;
     if (clip.optedIn || value === 'skip') {
-      toast.success(msg);
+      toast.showToast({ level: 'success', title: msg });
     }
 
     const nextIdx = baseClips.findIndex((c, idx) => idx > activeIndex && c.humanLabel === 'unlabelled');
@@ -251,7 +254,7 @@ boot(({ data, toast }) => {
       (c) => c.optedIn && c.humanLabel && c.humanLabel !== 'unlabelled' && c.humanLabel !== 'skip'
     );
     if (exportable.length === 0) {
-      toast.warning('No opted-in labelled clips available to export yet.');
+      toast.showToast({ level: 'warning', title: 'No opted-in labelled clips available to export yet.' });
       return;
     }
 
@@ -284,7 +287,10 @@ boot(({ data, toast }) => {
     ]);
 
     downloadTextFile('perceptra-labelled-dataset.zip', zipBytes, 'application/zip');
-    toast.success(`Exported ${exportable.length} opted-in clips to perceptra-labelled-dataset.zip.`);
+    toast.showToast({
+      level: 'success',
+      title: `Exported ${exportable.length} opted-in clips to perceptra-labelled-dataset.zip.`
+    });
   });
 
   document.addEventListener('keydown', (event) => {

@@ -136,19 +136,21 @@ boot(({ data, toast }) => {
       }
     });
     renderPipelineTable(pipeline);
-    toast.success(
-      actionType === 'rollback'
-        ? `Rolled back ${pipeline} pipeline to ${version} across edge agents.`
-        : `Activated ${pipeline} ${version} in production.`
-    );
+    toast.showToast({
+      level: 'success',
+      title:
+        actionType === 'rollback'
+          ? `Rolled back ${pipeline} pipeline to ${version} across edge agents.`
+          : `Activated ${pipeline} ${version} in production.`
+    });
   });
 
   function statusPillHtml(item) {
     if (item.status === 'active') {
-      return `<span class="pc-pill pc-pill--low">${escapeHtml(item.statusLabel)}</span>`;
+      return `<span class="pc-pill pc-pill--success">${escapeHtml(item.statusLabel)}</span>`;
     }
     if (item.status === 'shadow') {
-      return `<span class="pc-pill pc-pill--medium">${escapeHtml(item.statusLabel)}</span>`;
+      return `<span class="pc-pill pc-pill--info">${escapeHtml(item.statusLabel)}</span>`;
     }
     return `<span class="pc-pill pc-pill--neutral">${escapeHtml(item.statusLabel)}</span>`;
   }
@@ -350,8 +352,8 @@ boot(({ data, toast }) => {
     if (!listEl) return;
     listEl.innerHTML = SHADOW_DISAGREEMENTS.map((item) => {
       const pill = item.resolved
-        ? '<span class="pc-pill pc-pill--low">Labelled</span>'
-        : '<span class="pc-pill pc-pill--high">Needs review</span>';
+        ? '<span class="pc-pill pc-pill--success">Labelled</span>'
+        : '<span class="pc-pill pc-pill--warning">Needs review</span>';
       return `
         <div class="list-group-item px-0 py-3">
           <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-2">
@@ -416,7 +418,10 @@ boot(({ data, toast }) => {
         if (cb.checked) shadowCameraIds.add(camId);
         else shadowCameraIds.delete(camId);
         syncCount();
-        toast.info(`Updated 2.0.0-rc1 shadow cohort (${shadowCameraIds.size} cameras).`);
+        toast.showToast({
+          level: 'info',
+          title: `Updated 2.0.0-rc1 shadow cohort (${shadowCameraIds.size} cameras).`
+        });
       });
     });
 
@@ -483,7 +488,10 @@ boot(({ data, toast }) => {
   uploadForm?.addEventListener('submit', (e) => {
     e.preventDefault();
     if (!computedUploadSha256) {
-      toast.warning('Compute or upload a model artifact SHA-256 digest before registering.');
+      toast.showToast({
+        level: 'warning',
+        title: 'Compute or upload a model artifact SHA-256 digest before registering.'
+      });
       return;
     }
 
@@ -510,7 +518,10 @@ boot(({ data, toast }) => {
 
     renderPipelineTable(pipeline);
     uploadDialog?.close('submitted');
-    toast.success(`Registered ${pipeline} ${version} with verified SHA-256.`);
+    toast.showToast({
+      level: 'success',
+      title: `Registered ${pipeline} ${version} with verified SHA-256.`
+    });
   });
 
   ['pose', 'weapon', 'action'].forEach(renderPipelineTable);

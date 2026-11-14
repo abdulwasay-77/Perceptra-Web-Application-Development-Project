@@ -8,17 +8,20 @@
  * Default behaviour: 20 seconds after load, emits one medium "Loitering" alert.
  */
 
-import { getState, prependIncident, updateIncident } from '../core/store.js';
+import {
+  getState,
+  prependIncident,
+  updateIncident,
+  allocateIncidentId,
+  markScriptedAlertFired
+} from '../core/store.js';
 import { formatTime24 } from '../core/format.js';
 
 const handlers = new Map();
 let defaultTimerId = null;
-let dynamicCounter = 43;
 
 function nextIncidentId() {
-  const id = `INC-${String(dynamicCounter).padStart(4, '0')}`;
-  dynamicCounter += 1;
-  return id;
+  return allocateIncidentId();
 }
 
 /**
@@ -245,12 +248,13 @@ export function triggerClipReady() {
 export function startDefaultRealtimeStream() {
   if (defaultTimerId) window.clearTimeout(defaultTimerId);
   const state = getState();
-  if (state.scenarioState === 'new_org' || state.scenarioState === 'expired') return;
+  if (state.scriptedAlertFired || state.scenarioState === 'new_org' || state.scenarioState === 'expired') return;
 
   const delayMs = state.fastTimers ? 8000 : 20000;
   defaultTimerId = window.setTimeout(() => {
     const latestState = getState();
-    if (latestState.scenarioState === 'new_org' || latestState.scenarioState === 'expired') return;
+    if (latestState.scriptedAlertFired || latestState.scenarioState === 'new_org' || latestState.scenarioState === 'expired') return;
+    markScriptedAlertFired();
     triggerMediumLoitering();
   }, delayMs);
 }

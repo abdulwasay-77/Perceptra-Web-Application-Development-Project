@@ -88,3 +88,20 @@
   - Verified `share_portal.html?view=expired` followed by `dashboard.html` leaves `scenarioState` as `'normal'` (`BLK-04`).
   - Crawled all 47 entry pages in headless Chrome at `1280px` and `360px` (`scratch/screenshots_r2/`) with **0 console/page errors**.
 - **Decisions Recorded:** `D-09` (console helper & `docs/STATES.md`) and `D-12` (share-link PIN display) added to `docs/DECISIONS.md`.
+
+### Milestone R3 — Unbreak (`BLK-01`, `BLK-02`, `BLK-03` part 1, `NAV-11`, `STATE-01` part 1, `DS-04`, `DOC-02` part 1)
+- **Branch:** `fix/R3-unbreak`
+- **Audit IDs Closed:** `BLK-01`, `BLK-02`, `BLK-03` (part 1), `NAV-11`, `STATE-01` (part 1), `DS-04`, `DOC-02` (part 1)
+- **Changes Made:**
+  1. Unified the toast API (`showToast({ level, title, body, action, duration })`) in `frontend/static/js/core/toast.js` with distinct interface feedback levels (`success`, `info`, `warning`, `error`) and alert levels (`critical`, `high`, `medium`, `low`), replacing all legacy `toast.show(...)` and `toast.success/warning/info(...)` calls (`BLK-01`).
+  2. Created `frontend/static/js/core/flash.js` (`flash(level, title, body)` and `consumeFlashes()`), integrated flash consumption into `app.js`, and converted all redirect-preceding toasts across auth and site/camera creation flows to `flash()` + immediate redirect (`NAV-11`).
+  3. Defined all canonical badge, status, device, pill, dialog, and helper classes from Appendix B in `frontend/static/css/perceptra.css`, and migrated HTML/JS references (`pc-device-night-online` → `pc-device-online on-night`, `pc-badge-critical` → `pc-threat-critical`, `pc-dialog-head/foot` → `pc-dialog-header/footer`, `pc-pill--low/medium/high/critical` → `pc-pill--success/info/warning/danger`) (`BLK-02`).
+  4. Replaced non-threat uses of `.pc-threat-low` (e.g. "Verified", "Active", "Enabled", "Paid", "Online", "Armed") with `.pc-pill--success`, `.pc-pill--info`, `.pc-device-online`, or `.pc-badge-neutral` (`DS-04`).
+  5. Moved `nextIncidentCounter` and `scriptedAlertFired` into `frontend/static/js/core/store.js` (`allocateIncidentId()`, `markScriptedAlertFired()`) and restricted `bindRealtimeGlobalListeners()`, `startEscalationCountdown()`, and `realtime.startDefaultRealtimeStream()` in `app.js` to `data-layout="app"` (`BLK-03` part 1, `STATE-01` part 1).
+  6. Implemented `tools/check_css_classes.py`, `tools/check_links.py`, and `tools/check_copy.py` (`DOC-02` part 1).
+- **Checks & Verification:**
+  - `python tools/check_css_classes.py --undefined-only` passed (`OK: All 207 custom CSS classes used in HTML/JS are defined in frontend/static/css/*.css.`).
+  - `python tools/check_links.py` passed (`OK: Checked 57 HTML files — all relative targets exist.`).
+  - `python tools/check_copy.py` passed (`OK: Zero forbidden prototype copy strings found in frontend templates and JS.`).
+  - Verified in headless Chrome (`scratch/verify_r3.py`): Bilal login reaches `/templates/monitoring/dashboard.html` and displays the flash toast (`Welcome back, Bilal.`); `.pc-threat-critical` renders `#FEE4E2` background and `#B42318` ink; visiting 10 pages with fast timers produces **exactly 1 `INC-0043`**; public and bare pages show **0 toasts**; captured `1280px` and `360px` screenshots in `scratch/screenshots_r3/` with **0 console errors**.
+- **Decisions Recorded:** None required in R3.

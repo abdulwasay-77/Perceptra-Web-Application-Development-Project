@@ -96,7 +96,7 @@ boot(({ store, toast }) => {
       if (pulsingDot) pulsingDot.hidden = false;
       if (statusText) statusText.textContent = 'Sending · 8 fps';
 
-      if (hudBadge) hudBadge.className = 'pc-badge pc-device-night-online';
+      if (hudBadge) hudBadge.className = 'pc-badge pc-device-online on-night';
       if (hudStatus) hudStatus.textContent = 'Sending · 8 fps';
       if (hudSource && extra.sourceLabel) hudSource.textContent = extra.sourceLabel;
 
@@ -150,7 +150,7 @@ boot(({ store, toast }) => {
       } else if (mode === 'hidden') {
         if (statusBadge) statusBadge.className = 'pc-badge pc-device-offline';
         if (statusText) statusText.textContent = 'Paused (Background Tab)';
-        if (hudBadge) hudBadge.className = 'pc-badge pc-device-night-offline';
+        if (hudBadge) hudBadge.className = 'pc-badge pc-device-offline on-night';
         if (hudStatus) hudStatus.textContent = 'Paused';
         if (blockedIcon) blockedIcon.className = 'bi bi-pause-circle text-info display-5 mb-2';
         if (blockedTitle) blockedTitle.textContent = 'Stopped After 5 Minutes in Background';
@@ -161,7 +161,7 @@ boot(({ store, toast }) => {
       } else {
         if (statusBadge) statusBadge.className = 'pc-badge pc-device-offline';
         if (statusText) statusText.textContent = 'Stopped';
-        if (hudBadge) hudBadge.className = 'pc-badge pc-device-night-offline';
+        if (hudBadge) hudBadge.className = 'pc-badge pc-device-offline on-night';
         if (hudStatus) hudStatus.textContent = 'Stopped';
         if (blockedIcon) blockedIcon.className = 'bi bi-camera-video-off text-secondary display-5 mb-2';
         if (blockedTitle) blockedTitle.textContent = 'Broadcast Stopped';

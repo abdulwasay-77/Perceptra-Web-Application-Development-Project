@@ -146,7 +146,7 @@ export class ArmingScheduleEditor {
             <i class="bi bi-clock-history text-primary" aria-hidden="true"></i>
             <span class="fw-semibold" id="sched-summary-display">${escapeHtml(summaryText)}</span>
           </div>
-          <span class="pc-badge pc-threat-low pc-tabular" id="sched-next-change-badge">
+          <span class="pc-badge pc-badge-neutral pc-tabular" id="sched-next-change-badge">
             ${escapeHtml(nextChange)}
           </span>
         </div>
@@ -275,7 +275,7 @@ export class ArmingScheduleEditor {
                   <td class="pc-tabular">${escapeHtml(r.endTime)}</td>
                   <td>
                     ${r.isOvernight ? `
-                      <span class="pc-badge pc-threat-low pc-small">
+                      <span class="pc-badge pc-badge-neutral pc-small">
                         <i class="bi bi-moon-stars me-1" aria-hidden="true"></i> Overnights into next day
                       </span>
                     ` : '<span class="text-muted pc-small">Same day</span>'}

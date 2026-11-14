@@ -79,10 +79,10 @@ boot(({ store, render, permissions, modal, toast }) => {
 
       if (statusBadge) {
         if (cam.status === 'offline') {
-          statusBadge.className = 'pc-badge pc-device-night-offline';
+          statusBadge.className = 'pc-badge pc-device-offline on-night';
           statusBadge.textContent = `○ ${cam.statusText}`;
         } else {
-          statusBadge.className = 'pc-badge pc-device-night-online';
+          statusBadge.className = 'pc-badge pc-device-online on-night';
           statusBadge.textContent = `● ${cam.statusText}`;
         }
       }

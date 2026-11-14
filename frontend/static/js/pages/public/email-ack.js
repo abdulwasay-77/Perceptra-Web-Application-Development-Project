@@ -56,7 +56,6 @@ boot(({ store, data, incidentState, toast, resolveRootPath }) => {
       incidentState.transitionIncident(inc.id, 'acknowledged', {
         note: 'Acknowledged via one-tap email token link.'
       });
-      toast.show(`${inc.id} acknowledged. Escalation countdown halted.`, 'success');
       showPanel('done');
     });
   }

@@ -134,19 +134,20 @@ export function createStatusBadge(status, actor) {
 export function createDeviceBadge(status, nightSurface = false, customLabel = '') {
   const key = String(status || 'online').toLowerCase();
   const badge = document.createElement('span');
+  const nightMod = nightSurface ? ' on-night' : '';
 
   let glyphChar = '●';
   let label = customLabel || 'Online';
-  let cls = nightSurface ? 'pc-device-night-online' : 'pc-device-online';
+  let cls = `pc-device-online${nightMod}`;
 
   if (key === 'offline') {
     glyphChar = '○';
     label = customLabel || 'Offline';
-    cls = nightSurface ? 'pc-device-night-offline' : 'pc-device-offline';
+    cls = `pc-device-offline${nightMod}`;
   } else if (key === 'reconnecting' || key === 'tampered') {
     glyphChar = '◐';
     label = customLabel || (key === 'tampered' ? 'Tampered' : 'Reconnecting');
-    cls = 'pc-device-reconnecting';
+    cls = `${key === 'tampered' ? 'pc-device-tampered' : 'pc-device-reconnecting'}${nightMod}`;
   } else if (key === 'disabled') {
     glyphChar = '—';
     label = customLabel || 'Disabled';

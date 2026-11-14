@@ -206,9 +206,9 @@ boot(({ data, toast }) => {
 
     orgsBody.innerHTML = filtered
       .map((org) => {
-        const statusClass = org.status === 'active' ? 'pc-pill--low' : 'pc-pill--medium';
+        const statusClass = org.status === 'active' ? 'pc-pill--success' : 'pc-pill--info';
         const consentBadge = org.trainingOptIn
-          ? '<span class="pc-pill pc-pill--low">Opted-in</span>'
+          ? '<span class="pc-pill pc-pill--success">Opted-in</span>'
           : '<span class="pc-pill pc-pill--neutral">Opt-out</span>';
         const camsHealth =
           org.camerasOnline < org.camerasTotal
@@ -277,7 +277,7 @@ boot(({ data, toast }) => {
     const remainingNotifs = failedNotifications.filter((n) => n.status === 'failed').length;
     const totalPending = remainingJobs + remainingNotifs;
     if (healthBadge) {
-      healthBadge.className = `pc-pill ${totalPending > 0 ? 'pc-pill--high' : 'pc-pill--low'}`;
+      healthBadge.className = `pc-pill ${totalPending > 0 ? 'pc-pill--warning' : 'pc-pill--success'}`;
       healthBadge.textContent =
         totalPending > 0 ? `${totalPending} requiring attention` : 'All queues healthy';
     }
@@ -297,7 +297,7 @@ boot(({ data, toast }) => {
                 <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
                   <span class="font-monospace fw-semibold small">${escapeHtml(job.id)}</span>
                   <span class="pc-pill pc-pill--neutral">${escapeHtml(job.queue)}</span>
-                  <span class="pc-pill ${isRetried ? 'pc-pill--low' : 'pc-pill--critical'}">
+                  <span class="pc-pill ${isRetried ? 'pc-pill--success' : 'pc-pill--danger'}">
                     ${isRetried ? 'Re-queued' : `Failed (${escapeHtml(job.attempts)})`}
                   </span>
                 </div>
@@ -324,7 +324,7 @@ boot(({ data, toast }) => {
           if (!job || job.status === 'queued') return;
           job.status = 'queued';
           renderHealthQueues();
-          toast.success(`${job.id} dispatched back to ${job.queue}.`);
+          toast.showToast({ level: 'success', title: `${job.id} dispatched back to ${job.queue}.` });
         });
       });
     }
@@ -339,7 +339,7 @@ boot(({ data, toast }) => {
                 <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
                   <span class="font-monospace fw-semibold small">${escapeHtml(item.id)}</span>
                   <span class="pc-pill pc-pill--neutral">${escapeHtml(item.channel)}</span>
-                  <span class="pc-pill ${isRetried ? 'pc-pill--low' : 'pc-pill--high'}">
+                  <span class="pc-pill ${isRetried ? 'pc-pill--success' : 'pc-pill--warning'}">
                     ${isRetried ? 'Retry sent' : 'Bounced / Deferred'}
                   </span>
                 </div>
@@ -366,7 +366,7 @@ boot(({ data, toast }) => {
           if (!item || item.status === 'queued') return;
           item.status = 'queued';
           renderHealthQueues();
-          toast.success(`Resent ${item.id} to ${item.recipient}.`);
+          toast.showToast({ level: 'success', title: `Resent ${item.id} to ${item.recipient}.` });
         });
       });
     }
@@ -392,7 +392,10 @@ boot(({ data, toast }) => {
       n.status = 'queued';
     });
     renderHealthQueues();
-    toast.success('All failed background jobs and email notifications queued for retry.');
+    toast.showToast({
+      level: 'success',
+      title: 'All failed background jobs and email notifications queued for retry.'
+    });
   });
 
   renderKpis();

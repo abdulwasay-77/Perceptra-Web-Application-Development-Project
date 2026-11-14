@@ -47,14 +47,12 @@ boot(({ store, data, toast, resolveRootPath }) => {
           <div><strong>Captured:</strong> ${record.capturedAt} &middot; ${record.ruleLabel}</div>
         `;
       }
-      toast.show('SHA-256 verified: Authentic Perceptra evidence.', 'success');
     } else {
       if (matchCard) matchCard.hidden = true;
       if (failCard) failCard.hidden = false;
       if (failReasonEl) {
         failReasonEl.textContent = data.UX_COPY?.verificationFailed || 'Verification failed: unknown or tampered file.';
       }
-      toast.show('Verification failed: hash does not match sealed evidence.', 'danger');
     }
   }
 
@@ -63,7 +61,8 @@ boot(({ store, data, toast, resolveRootPath }) => {
       const hex = await computeSha256Hex(arrayBuffer);
       renderVerificationOutcome(name, arrayBuffer.byteLength, hex);
     } catch (err) {
-      toast.show(err.message || 'Unable to compute SHA-256 hash.', 'danger');
+      if (failCard) failCard.hidden = false;
+      if (failReasonEl) failReasonEl.textContent = err.message || 'Unable to compute SHA-256 hash.';
     }
   }
 
@@ -81,9 +80,9 @@ boot(({ store, data, toast, resolveRootPath }) => {
   }
 
   if (viewMode === 'match') {
-    loadSampleBuffer(false).catch((err) => toast.show(err.message, 'danger'));
+    loadSampleBuffer(false).catch(() => {});
   } else if (viewMode === 'tamper') {
-    loadSampleBuffer(true).catch((err) => toast.show(err.message, 'danger'));
+    loadSampleBuffer(true).catch(() => {});
   }
 
   if (pickBtn && fileInput) {
@@ -127,10 +126,11 @@ boot(({ store, data, toast, resolveRootPath }) => {
       e.preventDefault();
       const digest = String(manualHashInput.value || '').trim().toLowerCase();
       if (!/^[a-f0-9]{64}$/.test(digest)) {
-        toast.show('Enter a valid 64-character hexadecimal SHA-256 digest.', 'warning');
+        manualHashInput.classList.add('is-invalid');
         manualHashInput.focus();
         return;
       }
+      manualHashInput.classList.remove('is-invalid');
       renderVerificationOutcome('Manual SHA-256 lookup', null, digest);
     });
   }
