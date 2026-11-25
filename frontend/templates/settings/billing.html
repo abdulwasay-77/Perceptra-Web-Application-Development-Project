@@ -3,233 +3,72 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Billing &amp; Plans — Perceptra</title>
+  <title>Billing · Perceptra</title>
   <link rel="icon" href="../../static/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../static/vendor/bootstrap/bootstrap.min.css">
   <link rel="stylesheet" href="../../static/vendor/bootstrap-icons/bootstrap-icons.min.css">
-  <link rel="stylesheet" href="../../static/css/perceptra.css">
+  <link rel="stylesheet" href="../../static/css/tokens.css">
+  <link rel="stylesheet" href="../../static/css/base.css">
+  <link rel="stylesheet" href="../../static/css/components.css">
+  <link rel="stylesheet" href="../../static/css/layout.css">
+  <link rel="stylesheet" href="../../static/css/pages.css">
+  <link rel="stylesheet" href="../../static/css/motion.css">
+  <script type="module" src="../../static/js/pages/settings-billing.js" blocking="render"></script>
 </head>
-<body data-root="../.." data-layout="app" data-nav="settings" data-settings-tab="billing" data-perm="billing.manage">
+<body data-layout="app" data-root="../.." data-nav="settings" data-subnav="settings-billing" data-page-perm="billing.manage">
   <a class="pc-skip-link" href="#main-content">Skip to main content</a>
-
   <div class="pc-shell">
-    <div data-include="partials/app_sidebar.html"></div>
-
+    <div data-include="partials/sidebar.html"></div>
     <div class="pc-main">
-      <div data-include="partials/app_topbar.html"></div>
+      <div data-include="partials/topbar.html"></div>
       <div data-include="partials/alert_bar.html"></div>
-
+      <script src="../../static/js/core/include-cache.js"></script>
       <main id="main-content" class="pc-content" tabindex="-1">
-        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3">
-          <div>
-            <span class="pc-eyebrow d-block">SUBSCRIPTION, QUOTAS &amp; INVOICES · PKR</span>
-            <div class="d-flex flex-wrap align-items-center gap-2">
-              <h1 class="pc-page-title mb-0">Billing &amp; Plans</h1>
-              <span class="pc-pill pc-pill--success" id="billing-status-pill">Business Plan · Active</span>
-            </div>
-          </div>
-          <a data-url="public:pricing" href="#" class="btn-pc-tint">View Public Pricing</a>
-        </div>
-
         <div data-include="partials/settings_nav.html"></div>
-
-        <!-- Scenario Alerts (Expired / Trial Ending / Limit Reached) -->
-        <div id="billing-scenario-alert" class="alert alert-warning d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4" role="alert" hidden>
-          <div>
-            <strong id="billing-scenario-title">Subscription attention needed</strong>
-            <div class="pc-small" id="billing-scenario-copy"></div>
-          </div>
-          <button type="button" id="btn-billing-quick-renew" class="btn-pc btn-sm">Renew Business Plan</button>
-        </div>
-
-        <!-- Current Plan Summary + 5 Usage Meters -->
+        <h1 class="pc-sr-only">Billing</h1>
         <div class="row g-4 mb-4">
-          <div class="col-12 col-xl-4">
-            <section class="pc-card h-100 d-flex flex-column justify-content-between" aria-labelledby="billing-current-heading">
-              <div>
-                <span class="pc-eyebrow d-block mb-1">ACTIVE SUBSCRIPTION</span>
-                <h2 id="billing-current-heading" class="h4 mb-1" id-name="plan">
-                  <span id="billing-plan-name">Business</span> Plan
-                </h2>
-                <div class="fs-3 fw-bold pc-tabular mb-2" id="billing-plan-price">Rs 7,500 / month</div>
-                <p class="pc-small pc-text-secondary mb-3" id="billing-plan-meta">
-                  Clip retention: 30 days · Renews on 2027-01-01 via PayFast Visa •••• 4821.
-                </p>
-              </div>
-              <div class="p-3 rounded-3 bg-light border pc-small pc-text-secondary">
-                <i class="bi bi-shield-check text-primary me-1" aria-hidden="true"></i>
-                Plan changes take effect immediately across all branches.
-              </div>
+          <div class="col-12 col-lg-5">
+            <section class="pc-card h-100" aria-labelledby="cur-title">
+              <span class="pc-eyebrow">Current plan</span>
+              <h2 class="pc-page-title mt-1" id="cur-title" data-cur-plan>Business</h2>
+              <p class="pc-secondary" data-cur-meta></p>
             </section>
           </div>
-
-          <div class="col-12 col-xl-8">
-            <section class="pc-card h-100" aria-labelledby="billing-meters-heading">
-              <div class="pb-2 border-bottom mb-3">
-                <h2 id="billing-meters-heading" class="h5 mb-0">Organisation Plan Quotas (5 Meters)</h2>
-                <span class="pc-small pc-text-secondary">Live capacity utilization across sites, edge cameras, and cloud AI tokens</span>
-              </div>
-              <div class="row g-3" id="billing-meters-grid"></div>
+          <div class="col-12 col-lg-7">
+            <section class="pc-card h-100" aria-labelledby="use-title">
+              <h2 class="pc-underline mb-3" id="use-title">Usage</h2>
+              <div class="pc-meters" data-meters></div>
             </section>
           </div>
         </div>
-
-        <!-- Change Plan Tiers -->
-        <section class="mb-4" aria-labelledby="billing-plans-heading">
-          <div class="mb-3">
-            <h2 id="billing-plans-heading" class="h5 mb-0">Change Subscription Plan</h2>
-            <span class="pc-small pc-text-secondary">Instant upgrades via PayFast, JazzCash, or Easypaisa checkout; downgrades prompt camera selection if over quota</span>
+        <h2 class="pc-section-title mb-3">Change plan</h2>
+        <div class="row g-3 mb-4" data-plans></div>
+        <section class="pc-card is-flush" aria-labelledby="hist-title">
+          <div class="pc-card-head"><h2 class="pc-underline" id="hist-title">History</h2></div>
+          <div class="pc-table-wrap">
+            <table class="pc-table is-stack"><thead><tr><th scope="col">Invoice</th><th scope="col">Date</th><th scope="col">Plan</th><th scope="col" class="is-num">Amount</th><th scope="col">Status</th></tr></thead><tbody data-history></tbody></table>
           </div>
-          <div class="row g-3" id="billing-plans-grid"></div>
         </section>
 
-        <!-- Invoice & Payment History -->
-        <section class="pc-card" aria-labelledby="billing-invoices-heading">
-          <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
-            <div>
-              <h2 id="billing-invoices-heading" class="h5 mb-0">Invoice &amp; Payment History</h2>
-              <span class="pc-small pc-text-secondary">Tax receipts in Pakistani Rupees (PKR)</span>
+        <dialog class="pc-dialog" id="checkout-dialog" aria-labelledby="co-title">
+          <form data-checkout-form novalidate>
+            <div class="pc-dialog-head"><h2 class="pc-section-title" id="co-title">Checkout</h2><button class="pc-close" type="button" aria-label="Close" data-dialog-close><i class="bi bi-x-lg" aria-hidden="true"></i></button></div>
+            <div class="pc-dialog-body">
+              <div class="pc-notice mb-3" data-tone="cyan"><i class="bi bi-info-circle" aria-hidden="true"></i><span>Simulated checkout. No money is charged.</span></div>
+              <p class="mb-3"><strong data-co-plan></strong> · <span data-co-price></span></p>
+              <fieldset class="mb-3"><legend class="pc-label mb-1">Pay with</legend>
+                <label class="pc-check"><input type="radio" name="method" value="card" checked>Card</label>
+                <label class="pc-check"><input type="radio" name="method" value="jazzcash">JazzCash</label>
+                <label class="pc-check"><input type="radio" name="method" value="easypaisa">Easypaisa</label>
+              </fieldset>
+              <div class="pc-field mb-0" data-card-field><label class="pc-label" for="co-card">Card number</label><input class="pc-input" id="co-card" name="card" inputmode="numeric" autocomplete="cc-number" placeholder="4242 4242 4242 4242" required pattern="[0-9 ]{12,19}" data-pattern-message="Enter a card number."></div>
             </div>
-          </div>
-
-          <div class="pc-table-wrap" tabindex="0" role="region" aria-labelledby="billing-invoices-heading">
-            <table class="pc-table pc-table-stack">
-              <caption class="visually-hidden">Billing invoice history</caption>
-              <thead>
-                <tr>
-                  <th scope="col">Invoice</th>
-                  <th scope="col">Date</th>
-                  <th scope="col">Plan / Description</th>
-                  <th scope="col">Amount</th>
-                  <th scope="col">Payment Method</th>
-                  <th scope="col">Status</th>
-                  <th scope="col" class="text-end">Receipt</th>
-                </tr>
-              </thead>
-              <tbody id="billing-invoices-tbody"></tbody>
-            </table>
-          </div>
-        </section>
+            <div class="pc-dialog-foot"><button class="btn-pc-tint" type="button" data-dialog-close>Cancel</button><button class="btn-pc" type="submit">Pay</button></div>
+          </form>
+        </dialog>
       </main>
     </div>
   </div>
-
-  <!-- Checkout Modal Dialog -->
-  <dialog id="checkout-dialog" class="pc-dialog" closedby="any" aria-labelledby="checkout-dialog-title">
-    <div class="pc-dialog-header">
-      <h2 id="checkout-dialog-title" class="pc-section-title mb-0">Checkout</h2>
-      <form method="dialog">
-        <button type="submit" value="cancel" class="btn-pc-tint btn-sm" aria-label="Close checkout">
-          <i class="bi bi-x-lg" aria-hidden="true"></i>
-        </button>
-      </form>
-    </div>
-    <form id="checkout-form" novalidate>
-      <div class="pc-dialog-body">
-        <div class="alert alert-info py-2 px-3 pc-small mb-3" role="note">
-          <i class="bi bi-info-circle-fill me-1" aria-hidden="true"></i>
-          <strong>Simulated — no money is charged.</strong> Choose a payment method to upgrade to <strong id="checkout-target-plan-label">Business</strong> (<span id="checkout-target-price-label">Rs 7,500 / month</span>).
-        </div>
-
-        <fieldset class="mb-3">
-          <legend class="pc-label mb-2">Payment Method</legend>
-          <div class="d-flex flex-column gap-2">
-            <label class="p-2 px-3 rounded-3 border d-flex align-items-center gap-2 cursor-pointer">
-              <input type="radio" name="payMethod" value="PayFast Pakistan · Visa •••• 4821" class="form-check-input mt-0" checked>
-              <span><i class="bi bi-credit-card me-1 text-primary" aria-hidden="true"></i> PayFast Card (Visa / Mastercard / UnionPay)</span>
-            </label>
-            <label class="p-2 px-3 rounded-3 border d-flex align-items-center gap-2 cursor-pointer">
-              <input type="radio" name="payMethod" value="JazzCash Corporate Wallet (•••• 8910)" class="form-check-input mt-0">
-              <span><i class="bi bi-wallet2 me-1 text-danger" aria-hidden="true"></i> JazzCash Mobile Wallet</span>
-            </label>
-            <label class="p-2 px-3 rounded-3 border d-flex align-items-center gap-2 cursor-pointer">
-              <input type="radio" name="payMethod" value="Easypaisa Merchant Wallet (•••• 4401)" class="form-check-input mt-0">
-              <span><i class="bi bi-phone me-1 text-success" aria-hidden="true"></i> Easypaisa Wallet</span>
-            </label>
-          </div>
-        </fieldset>
-
-        <div>
-          <label for="checkout-account-ref" class="pc-label">Card last 4 digits or wallet mobile number</label>
-          <input
-            type="text"
-            id="checkout-account-ref"
-            inputmode="numeric"
-            class="form-control pc-input pc-tabular"
-            value="4821"
-            maxlength="16"
-            required>
-        </div>
-      </div>
-      <div class="pc-dialog-footer">
-        <button type="button" id="btn-cancel-checkout" class="btn-pc-tint" autofocus>Cancel</button>
-        <button type="submit" class="btn-pc">
-          <i class="bi bi-shield-check" aria-hidden="true"></i>
-          <span>Confirm payment</span>
-        </button>
-      </div>
-    </form>
-  </dialog>
-
-  <!-- Downgrade Camera Selection Modal Dialog -->
-  <dialog id="downgrade-dialog" class="pc-dialog" closedby="any" aria-labelledby="downgrade-dialog-title">
-    <div class="pc-dialog-header">
-      <h2 id="downgrade-dialog-title" class="pc-section-title mb-0">Adjust Cameras for Downgrade</h2>
-      <form method="dialog">
-        <button type="submit" value="cancel" class="btn-pc-tint btn-sm" aria-label="Close modal">
-          <i class="bi bi-x-lg" aria-hidden="true"></i>
-        </button>
-      </form>
-    </div>
-    <form id="downgrade-form" novalidate>
-      <div class="pc-dialog-body">
-        <p class="pc-small mb-3" id="downgrade-copy"></p>
-        <div id="downgrade-camera-list" class="d-flex flex-column gap-2 mb-2"></div>
-        <div id="downgrade-err" class="pc-field-error" hidden></div>
-      </div>
-      <div class="pc-dialog-footer">
-        <button type="button" id="btn-cancel-downgrade" class="btn-pc-tint" autofocus>Keep Current Plan</button>
-        <button type="submit" class="btn btn-warning fw-semibold">Disable Selected &amp; Downgrade</button>
-      </div>
-    </form>
-  </dialog>
-
-  <!-- Invoice Receipt Viewer Dialog -->
-  <dialog id="receipt-dialog" class="pc-dialog" closedby="any" aria-labelledby="receipt-dialog-title">
-    <div class="pc-dialog-header">
-      <h2 id="receipt-dialog-title" class="pc-section-title mb-0">Invoice Receipt</h2>
-      <form method="dialog">
-        <button type="submit" value="cancel" class="btn-pc-tint btn-sm" aria-label="Close receipt">
-          <i class="bi bi-x-lg" aria-hidden="true"></i>
-        </button>
-      </form>
-    </div>
-    <div class="pc-dialog-body">
-      <dl class="row mb-0 pc-small">
-        <dt class="col-4 pc-text-secondary">Invoice ID</dt>
-        <dd class="col-8 pc-tabular fw-semibold" id="rec-id">—</dd>
-        <dt class="col-4 pc-text-secondary">Issued Date</dt>
-        <dd class="col-8 pc-tabular" id="rec-date">—</dd>
-        <dt class="col-4 pc-text-secondary">Plan Tier</dt>
-        <dd class="col-8" id="rec-plan">—</dd>
-        <dt class="col-4 pc-text-secondary">Amount Paid</dt>
-        <dd class="col-8 pc-tabular fw-bold" id="rec-amount">—</dd>
-        <dt class="col-4 pc-text-secondary">Method</dt>
-        <dd class="col-8" id="rec-method">—</dd>
-        <dt class="col-4 pc-text-secondary">Organisation</dt>
-        <dd class="col-8" id="rec-org">Al-Noor Mobile &amp; Electronics</dd>
-      </dl>
-    </div>
-    <div class="pc-dialog-footer">
-      <form method="dialog">
-        <button type="submit" value="close" class="btn-pc">Close</button>
-      </form>
-    </div>
-  </dialog>
-
-  <div data-include="partials/app_bottom_nav.html"></div>
-
-  <script src="../../static/vendor/bootstrap/bootstrap.bundle.min.js"></script>
-  <script type="module" src="../../static/js/pages/settings/billing.js"></script>
+  <div data-include="partials/bottom_nav.html"></div>
 </body>
 </html>

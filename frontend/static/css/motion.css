@@ -1,0 +1,60 @@
+/* ==========================================================================
+   Perceptra — Motion (docs/ANIMATION_GUIDE.md)
+   Every rule that moves things lives here. Motion is OFF unless allowed:
+   rules sit inside @media (prefers-reduced-motion: no-preference) and
+   :root:not([data-motion="reduce"]) (the in-app "Reduce motion" switch).
+   Durations and easings come only from tokens.css.
+   ========================================================================== */
+
+/* ---------- Keyframes (Appendix) ---------- */
+@keyframes pc-fade       { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pc-fade-out   { from { opacity: 1; } to { opacity: 0; } }
+@keyframes pc-fade-up    { from { opacity: 0; transform: translateY(var(--pc-shift-md)); } to { opacity: 1; transform: none; } }
+@keyframes pc-fade-down  { from { opacity: 0; transform: translateY(calc(-1 * var(--pc-shift-sm))); } to { opacity: 1; transform: none; } }
+@keyframes pc-scale-in   { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: none; } }
+@keyframes pc-slide-in-end { from { opacity: 0; transform: translateX(var(--pc-shift-lg)); } to { opacity: 1; transform: none; } }
+@keyframes pc-slide-up   { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes pc-pop        { 0% { transform: scale(1); } 45% { transform: scale(1.18); } 100% { transform: scale(1); } }
+@keyframes pc-ring       { from { transform: scale(1); opacity: 0.55; } to { transform: scale(1.7); opacity: 0; } }
+@keyframes pc-wiggle     { 0%, 100% { transform: rotate(0); } 20% { transform: rotate(-12deg); } 40% { transform: rotate(12deg); } 60% { transform: rotate(-8deg); } 80% { transform: rotate(8deg); } }
+@keyframes pc-shake      { 0%, 100% { transform: none; } 20% { transform: translateX(-6px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(4px); } }
+@keyframes pc-live-dot   { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+@keyframes pc-spin       { to { transform: rotate(360deg); } }
+@keyframes pc-radar-rotate { to { transform: rotate(360deg); } }
+@keyframes pc-shimmer    { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+/* ---------- Existing ambient animations (moved here in A0) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="reduce"]) .pc-dot-pulse { animation: pc-live-dot var(--pc-dur-ambient) ease-in-out infinite; }
+  :root:not([data-motion="reduce"]) .pc-skeleton { animation: pc-shimmer 1400ms ease-in-out infinite; }
+  :root:not([data-motion="reduce"]) .pc-radar.is-scanning .pc-radar-sweep { animation: pc-radar-rotate 1600ms var(--pc-ease-linear) infinite; }
+  :root:not([data-motion="reduce"]) .is-loading::before { animation: pc-spin 800ms var(--pc-ease-linear) infinite; }
+  /* Ambient loops pause when their section is off-screen or the tab is hidden (motion.whenVisible). */
+  :root:not([data-motion="reduce"]) .is-offscreen .pc-dot-pulse,
+  :root:not([data-motion="reduce"]) .is-offscreen.pc-dot-pulse { animation-play-state: paused; }
+}
+
+/* ---------- Reduced motion (both switches) ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+}
+:root[data-motion="reduce"] *, :root[data-motion="reduce"] *::before, :root[data-motion="reduce"] *::after {
+  animation: none !important;
+  transition-property: color, background-color, border-color, opacity !important;
+}
+
+/* Buttons: colour only in reduced mode (no lift, no press scale) */
+@media (prefers-reduced-motion: reduce) {
+  .btn-pc:hover, .btn-pc-tint:hover, .btn-pc-confirm:hover, .btn-pc-danger:hover, .btn-pc-on:hover, .btn-pc-on-ghost:hover,
+  .btn-pc:active, .btn-pc-tint:active, .btn-pc-confirm:active, .btn-pc-danger:active, .btn-pc-on:active, .btn-pc-on-ghost:active,
+  .pc-icon-btn:active { transform: none; }
+}
+:root[data-motion="reduce"] .btn-pc:hover, :root[data-motion="reduce"] .btn-pc-tint:hover, :root[data-motion="reduce"] .btn-pc-confirm:hover,
+:root[data-motion="reduce"] .btn-pc-danger:hover, :root[data-motion="reduce"] .btn-pc-on:hover, :root[data-motion="reduce"] .btn-pc-on-ghost:hover,
+:root[data-motion="reduce"] .btn-pc:active, :root[data-motion="reduce"] .btn-pc-tint:active, :root[data-motion="reduce"] .btn-pc-confirm:active,
+:root[data-motion="reduce"] .btn-pc-danger:active, :root[data-motion="reduce"] .btn-pc-on:active, :root[data-motion="reduce"] .btn-pc-on-ghost:active,
+:root[data-motion="reduce"] .pc-icon-btn:active { transform: none; }
+
+/* Loading spinner is static in reduced mode; the label still says it is working */
+@media (prefers-reduced-motion: reduce) { .is-loading::before { border-right-color: currentColor; opacity: 0.6; } }
+:root[data-motion="reduce"] .is-loading::before { border-right-color: currentColor; opacity: 0.6; }

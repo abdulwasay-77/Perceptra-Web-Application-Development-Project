@@ -1,107 +1,75 @@
 /**
- * Perceptra Phase 1 — ~8 FPS Animated Live Stream Canvas Component (F-09, Section 9.3)
- * Renders animated 17-point skeleton poses, bounding boxes, and polygon zones onto a <canvas>,
- * with immediate overlay toggles (Skeletons, Boxes, Zones) and play/pause control.
+ * Simulated live stream on a canvas (~8 fps) with overlay layers that fade
+ * in and out (skeletons, boxes, zones). Stops itself when off-screen or when
+ * the tab is hidden.
  */
+import { drawScene } from './scene.js';
 
-import { drawSceneToCanvas } from './scene.js';
-
-export class LiveCanvasPlayer {
-  /**
-   * @param {HTMLCanvasElement} canvas
-   * @param {{
-   *   preset?: string,
-   *   caption?: string,
-   *   zones?: Array<object>,
-   *   fps?: number,
-   *   showSkeletons?: boolean,
-   *   showBoxes?: boolean,
-   *   showZones?: boolean,
-   *   onTick?: (frameInfo: { fps: number, phase: number, timeStr: string }) => void
-   * }} [options]
-   */
-  constructor(canvas, options = {}) {
+export class LiveCanvas {
+  constructor(canvas, { preset, zones = [], fps = 8, caption = '' } = {}) {
     this.canvas = canvas;
-    this.preset = options.preset || 'cash_counter_robbery';
-    this.caption = options.caption || 'Cash counter';
-    this.zones = options.zones || [];
-    this.targetFps = options.fps || 8;
-    this.showSkeletons = options.showSkeletons !== false;
-    this.showBoxes = options.showBoxes !== false;
-    this.showZones = options.showZones !== false;
-    this.onTick = options.onTick || null;
-
+    this.preset = preset;
+    this.zones = zones;
+    this.fps = fps;
+    this.caption = caption;
     this.phase = 0;
-    this.paused = false;
-    this.timerId = null;
-    this.simSeconds = 7; // Starts at 21:42:07
+    this.layers = { skeletons: 1, boxes: 1, zones: 1 };
+    this.target = { skeletons: 1, boxes: 1, zones: 1 };
+    this.running = false;
+    this.visible = true;
+    this.timer = null;
+    this.observer = null;
+    this.onVisibility = () => this.update();
   }
 
   start() {
-    this.paused = false;
-    this.renderFrame();
-    if (this.timerId) window.clearInterval(this.timerId);
-
-    const intervalMs = Math.round(1000 / this.targetFps);
-    this.timerId = window.setInterval(() => {
-      if (this.paused) return;
-      this.phase += 0.28;
-      this.simSeconds = (this.simSeconds + 0.125) % 60;
-      this.renderFrame();
-    }, intervalMs);
+    this.running = true;
+    if ('IntersectionObserver' in window && !this.observer) {
+      this.observer = new IntersectionObserver(([entry]) => { this.visible = entry.isIntersecting; this.update(); });
+      this.observer.observe(this.canvas);
+    }
+    document.addEventListener('visibilitychange', this.onVisibility);
+    this.update();
+    this.draw();
+    return this;
   }
 
-  pause() {
-    this.paused = true;
+  update() {
+    const go = this.running && this.visible && document.visibilityState === 'visible';
+    if (go && !this.timer) this.timer = setInterval(() => this.tick(), Math.round(1000 / this.fps));
+    if (!go && this.timer) { clearInterval(this.timer); this.timer = null; }
   }
 
-  resume() {
-    this.paused = false;
+  tick() {
+    this.phase += 0.28;
+    const step = 1 / Math.max(1, Math.round(0.15 * this.fps));
+    Object.keys(this.layers).forEach((k) => {
+      const d = this.target[k] - this.layers[k];
+      this.layers[k] = Math.abs(d) <= step ? this.target[k] : this.layers[k] + Math.sign(d) * step;
+    });
+    this.draw();
   }
+
+  draw() {
+    drawScene(this.canvas, {
+      preset: this.preset, zones: this.zones, phase: this.phase,
+      skeletons: this.layers.skeletons, boxes: this.layers.boxes, showZones: this.layers.zones, caption: this.caption
+    });
+  }
+
+  /** Toggle an overlay layer; reduced motion → instant. */
+  setLayer(name, on, instant = false) {
+    this.target[name] = on ? 1 : 0;
+    if (instant || !this.timer) { this.layers[name] = this.target[name]; this.draw(); }
+  }
+
+  pause() { this.running = false; this.update(); }
+  resume() { this.running = true; this.update(); }
 
   stop() {
-    this.paused = true;
-    if (this.timerId) {
-      window.clearInterval(this.timerId);
-      this.timerId = null;
-    }
-  }
-
-  setCamera({ preset, caption, zones }) {
-    if (preset) this.preset = preset;
-    if (caption !== undefined) this.caption = caption;
-    if (zones !== undefined) this.zones = zones;
-    this.renderFrame();
-  }
-
-  setOverlays({ showSkeletons, showBoxes, showZones }) {
-    if (typeof showSkeletons === 'boolean') this.showSkeletons = showSkeletons;
-    if (typeof showBoxes === 'boolean') this.showBoxes = showBoxes;
-    if (typeof showZones === 'boolean') this.showZones = showZones;
-    this.renderFrame();
-  }
-
-  renderFrame() {
-    if (!this.canvas) return;
-    const secStr = String(Math.floor(this.simSeconds)).padStart(2, '0');
-    const timeStr = `21:42:${secStr}`;
-    drawSceneToCanvas(this.canvas, {
-      preset: this.preset,
-      zones: this.zones,
-      phase: this.phase,
-      showSkeletons: this.showSkeletons,
-      showBoxes: this.showBoxes,
-      showZones: this.showZones,
-      caption: `${this.caption} · ${timeStr} PKT · 640×360 · ${this.targetFps} fps`,
-      showCaption: true
-    });
-
-    if (typeof this.onTick === 'function') {
-      this.onTick({
-        fps: this.paused ? 0 : this.targetFps,
-        phase: this.phase,
-        timeStr
-      });
-    }
+    this.running = false;
+    this.update();
+    this.observer?.disconnect();
+    document.removeEventListener('visibilitychange', this.onVisibility);
   }
 }

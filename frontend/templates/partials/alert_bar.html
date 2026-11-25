@@ -1,38 +1,16 @@
-<!-- Sticky Critical / High Alert Bar (Section 6.6, 6.7, 9.1) -->
-<section
-  id="pc-global-alert-bar"
-  class="pc-alert-bar"
-  role="alert"
-  aria-live="assertive"
-  aria-atomic="true">
-  <div class="d-flex flex-wrap align-items-center gap-2">
-    <span class="pc-alert-bar-pill" data-alert-bar-pill>
-      <span aria-hidden="true">⬣</span>
-      <span>CRITICAL</span>
-    </span>
-    <span class="fw-bold" data-alert-bar-title>Possible robbery · Cash counter · 21:42:07</span>
-    <span class="pc-small opacity-90 pc-tabular" data-alert-bar-meta>
-      INC-0042 · Saddar branch · Escalates in <strong data-alert-bar-countdown>2:58</strong>
-    </span>
-  </div>
-
-  <div class="pc-alert-bar-actions d-flex align-items-center gap-2">
-    <a
-      data-alert-bar-open
-      data-url="incidents:detail"
-      data-url-id="INC-0042"
-      href="#"
-      class="btn-pc-on-ghost">
-      <i class="bi bi-play-circle" aria-hidden="true"></i>
-      <span>Open clip</span>
-    </a>
-    <button
-      type="button"
-      class="btn-pc-on btn-pc-on-danger"
-      data-alert-bar-ack
-      data-perm="incident.act">
-      <i class="bi bi-check2-circle" aria-hidden="true"></i>
-      <span>Acknowledge</span>
-    </button>
-  </div>
-</section>
+<div class="pc-alert-wrap" data-alert-wrap>
+  <section class="pc-alert-bar" data-alert-bar data-level="critical" aria-label="Most serious alert" hidden>
+    <span class="pc-threat is-onbar" data-level="critical" data-alert-pill><span aria-hidden="true">⬣</span>CRITICAL</span>
+    <div class="pc-alert-text">
+      <span class="pc-alert-title" data-alert-title></span>
+      <span class="pc-alert-meta" data-alert-meta></span>
+    </div>
+    <div class="pc-alert-actions">
+      <a class="btn-pc-on-ghost" data-alert-open><i class="bi bi-play-circle" aria-hidden="true"></i>Watch clip</a>
+      <button class="btn-pc-on" type="button" data-alert-ack data-perm="incident.handle"><i class="bi bi-check2-circle" aria-hidden="true"></i>Acknowledge</button>
+    </div>
+    <span class="pc-alert-countdown" data-alert-countdown aria-hidden="true"></span>
+  </section>
+  <p class="pc-sr-only" aria-live="assertive" aria-atomic="true" data-announce-assertive></p>
+  <p class="pc-sr-only" aria-live="polite" aria-atomic="true" data-announce-polite></p>
+</div>

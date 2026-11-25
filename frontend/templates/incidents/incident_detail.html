@@ -3,695 +3,183 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Incident Detail — Perceptra</title>
+  <title>Incident · Perceptra</title>
   <link rel="icon" href="../../static/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../static/vendor/bootstrap/bootstrap.min.css">
   <link rel="stylesheet" href="../../static/vendor/bootstrap-icons/bootstrap-icons.min.css">
-  <link rel="stylesheet" href="../../static/css/perceptra.css">
+  <link rel="stylesheet" href="../../static/css/tokens.css">
+  <link rel="stylesheet" href="../../static/css/base.css">
+  <link rel="stylesheet" href="../../static/css/components.css">
+  <link rel="stylesheet" href="../../static/css/layout.css">
+  <link rel="stylesheet" href="../../static/css/pages.css">
+  <link rel="stylesheet" href="../../static/css/motion.css">
+  <script type="module" src="../../static/js/pages/incident-detail.js" blocking="render"></script>
 </head>
-<body data-root="../.." data-layout="app" data-nav="incidents" data-perm="incident.view">
+<body data-layout="app" data-root="../.." data-nav="incidents" data-page-perm="incident.view">
   <a class="pc-skip-link" href="#main-content">Skip to main content</a>
-
   <div class="pc-shell">
-    <!-- Night Scan Sidebar Partial -->
-    <div data-include="partials/app_sidebar.html"></div>
-
+    <div data-include="partials/sidebar.html"></div>
     <div class="pc-main">
-      <!-- Topbar Partial -->
-      <div data-include="partials/app_topbar.html"></div>
-
-      <!-- Sticky Critical Alert Bar Partial -->
+      <div data-include="partials/topbar.html"></div>
       <div data-include="partials/alert_bar.html"></div>
-
-      <!-- Main Incident Detail Content -->
+      <script src="../../static/js/core/include-cache.js"></script>
       <main id="main-content" class="pc-content" tabindex="-1">
-        <!-- Breadcrumb & Header Bar -->
-        <div class="d-flex flex-wrap align-items-start justify-content-between gap-3 mb-4">
+        <div class="pc-page-head">
           <div>
-            <nav aria-label="Breadcrumb" class="pc-small mb-1 d-flex align-items-center gap-2">
-              <a data-url="incidents:list" href="#" class="text-decoration-none pc-text-secondary">Incidents</a>
-              <span class="pc-text-muted">/</span>
-              <span class="fw-semibold text-dark pc-tabular" id="id-breadcrumb-number">INC-0042</span>
-            </nav>
-
-            <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
-              <span class="pc-tabular fw-bold text-primary fs-5" id="id-header-number">INC-0042</span>
-              <h1 class="pc-page-title mb-0" id="id-header-title">Possible robbery</h1>
-              <span id="id-header-level-slot"></span>
-              <span id="id-header-status-slot"></span>
-              <span
-                id="id-legal-hold-badge"
-                class="pc-badge pc-threat-critical"
-                hidden>
-                <i class="bi bi-lock-fill me-1" aria-hidden="true"></i>Legal Hold Active
-              </span>
-            </div>
-
-            <p class="pc-small pc-text-secondary mb-0 pc-tabular" id="id-header-sub">
-              Saddar branch · 2. Cash counter · Friday, 4 Dec 2026 at 21:42:07 PKT
-            </p>
+            <nav class="pc-breadcrumb" aria-label="Breadcrumb"><a href="incident_list.html">Incidents</a><span aria-hidden="true">/</span><span class="pc-mono" data-crumb>INC</span></nav>
+            <h1 data-title>Incident</h1>
+            <div class="pc-inc-meta" data-meta></div>
           </div>
-
-          <!-- Header Right Controls -->
-          <div class="d-flex flex-wrap align-items-center gap-2">
-            <!-- Legal Hold Toggle (Owner only) -->
-            <button
-              type="button"
-              class="btn-pc-tint"
-              id="id-legal-hold-btn"
-              data-perm="incident.legal_hold"
-              aria-pressed="false">
-              <i class="bi bi-lock" id="id-legal-hold-icon" aria-hidden="true"></i>
-              <span id="id-legal-hold-label">Place legal hold</span>
-            </button>
-
-            <!-- Printable PDF Evidence Report -->
-            <a
-              data-url="incidents:report" data-url-id="INC-0042" href="#"
-              class="btn-pc-tint"
-              id="id-report-link"
-              data-perm="incident.report">
-              <i class="bi bi-file-earmark-pdf" aria-hidden="true"></i>
-              <span>Report (PDF)</span>
-            </a>
-
-            <!-- Share Evidence Modal Trigger (Manager & Owner) -->
-            <button
-              type="button"
-              class="btn-pc"
-              id="id-open-share-modal-btn"
-              data-perm="incident.share">
-              <i class="bi bi-share" aria-hidden="true"></i>
-              <span>Share evidence</span>
-            </button>
+          <div class="pc-page-actions">
+            <a class="btn-pc-tint" data-report data-perm="ai.summary"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i>Report</a>
+            <button class="btn-pc-tint" type="button" data-dialog-open="share-dialog" data-perm="evidence.share"><i class="bi bi-share" aria-hidden="true"></i>Share</button>
           </div>
         </div>
 
-        <div class="row g-4">
-          <!-- Left 8 Columns: Clip Player, Snapshots, AI Summary, Notes -->
-          <div class="col-12 col-xl-8">
-            <!-- 1. 10-Second Evidence Clip Player Card (Dark Night Surface) -->
-            <section class="pc-card pc-card-night mb-4" aria-labelledby="id-clip-heading">
-              <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
-                <div class="d-flex align-items-center gap-2">
-                  <h2 id="id-clip-heading" class="h6 fw-bold text-white mb-0">
-                    <i class="bi bi-film text-info me-1" aria-hidden="true"></i>
-                    10-Second Evidence Clip
-                  </h2>
-                  <span class="pc-badge pc-device-online on-night pc-tabular">21:42:02 → 21:42:12 PKT</span>
+        <div class="pc-detail-grid">
+          <div class="pc-detail-col">
+              <section class="pc-night-card pc-clip pc-o1" aria-labelledby="clip-title">
+                <div class="pc-card-head">
+                  <h2 id="clip-title">Evidence clip</h2>
+                  <span class="pc-chip is-night pc-mono" data-clip-hash></span>
                 </div>
+                <div data-clip></div>
+              </section>
 
-                <!-- Live Frame Counter in aria-live="polite" (Spec Section 9.3) -->
-                <div
-                  id="id-frame-counter"
-                  class="pc-small text-info fw-semibold pc-tabular"
-                  aria-live="polite">
-                  Frame 41 / 80 · 05.0s / 10.0s · 21:42:07 PKT
+              <section class="pc-card pc-o5" aria-labelledby="snaps-title" data-snaps-card>
+                <div class="pc-card-head"><h2 class="pc-underline" id="snaps-title">Snapshots</h2></div>
+                <div class="pc-snaps" data-snaps></div>
+              </section>
+
+              <section class="pc-card pc-o6" aria-labelledby="ai-title">
+                <div class="pc-card-head">
+                  <h2 class="pc-underline" id="ai-title"><i class="bi bi-stars" aria-hidden="true"></i> AI summary</h2>
+                  <span class="pc-chip" data-ai-allowance></span>
                 </div>
-              </div>
+                <div data-ai-body></div>
+              </section>
 
-              <!-- Viewer Role Notice (Snapshots Only per Spec 7.1) -->
-              <div
-                id="id-viewer-clip-notice"
-                class="p-3 mb-3 rounded-3 border border-warning bg-warning bg-opacity-10 text-white pc-small"
-                hidden>
-                <i class="bi bi-eye text-warning me-1" aria-hidden="true"></i>
-                <strong>Viewer role (Snapshots only):</strong> Video clip playback and downloads require Operator, Manager, or Owner access. You can inspect the 3 keyframe snapshots below.
-              </div>
+              <section class="pc-card pc-o7" aria-labelledby="notes-title">
+                <div class="pc-card-head"><h2 class="pc-underline" id="notes-title">Notes</h2></div>
+                <ul class="pc-notes" data-notes></ul>
+                <form class="pc-note-form" data-note-form data-perm="incident.handle">
+                  <label class="pc-sr-only" for="note-text">Add a note</label>
+                  <input class="pc-input" id="note-text" name="note" placeholder="Add a note" autocomplete="off" required>
+                  <button class="btn-pc-tint" type="submit">Add</button>
+                </form>
+              </section>
+          </div>
 
-              <!-- Clip Canvas Viewport -->
-              <div id="id-clip-viewport-wrap">
-                <div class="pc-camera-tile is-alerting mb-3" id="id-clip-tile">
-                  <canvas
-                    id="id-clip-canvas"
-                    class="pc-camera-canvas"
-                    width="640"
-                    height="360"
-                    role="img"
-                    aria-label="10-second annotated evidence clip showing stick-figure skeletons, weapon bounding box, and cash counter polygon zone"></canvas>
+          <div class="pc-detail-col">
+              <section class="pc-card pc-actions-card pc-o2" aria-labelledby="act-title" data-actions-card>
+                <h2 class="pc-sr-only" id="act-title">Actions</h2>
+                <div class="pc-actions" data-actions></div>
+              </section>
 
-                  <div class="pc-camera-overlay-top">
-                    <div class="d-flex flex-wrap align-items-center gap-1">
-                      <span class="pc-badge pc-threat-critical" id="id-clip-hud-rule">
-                        ⬣ R-ROB-2 · 81%
-                      </span>
-                      <span class="pc-badge pc-threat-high" id="id-clip-hud-secondary">
-                        ▲ R-HUP-1 · 88%
-                      </span>
-                    </div>
-                    <span class="pc-badge pc-device-online on-night pc-tabular" id="id-clip-hud-hash">
-                      SHA-256: 9c0e…41b2
-                    </span>
-                  </div>
+              <section class="pc-card pc-o3" aria-label="Handling" data-handling>
+                <div class="pc-field mb-0" data-perm="incident.assign">
+                  <label class="pc-label" for="assignee">Assigned to</label>
+                  <select class="pc-select" id="assignee" data-assign></select>
                 </div>
-
-                <!-- 10-Second Timeline Scrubber + Red & Amber Detection Markers -->
-                <div class="mb-3">
-                  <div class="d-flex justify-content-between pc-small text-white-50 pc-tabular mb-1">
-                    <span id="id-clip-start-label">21:42:02 (0.0s)</span>
-                    <span class="text-white fw-semibold">Keyboard: Space (Play/Pause) · ← / → (±1s)</span>
-                    <span id="id-clip-end-label">21:42:12 (10.0s)</span>
-                  </div>
-
-                  <div class="position-relative py-1">
-                    <label for="id-clip-scrubber" class="visually-hidden">
-                      Seek 10-second evidence clip timeline
-                    </label>
-                    <input
-                      type="range"
-                      class="form-range"
-                      id="id-clip-scrubber"
-                      min="0"
-                      max="10"
-                      step="0.125"
-                      value="5.0">
-                  </div>
-
-                  <!-- Detection Markers with Text Labels (Section 8.3 #13 & Section 9.3) -->
-                  <div class="d-flex flex-wrap align-items-center gap-2 mt-2" role="group" aria-label="Clip detection timeline markers">
-                    <span class="pc-small text-white-50">Jump to marker:</span>
-                    <button
-                      type="button"
-                      class="btn btn-sm text-white fw-semibold pc-tabular py-1 px-2"
-                      style="background-color: #B42318; border: 1px solid #FDA29B; border-radius: 8px;"
-                      data-seek-sec="5.0">
-                      ⬣ 21:42:07 (+5.0s) · Critical: Pistol in Cash counter (R-ROB-2, 81%)
-                    </button>
-                    <button
-                      type="button"
-                      class="btn btn-sm text-white fw-semibold pc-tabular py-1 px-2"
-                      style="background-color: #D97706; border: 1px solid #FCD34D; border-radius: 8px;"
-                      data-seek-sec="7.0">
-                      ▲ 21:42:09 (+7.0s) · High: Hands-up pose (R-HUP-1, 88%)
-                    </button>
-                  </div>
-                </div>
-
-                <!-- Transport & Overlay Controls Bar -->
-                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 pt-2 border-top border-secondary border-opacity-25">
-                  <div class="d-flex flex-wrap align-items-center gap-2">
-                    <button type="button" class="btn-pc-on py-1 px-3 pc-small" id="id-clip-play-btn">
-                      <i class="bi bi-play-fill" id="id-clip-play-icon" aria-hidden="true"></i>
-                      <span id="id-clip-play-label">Play clip</span>
-                    </button>
-                    <button type="button" class="btn-pc-on-ghost py-1 px-2 pc-small" id="id-clip-back1s-btn" aria-label="Step back 1 second">
-                      <i class="bi bi-skip-backward-fill" aria-hidden="true"></i> −1s
-                    </button>
-                    <button type="button" class="btn-pc-on-ghost py-1 px-2 pc-small" id="id-clip-fwd1s-btn" aria-label="Step forward 1 second">
-                      +1s <i class="bi bi-skip-forward-fill" aria-hidden="true"></i>
-                    </button>
-
-                    <label for="id-clip-speed-select" class="visually-hidden">Playback speed</label>
-                    <select id="id-clip-speed-select" class="form-select form-select-sm bg-dark text-white border-secondary pc-tabular" style="width: auto;">
-                      <option value="0.5">0.5× speed</option>
-                      <option value="1" selected>1.0× speed</option>
-                      <option value="2">2.0× speed</option>
-                    </select>
-                  </div>
-
-                  <!-- Overlay Toggles -->
-                  <div class="d-flex flex-wrap align-items-center gap-1" role="group" aria-label="Clip overlay toggles">
-                    <button type="button" class="pc-dev-chip active" id="id-clip-toggle-skel" aria-pressed="true">
-                      Skeletons
-                    </button>
-                    <button type="button" class="pc-dev-chip active" id="id-clip-toggle-box" aria-pressed="true">
-                      Boxes
-                    </button>
-                    <button type="button" class="pc-dev-chip active" id="id-clip-toggle-zone" aria-pressed="true">
-                      Zones
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </section>
-
-            <!-- 2. Snapshot Strip with Short Fingerprints -->
-            <section class="pc-card mb-4" aria-labelledby="id-snapshots-heading">
-              <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
-                <div>
-                  <h2 id="id-snapshots-heading" class="pc-section-title mb-0">
-                    Evidence Keyframe Snapshots
-                  </h2>
-                  <p class="pc-small pc-text-secondary mb-0">
-                    Click any snapshot to seek the clip player. Each frame is hashed at capture with SHA-256.
-                  </p>
-                </div>
-                <a data-url="public:verify" href="#" class="btn-pc-tint py-1 px-3 pc-small">
-                  <i class="bi bi-shield-check" aria-hidden="true"></i>
-                  <span>Verify hashes</span>
-                </a>
-              </div>
-
-              <div class="row g-3" id="id-snapshots-row">
-                <div class="col-12 col-md-4">
-                  <button
-                    type="button"
-                    class="w-100 p-2 rounded-3 border bg-light text-start"
-                    data-snap-seek="3.0">
-                    <canvas
-                      id="id-snap-canvas-1"
-                      class="w-100 rounded-2 mb-2 d-block"
-                      width="320"
-                      height="180"
-                      style="background: #0B1020;"
-                      role="img"
-                      aria-label="Pre-event keyframe at 21:42:05"></canvas>
-                    <div class="d-flex align-items-center justify-content-between pc-small">
-                      <strong class="text-dark pc-tabular">21:42:05 (Pre-event)</strong>
-                      <code class="pc-tabular">4a71…8f03</code>
-                    </div>
-                  </button>
-                </div>
-
-                <div class="col-12 col-md-4">
-                  <button
-                    type="button"
-                    class="w-100 p-2 rounded-3 border border-danger bg-danger bg-opacity-10 text-start"
-                    data-snap-seek="5.0">
-                    <canvas
-                      id="id-snap-canvas-2"
-                      class="w-100 rounded-2 mb-2 d-block"
-                      width="320"
-                      height="180"
-                      style="background: #0B1020;"
-                      role="img"
-                      aria-label="Peak detection keyframe at 21:42:07"></canvas>
-                    <div class="d-flex align-items-center justify-content-between pc-small">
-                      <strong class="text-danger pc-tabular">21:42:07 (Peak R-ROB-2)</strong>
-                      <code class="pc-tabular">9c0e…41b2</code>
-                    </div>
-                  </button>
-                </div>
-
-                <div class="col-12 col-md-4">
-                  <button
-                    type="button"
-                    class="w-100 p-2 rounded-3 border bg-light text-start"
-                    data-snap-seek="7.0">
-                    <canvas
-                      id="id-snap-canvas-3"
-                      class="w-100 rounded-2 mb-2 d-block"
-                      width="320"
-                      height="180"
-                      style="background: #0B1020;"
-                      role="img"
-                      aria-label="Follow-up hands-up keyframe at 21:42:09"></canvas>
-                    <div class="d-flex align-items-center justify-content-between pc-small">
-                      <strong class="text-dark pc-tabular">21:42:09 (R-HUP-1)</strong>
-                      <code class="pc-tabular">d29b…10e4</code>
-                    </div>
-                  </button>
-                </div>
-              </div>
-            </section>
-
-            <!-- 3. AI Summary Card (Exact Section 7 & 7.3 copy) -->
-            <section class="pc-card mb-4" aria-labelledby="id-ai-summary-heading">
-              <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
-                <div class="d-flex align-items-center gap-2">
-                  <h2 id="id-ai-summary-heading" class="pc-section-title mb-0">
-                    <i class="bi bi-stars text-primary me-1" aria-hidden="true"></i>
-                    AI Incident Summary
-                  </h2>
-                  <span class="pc-badge pc-status-investigating pc-tabular" id="id-ai-quota-pill">
-                    142 / 500 used this month
-                  </span>
-                </div>
-
-                <button
-                  type="button"
-                  class="btn-pc py-1 px-3 pc-small"
-                  id="id-generate-summary-btn"
-                  data-perm="incident.summary">
-                  <i class="bi bi-magic" aria-hidden="true"></i>
-                  <span id="id-generate-summary-label">Regenerate AI summary</span>
-                </button>
-              </div>
-
-              <!-- Loading Skeleton during AI generation -->
-              <div id="id-ai-summary-loading" hidden aria-busy="true" class="mb-3">
-                <div class="pc-skeleton mb-2" style="height: 18px; width: 92%;"></div>
-                <div class="pc-skeleton mb-2" style="height: 18px; width: 84%;"></div>
-                <div class="pc-skeleton" style="height: 18px; width: 60%;"></div>
-              </div>
-
-              <!-- Summary Text Box -->
-              <div id="id-ai-summary-content" class="p-3 rounded-3 bg-light border mb-2">
-                <p class="mb-2 text-dark fw-medium" id="id-ai-summary-text">
-                  At 21:42:07 Perceptra detected a person holding a pistol in the Cash counter zone, with 2 people in view (critical, 81%). At 21:42:09 it also detected a person raising both hands. A 10-second clip is available.
-                </p>
-                <!-- Mandatory AI Disclaimer Label (Exact copy from Section 7.3) -->
-                <div class="pc-small pc-text-secondary d-flex align-items-center gap-1">
-                  <i class="bi bi-info-circle text-primary" aria-hidden="true"></i>
-                  <span>AI-generated from the detections. Check it against the clip before sharing.</span>
-                </div>
-              </div>
-            </section>
-
-            <!-- 4. Investigation Notes & Assignment Card -->
-            <section class="pc-card" aria-labelledby="id-notes-heading">
-              <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
-                <h2 id="id-notes-heading" class="pc-section-title mb-0">
-                  Investigation Notes &amp; Assignment
-                </h2>
-
-                <!-- Assignee Selector (Manager & Owner only) -->
-                <div class="d-flex align-items-center gap-2" data-perm="incident.assign">
-                  <label for="id-assignee-select" class="pc-small pc-text-secondary mb-0">Assignee:</label>
-                  <select id="id-assignee-select" class="form-select form-select-sm pc-input py-1" style="width: auto;">
-                    <option value="Unassigned">Unassigned</option>
-                    <option value="Hina Khan">Hina Khan (Owner)</option>
-                    <option value="Ali Raza">Ali Raza (Manager)</option>
-                    <option value="Bilal Ahmed">Bilal Ahmed (Operator)</option>
-                  </select>
-                </div>
-              </div>
-
-              <!-- Existing Notes List -->
-              <div id="id-notes-list" class="d-flex flex-column gap-2 mb-3"></div>
-
-              <!-- Add Note Form (Operator / Manager / Owner) -->
-              <form id="id-note-form" data-perm="incident.act" novalidate>
-                <label for="id-note-input" class="pc-label">
-                  Add investigation note
-                  <span class="pc-small pc-text-secondary fw-normal ms-1">
-                    (Adding the first note on an acknowledged alert moves it to Investigating)
-                  </span>
+                <label class="pc-switch-row mt-2" data-perm="evidence.legal_hold">
+                  <span><strong class="d-block">Legal hold</strong><span class="pc-small pc-muted">Keep evidence past retention</span></span>
+                  <input class="pc-switch" type="checkbox" role="switch" data-hold>
                 </label>
-                <div class="d-flex flex-column flex-sm-row gap-2">
-                  <input
-                    type="text"
-                    id="id-note-input"
-                    class="form-control pc-input"
-                    placeholder="Record guard response, police call reference, or camera observations…"
-                    aria-describedby="id-note-error"
-                    required>
-                  <button type="submit" class="btn-pc flex-shrink-0">
-                    <i class="bi bi-chat-left-text" aria-hidden="true"></i>
-                    <span>Add note</span>
-                  </button>
-                </div>
-                <div id="id-note-error" class="pc-field-error" hidden>
-                  Please enter a note before submitting.
-                </div>
-              </form>
-            </section>
-          </div>
+              </section>
 
-          <!-- Right 4 Columns: Actions, What Was Detected, Timeline, Share Links -->
-          <div class="col-12 col-xl-4">
-            <!-- 1. State-Machine Actions Card (Spec Section 7.2) -->
-            <section class="pc-card mb-4" aria-labelledby="id-actions-heading">
-              <h2 id="id-actions-heading" class="pc-section-title pc-heading-underline mb-2">
-                Incident Triage Actions
-              </h2>
-              <p class="pc-small pc-text-secondary mb-3" id="id-actions-helper">
-                Valid state transitions for current status (<strong id="id-actions-status-label">New</strong>):
-              </p>
+              <section class="pc-card pc-o3" aria-labelledby="facts-title">
+                <h2 class="pc-underline mb-3" id="facts-title">What was detected</h2>
+                <dl class="pc-kv" data-facts></dl>
+              </section>
 
-              <!-- Dynamic State-Machine Buttons Slot -->
-              <div id="id-state-actions-slot" class="d-flex flex-wrap gap-2"></div>
-
-              <!-- Viewer Read-Only Notice -->
-              <div id="id-viewer-actions-notice" class="pc-small pc-text-secondary" hidden>
-                Viewer accounts have read-only access and cannot change incident status.
-              </div>
-            </section>
-
-            <!-- 2. "What Was Detected" Facts Card -->
-            <section class="pc-card mb-4" aria-labelledby="id-facts-heading">
-              <h2 id="id-facts-heading" class="pc-section-title pc-heading-underline mb-3">
-                What Was Detected
-              </h2>
-              <dl class="row pc-small mb-0 g-2">
-                <dt class="col-5 pc-text-secondary">Primary Rule</dt>
-                <dd class="col-7 mb-0 fw-semibold pc-tabular" id="id-fact-rule">
-                  <code>R-ROB-2</code> · 81% confidence
-                </dd>
-
-                <dt class="col-5 pc-text-secondary">Secondary Signal</dt>
-                <dd class="col-7 mb-0 fw-semibold pc-tabular" id="id-fact-secondary">
-                  <code>R-HUP-1</code> · 88% (Hands-up pose)
-                </dd>
-
-                <dt class="col-5 pc-text-secondary">Zone &amp; People</dt>
-                <dd class="col-7 mb-0 fw-semibold" id="id-fact-zone">
-                  Counter (<code>cash_counter</code>) · 2 people
-                </dd>
-
-                <dt class="col-5 pc-text-secondary">Inference Models</dt>
-                <dd class="col-7 mb-0 pc-tabular">
-                  YOLOv8n-Pose <code>v1.2.0</code> · YOLOv8s-Threat <code>v1.4.1</code> · BiGRU <code>v1.0.0</code>
-                </dd>
-
-                <dt class="col-5 pc-text-secondary">Clip SHA-256</dt>
-                <dd class="col-7 mb-0">
-                  <div class="d-flex align-items-center gap-2">
-                    <code class="pc-tabular text-truncate" id="id-fact-sha256" title="9c0e8f4a2d7b1e6c5a3f0987d6e5c4b3a2f1e0d9c8b7a6f5e4d3c2b1a09841b2">
-                      9c0e…41b2
-                    </code>
-                    <button
-                      type="button"
-                      class="btn-pc-tint py-0 px-2 pc-small"
-                      id="id-copy-sha-btn">
-                      Copy
-                    </button>
-                  </div>
-                </dd>
-              </dl>
-            </section>
-
-            <!-- 3. Chronological Timeline Card (Spec Appendix C) -->
-            <section class="pc-card mb-4" aria-labelledby="id-timeline-heading">
-              <h2 id="id-timeline-heading" class="pc-section-title pc-heading-underline mb-3">
-                Incident Timeline (PKT)
-              </h2>
-              <ol class="list-unstyled mb-0 d-flex flex-column gap-3" id="id-timeline-list"></ol>
-            </section>
-
-            <!-- 4. Evidence Share Links Card (Task F-13, Manager & Owner) -->
-            <section class="pc-card" data-perm="incident.share" aria-labelledby="id-share-links-heading">
-              <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
-                <h2 id="id-share-links-heading" class="pc-section-title mb-0">
-                  Evidence Share Links
-                </h2>
-                <button type="button" class="btn-pc-tint py-1 px-2 pc-small" id="id-card-share-btn">
-                  <i class="bi bi-plus-lg" aria-hidden="true"></i> New link
-                </button>
-              </div>
-
-              <div id="id-share-links-list" class="d-flex flex-column gap-2"></div>
-            </section>
+              <section class="pc-card pc-o4" aria-labelledby="tl-title">
+                <h2 class="pc-underline mb-3" id="tl-title">Timeline</h2>
+                <ol class="pc-timeline" data-timeline></ol>
+              </section>
           </div>
         </div>
+
+        <dialog class="pc-dialog" id="fa-dialog" aria-labelledby="fa-title">
+          <form method="dialog" data-fa-form>
+            <div class="pc-dialog-head"><h2 class="pc-section-title" id="fa-title">False alarm</h2><button class="pc-close" type="button" aria-label="Close" data-dialog-close><i class="bi bi-x-lg" aria-hidden="true"></i></button></div>
+            <div class="pc-dialog-body">
+              <fieldset>
+                <legend class="pc-secondary mb-2" data-fa-prompt>What caused this?</legend>
+                <div class="pc-reasons" data-fa-reasons></div>
+              </fieldset>
+              <div class="pc-field mt-3 mb-0">
+                <label class="pc-label" for="fa-note">Note <span class="pc-optional">(optional)</span></label>
+                <input class="pc-input" id="fa-note" name="note" autocomplete="off">
+              </div>
+            </div>
+            <div class="pc-dialog-foot">
+              <button class="btn-pc-tint" type="button" data-dialog-close>Cancel</button>
+              <button class="btn-pc" type="submit" value="ok">Mark false alarm</button>
+            </div>
+          </form>
+        </dialog>
+
+        <dialog class="pc-dialog" id="resolve-dialog" aria-labelledby="resolve-title">
+          <form method="dialog" data-resolve-form>
+            <div class="pc-dialog-head"><h2 class="pc-section-title" id="resolve-title">Resolve incident</h2><button class="pc-close" type="button" aria-label="Close" data-dialog-close><i class="bi bi-x-lg" aria-hidden="true"></i></button></div>
+            <div class="pc-dialog-body">
+              <div class="pc-field mb-0">
+                <label class="pc-label" for="resolve-note">Resolution note</label>
+                <textarea class="pc-textarea" id="resolve-note" name="note" required placeholder="What happened and what was done"></textarea>
+              </div>
+            </div>
+            <div class="pc-dialog-foot">
+              <button class="btn-pc-tint" type="button" data-dialog-close>Cancel</button>
+              <button class="btn-pc-confirm" type="submit" value="ok">Resolve</button>
+            </div>
+          </form>
+        </dialog>
+
+        <dialog class="pc-dialog is-wide" id="share-dialog" aria-labelledby="share-title">
+          <div class="pc-dialog-head"><h2 class="pc-section-title" id="share-title">Share evidence</h2><button class="pc-close" type="button" aria-label="Close" data-dialog-close><i class="bi bi-x-lg" aria-hidden="true"></i></button></div>
+          <div class="pc-dialog-body">
+            <form data-share-form>
+              <div class="row g-3">
+                <div class="col-12 col-md-6">
+                  <div class="pc-field mb-0">
+                    <label class="pc-label" for="share-to">Recipient</label>
+                    <input class="pc-input" id="share-to" name="recipient" required placeholder="e.g. Preedy Police Station" autocomplete="off">
+                  </div>
+                </div>
+                <div class="col-6 col-md-3">
+                  <div class="pc-field mb-0">
+                    <label class="pc-label" for="share-days">Expires in</label>
+                    <select class="pc-select" id="share-days" name="days"><option value="1">1 day</option><option value="3">3 days</option><option value="7" selected>7 days</option><option value="14">14 days</option><option value="30">30 days</option></select>
+                  </div>
+                </div>
+                <div class="col-6 col-md-3">
+                  <div class="pc-field mb-0">
+                    <label class="pc-label" for="share-pin">PIN <span class="pc-optional">(4–6 digits)</span></label>
+                    <input class="pc-input" id="share-pin" name="pin" inputmode="numeric" pattern="[0-9]{4,6}" data-pattern-message="Use 4 to 6 digits." autocomplete="off">
+                  </div>
+                </div>
+              </div>
+              <button class="btn-pc mt-3" type="submit">Create link</button>
+            </form>
+            <div class="pc-expand" data-share-result>
+              <div>
+                <div class="pc-notice mt-3" data-tone="success"><i class="bi bi-check-circle" aria-hidden="true"></i><span data-share-copy-text></span></div>
+                <div class="pc-code-box mt-2"><code data-share-url></code><button class="btn-pc-tint pc-btn-sm" type="button" data-copy="url"><i class="bi bi-clipboard" aria-hidden="true"></i><span>Copy</span></button></div>
+                <div class="pc-code-box mt-2" data-share-pin-row><code data-share-pin></code><button class="btn-pc-tint pc-btn-sm" type="button" data-copy="pin"><i class="bi bi-clipboard" aria-hidden="true"></i><span>Copy</span></button></div>
+              </div>
+            </div>
+            <h3 class="mt-4 mb-2">Links</h3>
+            <ul class="pc-list" data-share-links></ul>
+          </div>
+        </dialog>
+
+        <dialog class="pc-dialog is-wide" id="snap-dialog" aria-labelledby="snap-title">
+          <div class="pc-dialog-head"><h2 class="pc-section-title" id="snap-title">Snapshot</h2><button class="pc-close" type="button" aria-label="Close" data-dialog-close><i class="bi bi-x-lg" aria-hidden="true"></i></button></div>
+          <div class="pc-dialog-body"><canvas class="pc-snap-large" width="960" height="540" role="img" aria-label="Snapshot" data-snap-large></canvas><p class="pc-small pc-muted mt-2 pc-mono" data-snap-hash></p></div>
+        </dialog>
       </main>
     </div>
   </div>
-
-  <!-- 1. False Alarm Reason Modal (Exact Section 7.3 prompt) -->
-  <dialog id="id-false-alarm-dialog" class="pc-dialog" aria-labelledby="id-fa-dialog-title">
-    <form id="id-fa-form" method="dialog" novalidate>
-      <div class="pc-dialog-header">
-        <div>
-          <span class="pc-eyebrow d-block">MARK AS FALSE ALARM</span>
-          <h2 id="id-fa-dialog-title" class="pc-section-title mb-0">Record False-Alarm Reason</h2>
-        </div>
-        <button type="button" class="btn-pc-tint" id="id-fa-close-btn" aria-label="Close dialog">
-          <i class="bi bi-x-lg" aria-hidden="true"></i>
-        </button>
-      </div>
-
-      <div class="pc-dialog-body">
-        <p class="fw-semibold text-dark mb-3">
-          What caused this? Your answer helps Perceptra make fewer mistakes.
-        </p>
-
-        <fieldset class="mb-3">
-          <legend class="pc-label mb-2">Choose reason (required)</legend>
-          <div class="d-flex flex-column gap-2">
-            <label class="d-flex align-items-center gap-2 p-2 border rounded-3">
-              <input type="radio" name="idFaReason" value="shadow or reflection" class="form-check-input mt-0" checked>
-              <span>Shadow or reflection</span>
-            </label>
-            <label class="d-flex align-items-center gap-2 p-2 border rounded-3">
-              <input type="radio" name="idFaReason" value="object misread" class="form-check-input mt-0">
-              <span>Object misread</span>
-            </label>
-            <label class="d-flex align-items-center gap-2 p-2 border rounded-3">
-              <input type="radio" name="idFaReason" value="play or sport" class="form-check-input mt-0">
-              <span>Play or sport</span>
-            </label>
-            <label class="d-flex align-items-center gap-2 p-2 border rounded-3">
-              <input type="radio" name="idFaReason" value="staff activity" class="form-check-input mt-0">
-              <span>Staff activity</span>
-            </label>
-            <label class="d-flex align-items-center gap-2 p-2 border rounded-3">
-              <input type="radio" name="idFaReason" value="test" class="form-check-input mt-0">
-              <span>Test</span>
-            </label>
-            <label class="d-flex align-items-center gap-2 p-2 border rounded-3">
-              <input type="radio" name="idFaReason" value="other" class="form-check-input mt-0">
-              <span>Other</span>
-            </label>
-          </div>
-        </fieldset>
-
-        <div>
-          <label for="id-fa-note" class="pc-label">Optional note</label>
-          <textarea
-            id="id-fa-note"
-            class="form-control pc-input"
-            rows="2"
-            placeholder="Describe what triggered the detector…"></textarea>
-        </div>
-      </div>
-
-      <div class="pc-dialog-footer">
-        <button type="button" class="btn-pc-tint" id="id-fa-cancel-btn">Cancel</button>
-        <button type="submit" class="btn-pc">Mark False Alarm</button>
-      </div>
-    </form>
-  </dialog>
-
-  <!-- 2. Resolve Incident Modal (Requires Resolution Note per Section 7.2) -->
-  <dialog id="id-resolve-dialog" class="pc-dialog" aria-labelledby="id-resolve-dialog-title">
-    <form id="id-resolve-form" method="dialog" novalidate>
-      <div class="pc-dialog-header">
-        <div>
-          <span class="pc-eyebrow d-block">RESOLVE CONFIRMED INCIDENT</span>
-          <h2 id="id-resolve-dialog-title" class="pc-section-title mb-0">Resolution Note Required</h2>
-        </div>
-        <button type="button" class="btn-pc-tint" id="id-resolve-close-btn" aria-label="Close dialog">
-          <i class="bi bi-x-lg" aria-hidden="true"></i>
-        </button>
-      </div>
-
-      <div class="pc-dialog-body">
-        <label for="id-resolve-note" class="pc-label">Resolution summary (required)</label>
-        <textarea
-          id="id-resolve-note"
-          class="form-control pc-input"
-          rows="3"
-          placeholder="Document the outcome, police report number, or corrective action taken…"
-          aria-describedby="id-resolve-error"
-          required></textarea>
-        <div id="id-resolve-error" class="pc-field-error" hidden>
-          A resolution note is required to resolve a confirmed incident.
-        </div>
-      </div>
-
-      <div class="pc-dialog-footer">
-        <button type="button" class="btn-pc-tint" id="id-resolve-cancel-btn">Cancel</button>
-        <button type="submit" class="btn-pc-confirm">Confirm &amp; Resolve</button>
-      </div>
-    </form>
-  </dialog>
-
-  <!-- 3. Share Evidence Modal (Task F-13, Exact Section 7.3 & 8.3 #13 copy) -->
-  <dialog id="id-share-dialog" class="pc-dialog" aria-labelledby="id-share-dialog-title" style="max-width: 560px;">
-    <div class="pc-dialog-header">
-      <div>
-        <span class="pc-eyebrow d-block">EXTERNAL EVIDENCE SHARING</span>
-        <h2 id="id-share-dialog-title" class="pc-section-title mb-0">Create Evidence Share Link</h2>
-      </div>
-      <button type="button" class="btn-pc-tint" id="id-share-close-btn" aria-label="Close dialog">
-        <i class="bi bi-x-lg" aria-hidden="true"></i>
-      </button>
-    </div>
-
-    <div class="pc-dialog-body">
-      <!-- Form step -->
-      <form id="id-share-form" novalidate>
-        <div class="mb-3">
-          <label for="id-share-recipient" class="pc-label">Recipient note / label (required)</label>
-          <input
-            type="text"
-            id="id-share-recipient"
-            class="form-control pc-input"
-            value="Preedy Police Station — Duty Officer"
-            aria-describedby="id-share-recipient-error"
-            required>
-          <div id="id-share-recipient-error" class="pc-field-error" hidden>
-            Please enter who this evidence link is being shared with.
-          </div>
-        </div>
-
-        <div class="row g-3 mb-3">
-          <div class="col-12 col-sm-6">
-            <label for="id-share-expiry" class="pc-label">Link expiry (1–30 days)</label>
-            <input
-              type="number"
-              id="id-share-expiry"
-              class="form-control pc-input pc-tabular"
-              min="1"
-              max="30"
-              value="7"
-              required>
-          </div>
-
-          <div class="col-12 col-sm-6">
-            <label for="id-share-pin" class="pc-label">Optional 4–6 digit PIN</label>
-            <input
-              type="text"
-              id="id-share-pin"
-              class="form-control pc-input pc-tabular"
-              pattern="[0-9]{4,6}"
-              maxlength="6"
-              aria-describedby="id-share-pin-hint">
-            <div id="id-share-pin-hint" class="pc-field-hint">
-              Leave blank for no PIN, or enter 4–6 digits.
-            </div>
-          </div>
-        </div>
-
-        <div class="d-flex justify-content-end gap-2">
-          <button type="button" class="btn-pc-tint" id="id-share-cancel-btn">Cancel</button>
-          <button type="submit" class="btn-pc">
-            <i class="bi bi-link-45deg" aria-hidden="true"></i>
-            <span>Create one-time share link</span>
-          </button>
-        </div>
-      </form>
-
-      <!-- One-Time Created Link Result Box (Exact copy from Section 7.3) -->
-      <div id="id-share-created-box" class="p-3 rounded-3 border border-success bg-success bg-opacity-10 mt-3" hidden>
-        <div class="d-flex align-items-start gap-2 mb-2">
-          <i class="bi bi-check-circle-fill text-success fs-5" aria-hidden="true"></i>
-          <div>
-            <strong class="d-block text-dark">
-              Copy this link now. For security, it won't be shown again. Send the PIN separately, for example by phone.
-            </strong>
-          </div>
-        </div>
-
-        <div class="input-group mb-2">
-          <input
-            type="text"
-            id="id-share-created-url"
-            class="form-control pc-input pc-tabular bg-white"
-            readonly
-            value="https://app.perceptra.pk/e/ev_9c0e8f4a2d7b/">
-          <button type="button" class="btn-pc" id="id-share-copy-url-btn">
-            <i class="bi bi-clipboard" aria-hidden="true"></i>
-            <span>Copy link</span>
-          </button>
-        </div>
-
-        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 pc-small">
-          <span>PIN code: <code class="fw-bold" id="id-share-created-pin">4826</code></span>
-          <a data-url="public:share" href="#" class="fw-bold text-primary text-decoration-none" id="id-share-open-portal-link">
-            Open Evidence Share Portal →
-          </a>
-        </div>
-      </div>
-    </div>
-  </dialog>
-
-  <!-- Phone Bottom Navigation Partial -->
-  <div data-include="partials/app_bottom_nav.html"></div>
-
-
-  <script src="../../static/vendor/bootstrap/bootstrap.bundle.min.js"></script>
-  <script type="module" src="../../static/js/pages/incidents/incident-detail.js"></script>
+  <div data-include="partials/bottom_nav.html"></div>
 </body>
 </html>

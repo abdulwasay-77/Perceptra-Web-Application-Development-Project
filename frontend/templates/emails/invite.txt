@@ -1,12 +1,7 @@
-PERCEPTRA — TEAM INVITATION
+Subject: You’re invited to Perceptra
+From: Perceptra Alerts
 
-Hina Khan invited farhan@alnoor.example to join Al-Noor Mobile & Electronics on Perceptra.
+{{ inviter }} invited you to join {{ org }} on Perceptra as {{ role }}.
+The link works for 7 days.
 
-Organisation : Al-Noor Mobile & Electronics (Karachi)
-Role         : Operator (Live view, Incident review, Acknowledge alerts)
-Expires      : 2026-12-10 18:10 PKT
-
-Accept Invitation:
-https://app.perceptra.pk/accounts/invite/inv-201
-
-If you did not expect this invitation, you can ignore this email or contact Hina Khan.
+{{ invite_url }}

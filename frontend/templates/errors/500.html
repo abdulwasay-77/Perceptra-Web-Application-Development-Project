@@ -1,49 +1,36 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>500 Service Interrupted · Perceptra</title>
-  <link rel="icon" type="image/svg+xml" href="../../static/img/favicon.svg" />
-  <link rel="stylesheet" href="../../static/vendor/bootstrap/bootstrap.min.css" />
-  <link rel="stylesheet" href="../../static/vendor/bootstrap-icons/bootstrap-icons.min.css" />
-  <link rel="stylesheet" href="../../static/css/perceptra.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Something went wrong · Perceptra</title>
+  <link rel="icon" href="../../static/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../static/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="../../static/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../../static/css/tokens.css">
+  <link rel="stylesheet" href="../../static/css/base.css">
+  <link rel="stylesheet" href="../../static/css/components.css">
+  <link rel="stylesheet" href="../../static/css/layout.css">
+  <link rel="stylesheet" href="../../static/css/pages.css">
+  <link rel="stylesheet" href="../../static/css/motion.css">
+  <script type="module" src="../../static/js/pages/error-page.js" blocking="render"></script>
 </head>
-<body data-root="../.." data-layout="bare">
+<body data-layout="auth" data-root="../..">
   <a class="pc-skip-link" href="#main-content">Skip to main content</a>
-  <div data-include="partials/bare_header.html"></div>
-
-  <main id="main-content" class="pc-error-shell" tabindex="-1">
-    <section class="pc-card pc-error-card p-4 p-md-5 text-center" aria-labelledby="err-500-heading">
-      <div class="d-inline-flex align-items-center justify-content-center rounded-circle mb-3" style="width: 56px; height: 56px; background: rgba(180,35,24,0.1); color: var(--pc-critical);">
-        <i class="bi bi-exclamation-triangle fs-3" aria-hidden="true"></i>
-      </div>
-      <div class="pc-error-code mb-2" style="color: var(--pc-critical);">500</div>
-      <h1 id="err-500-heading" class="h4 fw-bold mb-2">Temporary cloud console error</h1>
-      <p class="text-secondary mb-4">
-        Our web application hit an unexpected error while rendering this view. Your local edge agents continue buffering clips and firing fail-safe notifications on-premises.
-      </p>
-
-      <div class="p-3 rounded-3 border bg-light text-start small mb-4">
-        <div class="d-flex justify-content-between align-items-center mb-1">
-          <span class="fw-semibold text-dark">Support Reference ID</span>
-          <code class="text-dark">ERR-20261204-88A9</code>
+  <div class="pc-auth">
+    <div data-include="partials/auth_header.html"></div>
+    <script src="../../static/js/core/include-cache.js"></script>
+    <main id="main-content" class="pc-auth-card" tabindex="-1">
+      <div class="pc-card text-center pc-error-page" data-auth-card>
+        <span class="pc-error-code">500</span>
+        <h1>Something went wrong</h1>
+        <p class="pc-lead">It’s not you. We’ve been notified. Alerts keep working on the agent.</p>
+        <div class="d-grid gap-2">
+          <button class="btn-pc" type="button" data-retry>Try again</button>
+          <a class="btn-pc-tint" href="../monitoring/dashboard.html">Go to dashboard</a>
         </div>
-        <div class="text-secondary">Include this code if contacting Perceptra Platform Support at <code>ops@perceptra.pk</code>.</div>
       </div>
-
-      <div class="d-flex flex-column flex-sm-row justify-content-center gap-2">
-        <button type="button" id="err-retry-btn" class="btn btn-primary">
-          <i class="bi bi-arrow-clockwise me-1"></i> Retry Page
-        </button>
-        <a data-url="public:landing" href="#" class="btn btn-outline-secondary">
-          <i class="bi bi-house me-1"></i> Back to Perceptra
-        </a>
-      </div>
-    </section>
-  </main>
-
-  <script src="../../static/vendor/bootstrap/bootstrap.bundle.min.js"></script>
-  <script type="module" src="../../static/js/pages/errors/error-page.js"></script>
+    </main>
+  </div>
 </body>
 </html>

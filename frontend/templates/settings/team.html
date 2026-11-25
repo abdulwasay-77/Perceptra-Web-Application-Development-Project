@@ -3,177 +3,58 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Team &amp; Invitations — Perceptra</title>
+  <title>Team · Perceptra</title>
   <link rel="icon" href="../../static/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../static/vendor/bootstrap/bootstrap.min.css">
   <link rel="stylesheet" href="../../static/vendor/bootstrap-icons/bootstrap-icons.min.css">
-  <link rel="stylesheet" href="../../static/css/perceptra.css">
+  <link rel="stylesheet" href="../../static/css/tokens.css">
+  <link rel="stylesheet" href="../../static/css/base.css">
+  <link rel="stylesheet" href="../../static/css/components.css">
+  <link rel="stylesheet" href="../../static/css/layout.css">
+  <link rel="stylesheet" href="../../static/css/pages.css">
+  <link rel="stylesheet" href="../../static/css/motion.css">
+  <script type="module" src="../../static/js/pages/settings-team.js" blocking="render"></script>
 </head>
-<body data-root="../.." data-layout="app" data-nav="settings" data-settings-tab="team" data-perm="team.manage">
+<body data-layout="app" data-root="../.." data-nav="settings" data-subnav="settings-team" data-page-perm="team.manage">
   <a class="pc-skip-link" href="#main-content">Skip to main content</a>
-
   <div class="pc-shell">
-    <div data-include="partials/app_sidebar.html"></div>
-
+    <div data-include="partials/sidebar.html"></div>
     <div class="pc-main">
-      <div data-include="partials/app_topbar.html"></div>
+      <div data-include="partials/topbar.html"></div>
       <div data-include="partials/alert_bar.html"></div>
-
+      <script src="../../static/js/core/include-cache.js"></script>
       <main id="main-content" class="pc-content" tabindex="-1">
-        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3">
-          <div>
-            <span class="pc-eyebrow d-block">ACCESS CONTROL &amp; INVITATIONS · RBAC</span>
-            <div class="d-flex flex-wrap align-items-center gap-2">
-              <h1 class="pc-page-title mb-0">Team Members</h1>
-              <span class="pc-badge pc-badge-neutral pc-tabular" id="team-count-badge">4 active · 2 pending</span>
-            </div>
-          </div>
-
-          <button type="button" id="btn-open-invite-modal" class="btn-pc">
-            <i class="bi bi-person-plus" aria-hidden="true"></i>
-            <span>Invite Member</span>
-          </button>
-        </div>
-
         <div data-include="partials/settings_nav.html"></div>
-
-        <!-- Inline Guardrail Error Alert (Last-owner / Manager role enforcement) -->
-        <div id="team-guard-alert" class="alert alert-danger d-flex align-items-center justify-content-between gap-2 mb-4" role="alert" hidden>
-          <div class="d-flex align-items-center gap-2">
-            <i class="bi bi-shield-lock-fill fs-5" aria-hidden="true"></i>
-            <span id="team-guard-message"></span>
-          </div>
-          <button type="button" class="btn-close" id="btn-dismiss-team-guard" aria-label="Dismiss warning"></button>
+        <div class="pc-page-head">
+          <div><h1 class="pc-section-title">Team</h1><p data-team-summary></p></div>
+          <div class="pc-page-actions"><button class="btn-pc" type="button" data-dialog-open="invite-dialog"><i class="bi bi-person-plus" aria-hidden="true"></i>Invite</button></div>
         </div>
-
-        <!-- Role Hierarchy Quick Info -->
-        <section class="pc-card mb-4" aria-labelledby="team-roles-summary">
-          <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
-            <h2 id="team-roles-summary" class="h6 mb-0">Role Matrix Overview</h2>
-            <span class="pc-small pc-text-secondary" id="team-actor-policy"></span>
-          </div>
-          <div class="row g-2 pc-small pc-text-secondary">
-            <div class="col-12 col-sm-6 col-xl-3"><strong class="text-dark">Owner:</strong> Full billing, org, audit &amp; deletion</div>
-            <div class="col-12 col-sm-6 col-xl-3"><strong class="text-dark">Manager:</strong> Sites, cameras, schedules &amp; team (non-owner)</div>
-            <div class="col-12 col-sm-6 col-xl-3"><strong class="text-dark">Operator:</strong> Live view, acknowledge, resolve &amp; clips</div>
-            <div class="col-12 col-sm-6 col-xl-3"><strong class="text-dark">Viewer:</strong> Read-only KPIs, incidents &amp; analytics</div>
-          </div>
-        </section>
-
-        <!-- Active & Deactivated Members Table -->
-        <section class="pc-card mb-4" aria-labelledby="team-members-heading">
-          <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
-            <div>
-              <h2 id="team-members-heading" class="h5 mb-0">Organisation Directory</h2>
-              <span class="pc-small pc-text-secondary">Change roles, inspect 2FA enrollment, or deactivate access immediately</span>
-            </div>
-          </div>
-
-          <div class="pc-table-wrap" tabindex="0" role="region" aria-labelledby="team-members-heading">
-            <table class="pc-table pc-table-stack">
-              <caption class="visually-hidden">Organisation team members and roles</caption>
-              <thead>
-                <tr>
-                  <th scope="col">Member</th>
-                  <th scope="col">Email</th>
-                  <th scope="col">Role</th>
-                  <th scope="col">2FA</th>
-                  <th scope="col">Alert Emails</th>
-                  <th scope="col">Status</th>
-                  <th scope="col" class="text-end">Action</th>
-                </tr>
-              </thead>
-              <tbody id="team-members-tbody"></tbody>
+        <section class="pc-card is-flush mb-4" aria-label="Members">
+          <div class="pc-table-wrap">
+            <table class="pc-table is-stack">
+              <thead><tr><th scope="col">Member</th><th scope="col">Role</th><th scope="col">Two-factor</th><th scope="col">Last seen</th><th scope="col"><span class="pc-sr-only">Actions</span></th></tr></thead>
+              <tbody data-members></tbody>
             </table>
           </div>
         </section>
-
-        <!-- Pending Invitations Table -->
-        <section class="pc-card" aria-labelledby="team-invites-heading">
-          <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
-            <div>
-              <h2 id="team-invites-heading" class="h5 mb-0">Pending Invitations</h2>
-              <span class="pc-small pc-text-secondary">Signed email links expire cleanly in 7 days</span>
-            </div>
-          </div>
-
-          <div class="pc-table-wrap" tabindex="0" role="region" aria-labelledby="team-invites-heading">
-            <table class="pc-table pc-table-stack">
-              <caption class="visually-hidden">Pending team invitations</caption>
-              <thead>
-                <tr>
-                  <th scope="col">Invitee Email</th>
-                  <th scope="col">Assigned Role</th>
-                  <th scope="col">Invited By</th>
-                  <th scope="col">Sent (PKT)</th>
-                  <th scope="col">Expires</th>
-                  <th scope="col" class="text-end">Actions</th>
-                </tr>
-              </thead>
-              <tbody id="team-invites-tbody"></tbody>
-            </table>
-          </div>
+        <section class="pc-card is-flush" aria-labelledby="inv-title">
+          <div class="pc-card-head"><h2 class="pc-underline" id="inv-title">Pending invitations</h2></div>
+          <ul class="pc-list pc-list-pad" data-invites></ul>
         </section>
+
+        <dialog class="pc-dialog" id="invite-dialog" aria-labelledby="invite-title">
+          <form data-invite-form novalidate>
+            <div class="pc-dialog-head"><h2 class="pc-section-title" id="invite-title">Invite a member</h2><button class="pc-close" type="button" aria-label="Close" data-dialog-close><i class="bi bi-x-lg" aria-hidden="true"></i></button></div>
+            <div class="pc-dialog-body">
+              <div class="pc-field"><label class="pc-label" for="inv-email">Email</label><input class="pc-input" id="inv-email" name="email" type="email" required autocomplete="off"></div>
+              <div class="pc-field mb-0"><label class="pc-label" for="inv-role">Role</label><select class="pc-select" id="inv-role" name="role" data-invite-roles></select><span class="pc-help">The link works for 7 days.</span></div>
+            </div>
+            <div class="pc-dialog-foot"><button class="btn-pc-tint" type="button" data-dialog-close>Cancel</button><button class="btn-pc" type="submit">Send invitation</button></div>
+          </form>
+        </dialog>
       </main>
     </div>
   </div>
-
-  <!-- Invite Member Native Modal Dialog -->
-  <dialog id="invite-member-dialog" class="pc-dialog" closedby="any" aria-labelledby="invite-dialog-title">
-    <div class="pc-dialog-header">
-      <h2 id="invite-dialog-title" class="pc-section-title mb-0">Invite Team Member</h2>
-      <form method="dialog">
-        <button type="submit" value="cancel" class="btn-pc-tint btn-sm" aria-label="Close modal">
-          <i class="bi bi-x-lg" aria-hidden="true"></i>
-        </button>
-      </form>
-    </div>
-    <form id="invite-member-form" novalidate>
-      <div class="pc-dialog-body">
-        <div class="mb-3">
-          <label for="invite-email" class="pc-label">Work email address <span class="text-danger">*</span></label>
-          <span id="invite-email-hint" class="pc-field-hint">A signed single-use invite email will be dispatched.</span>
-          <input
-            type="email"
-            id="invite-email"
-            name="email"
-            class="form-control pc-input"
-            placeholder="e.g. kamran@alnoor.example"
-            autocomplete="email"
-            aria-describedby="invite-email-hint invite-email-err"
-            required>
-          <div id="invite-email-err" class="pc-field-error" hidden></div>
-        </div>
-
-        <div class="mb-2">
-          <label for="invite-role" class="pc-label">Role <span class="text-danger">*</span></label>
-          <span id="invite-role-hint" class="pc-field-hint">Controls access across live streams, incident triage, and billing.</span>
-          <select id="invite-role" name="role" class="form-select pc-input" aria-describedby="invite-role-hint">
-            <option value="operator" selected>Operator — Live streams, incidents &amp; notes</option>
-            <option value="viewer">Viewer — Read-only KPIs &amp; analytics</option>
-            <option value="manager">Manager — Sites, cameras &amp; non-owner team</option>
-            <option value="owner" id="invite-role-owner-opt">Owner — Full billing, audit &amp; deletion</option>
-          </select>
-        </div>
-
-        <p id="invite-manager-note" class="pc-small pc-text-secondary mb-0 mt-2" hidden>
-          <i class="bi bi-info-circle me-1" aria-hidden="true"></i>
-          Managers cannot invite Owners. Ask an existing Owner to grant Ownership.
-        </p>
-      </div>
-      <div class="pc-dialog-footer">
-        <button type="button" id="btn-cancel-invite" class="btn-pc-tint" autofocus>Cancel</button>
-        <button type="submit" class="btn-pc">
-          <i class="bi bi-send" aria-hidden="true"></i>
-          <span>Send Invitation</span>
-        </button>
-      </div>
-    </form>
-  </dialog>
-
-  <div data-include="partials/app_bottom_nav.html"></div>
-
-  <script src="../../static/vendor/bootstrap/bootstrap.bundle.min.js"></script>
-  <script type="module" src="../../static/js/pages/settings/team.js"></script>
+  <div data-include="partials/bottom_nav.html"></div>
 </body>
 </html>

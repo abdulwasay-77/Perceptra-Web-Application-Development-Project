@@ -2,11 +2,119 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Perceptra</title>
-  <meta http-equiv="refresh" content="0; url=templates/public/landing.html">
-  <link rel="icon" href="static/img/favicon.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page index · Perceptra</title>
+  <link rel="icon" href="./static/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./static/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="./static/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="./static/css/tokens.css">
+  <link rel="stylesheet" href="./static/css/base.css">
+  <link rel="stylesheet" href="./static/css/components.css">
+  <link rel="stylesheet" href="./static/css/layout.css">
+  <link rel="stylesheet" href="./static/css/pages.css">
+  <link rel="stylesheet" href="./static/css/motion.css">
+  <script type="module" src="./static/js/pages/hub.js" blocking="render"></script>
 </head>
-<body>
-  <a href="templates/public/landing.html">Continue to Perceptra</a>
+<body data-layout="public" data-root=".">
+  <a class="pc-skip-link" href="#main-content">Skip to main content</a>
+  <div data-include="partials/public_nav.html"></div>
+  <script src="./static/js/core/include-cache.js"></script>
+  <main id="main-content" tabindex="-1">
+    <section class="pc-public-section is-tight">
+      <div class="pc-wrap">
+        <div class="pc-page-head">
+          <div><h1>Perceptra · page index</h1><p>Phase 1 frontend. Open the Demo menu on any page to switch roles, send alerts or reset.</p></div>
+          <div class="pc-page-actions"><a class="btn-pc" href="templates/monitoring/dashboard.html">Open the app</a></div>
+        </div>
+        <div class="pc-hub-grid">
+        <section class="pc-card" aria-labelledby="hub-globe2">
+          <h2 class="pc-section-title" id="hub-globe2"><i class="bi bi-globe2" aria-hidden="true"></i> Public</h2>
+          <ul>
+              <li><a href="templates/public/landing.html">Landing</a></li>
+              <li><a href="templates/public/pricing.html">Pricing</a></li>
+              <li><a href="templates/styleguide.html">Style guide</a></li>
+          </ul>
+        </section>
+        <section class="pc-card" aria-labelledby="hub-person-circle">
+          <h2 class="pc-section-title" id="hub-person-circle"><i class="bi bi-person-circle" aria-hidden="true"></i> Accounts</h2>
+          <ul>
+              <li><a href="templates/accounts/signup.html">Sign up</a></li>
+              <li><a href="templates/accounts/login.html">Log in</a></li>
+              <li><a href="templates/accounts/login.html?2fa=1">Log in · two-factor</a></li>
+              <li><a href="templates/accounts/verify_email.html">Email verified</a></li>
+              <li><a href="templates/accounts/password_reset_request.html">Reset password</a></li>
+              <li><a href="templates/accounts/password_reset_sent.html">Reset · email sent</a></li>
+              <li><a href="templates/accounts/password_reset_confirm.html">Reset · new password</a></li>
+              <li><a href="templates/accounts/password_reset_done.html">Reset · done</a></li>
+              <li><a href="templates/accounts/accept_invite.html">Accept invitation</a></li>
+              <li><a href="templates/accounts/lockout.html">Lockout</a></li>
+          </ul>
+        </section>
+        <section class="pc-card" aria-labelledby="hub-grid-1x2">
+          <h2 class="pc-section-title" id="hub-grid-1x2"><i class="bi bi-grid-1x2" aria-hidden="true"></i> Member app</h2>
+          <ul>
+              <li><a href="templates/monitoring/dashboard.html">Dashboard</a></li>
+              <li><a href="templates/monitoring/camera_wall.html">Camera wall</a></li>
+              <li><a href="templates/monitoring/live_view.html?id=cam-2">Live view</a></li>
+              <li><a href="templates/monitoring/live_grid.html">Live grid</a></li>
+              <li><a href="templates/incidents/incident_list.html">Incidents</a></li>
+              <li><a href="templates/incidents/incident_detail.html?id=INC-0042">Incident detail</a></li>
+              <li><a href="templates/incidents/report.html?id=INC-0042">Incident report (print)</a></li>
+              <li><a href="templates/sites/site_list.html">Sites</a></li>
+              <li><a href="templates/sites/site_new.html">New site</a></li>
+              <li><a href="templates/sites/site_detail.html?id=site-saddar">Site detail</a></li>
+              <li><a href="templates/sites/discovery.html?site=site-saddar">Find cameras</a></li>
+              <li><a href="templates/sites/camera_new.html?site=site-saddar">Add camera</a></li>
+              <li><a href="templates/sites/camera_detail.html?id=cam-2">Camera detail</a></li>
+              <li><a href="templates/webcam/broadcast.html?id=cam-5">Webcam mode</a></li>
+              <li><a href="templates/analytics/analytics.html">Analytics</a></li>
+          </ul>
+        </section>
+        <section class="pc-card" aria-labelledby="hub-gear">
+          <h2 class="pc-section-title" id="hub-gear"><i class="bi bi-gear" aria-hidden="true"></i> Settings</h2>
+          <ul>
+              <li><a href="templates/settings/profile.html">Profile</a></li>
+              <li><a href="templates/settings/notifications.html">Alert settings</a></li>
+              <li><a href="templates/settings/organisation.html">Organisation</a></li>
+              <li><a href="templates/settings/team.html">Team</a></li>
+              <li><a href="templates/settings/billing.html">Billing</a></li>
+              <li><a href="templates/settings/audit.html">Audit log</a></li>
+          </ul>
+        </section>
+        <section class="pc-card" aria-labelledby="hub-link-45deg">
+          <h2 class="pc-section-title" id="hub-link-45deg"><i class="bi bi-link-45deg" aria-hidden="true"></i> Public links</h2>
+          <ul>
+              <li><a href="templates/public/share_portal.html">Evidence share portal</a></li>
+              <li><a href="templates/public/verify.html">Verify evidence</a></li>
+              <li><a href="templates/public/email_ack.html">Email acknowledge</a></li>
+          </ul>
+        </section>
+        <section class="pc-card" aria-labelledby="hub-speedometer2">
+          <h2 class="pc-section-title" id="hub-speedometer2"><i class="bi bi-speedometer2" aria-hidden="true"></i> Platform (staff)</h2>
+          <ul>
+              <li><a href="templates/ops/platform.html">Platform</a></li>
+              <li><a href="templates/ops/ai_usage.html">AI usage</a></li>
+              <li><a href="templates/ops/model_lab.html">Model Lab</a></li>
+              <li><a href="templates/ops/labelling.html">Labelling</a></li>
+              <li><a href="templates/ops/django_admin.html">Django admin</a></li>
+          </ul>
+        </section>
+        <section class="pc-card" aria-labelledby="hub-files">
+          <h2 class="pc-section-title" id="hub-files"><i class="bi bi-files" aria-hidden="true"></i> Other</h2>
+          <ul>
+              <li><a href="templates/errors/404.html">404</a></li>
+              <li><a href="templates/errors/500.html">500</a></li>
+              <li><a href="templates/emails/alert.html">Alert email</a></li>
+              <li><a href="templates/emails/clip_ready.html">Clip ready email</a></li>
+              <li><a href="templates/emails/invite.html">Invite email</a></li>
+              <li><a href="templates/emails/verify_email.html">Verify email</a></li>
+              <li><a href="templates/emails/daily_digest.html">Daily digest email</a></li>
+          </ul>
+        </section>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div data-include="partials/public_footer.html"></div>
 </body>
 </html>

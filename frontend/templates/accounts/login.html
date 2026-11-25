@@ -3,93 +3,52 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Log In — Perceptra</title>
-  <link rel="icon" type="image/svg+xml" href="../../static/img/favicon.svg">
+  <title>Log in · Perceptra</title>
+  <link rel="icon" href="../../static/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../static/vendor/bootstrap/bootstrap.min.css">
   <link rel="stylesheet" href="../../static/vendor/bootstrap-icons/bootstrap-icons.min.css">
-  <link rel="stylesheet" href="../../static/css/perceptra.css">
+  <link rel="stylesheet" href="../../static/css/tokens.css">
+  <link rel="stylesheet" href="../../static/css/base.css">
+  <link rel="stylesheet" href="../../static/css/components.css">
+  <link rel="stylesheet" href="../../static/css/layout.css">
+  <link rel="stylesheet" href="../../static/css/pages.css">
+  <link rel="stylesheet" href="../../static/css/motion.css">
+  <script type="module" src="../../static/js/pages/accounts.js" blocking="render"></script>
 </head>
-<body data-root="../.." data-layout="public" data-account-page="login">
-  <div data-include="partials/public_nav.html"></div>
-
-  <main id="main-content" class="pc-auth-shell">
-    <section class="pc-auth-card" aria-labelledby="lg-heading">
-      <!-- Step 1: Credentials -->
-      <div id="lg-credentials-panel">
-        <div class="mb-3">
-          <p class="text-uppercase fw-semibold small text-primary mb-1">Security Portal</p>
-          <h1 id="lg-heading" class="h3 fw-bold mb-1">Log in to Perceptra</h1>
-          <p class="small text-secondary mb-0">Sign in with your workspace email and password.</p>
-        </div>
-
-        <div id="lg-form-alert" class="alert alert-danger py-2 px-3 small d-flex align-items-start gap-2" role="alert" hidden>
-          <i class="bi bi-exclamation-octagon-fill mt-1 flex-shrink-0" aria-hidden="true"></i>
-          <span data-alert-text></span>
-        </div>
-
-        <form id="lg-form" novalidate class="d-grid gap-3">
-          <div class="pc-field-group">
-            <label for="lg-email" class="form-label fw-semibold">Email address</label>
-            <input id="lg-email" name="email" type="email" class="form-control pc-input" autocomplete="username" spellcheck="false" enterkeyhint="next" required placeholder="you@organisation.example">
-          </div>
-
-          <div class="pc-field-group">
-            <div class="d-flex justify-content-between align-items-baseline mb-1">
-              <label for="lg-password" class="form-label fw-semibold mb-0">Password</label>
-              <a data-url="accounts:password_reset" href="#" class="small text-decoration-none">Forgot password?</a>
+<body data-layout="auth" data-root="../..">
+  <a class="pc-skip-link" href="#main-content">Skip to main content</a>
+  <div class="pc-auth">
+    <div data-include="partials/auth_header.html"></div>
+    <script src="../../static/js/core/include-cache.js"></script>
+    <main id="main-content" class="pc-auth-card" tabindex="-1">
+      <div class="pc-card" data-auth-card>
+        <div data-step="credentials">
+          <h1>Log in</h1>
+          <p class="pc-lead">Welcome back.</p>
+          <div class="pc-notice mb-3" data-tone="danger" role="alert" data-login-error hidden><i class="bi bi-exclamation-octagon" aria-hidden="true"></i><span data-login-error-text>Email or password is wrong.</span></div>
+          <form data-login-form novalidate>
+            <div class="pc-field"><label class="pc-label" for="l-email">Email</label><input class="pc-input" id="l-email" name="email" type="email" required autocomplete="email" value="hina@alnoor.example"></div>
+            <div class="pc-field">
+              <div class="d-flex justify-content-between"><label class="pc-label" for="l-pass">Password</label><a class="pc-small" href="password_reset_request.html">Forgot?</a></div>
+              <input class="pc-input" id="l-pass" name="password" type="password" required autocomplete="current-password" aria-describedby="l-hint">
+              <span class="pc-help" id="l-hint">Demo: any password with 6+ characters.</span>
             </div>
-            <div class="pc-password-wrap">
-              <input id="lg-password" name="password" type="password" class="form-control pc-input" autocomplete="current-password" enterkeyhint="done" required>
-              <button type="button" class="pc-password-toggle" data-password-toggle="lg-password" aria-label="Show password" aria-pressed="false">
-                <i class="bi bi-eye" aria-hidden="true"></i>
-              </button>
-            </div>
-          </div>
-
-          <div class="form-check">
-            <input class="form-check-input" type="checkbox" value="1" id="lg-remember" checked>
-            <label class="form-check-label small" for="lg-remember">Keep me signed in on this device</label>
-          </div>
-
-          <button type="submit" class="btn btn-primary btn-lg w-100">Log in</button>
-        </form>
-      </div>
-
-      <!-- Step 2: 2FA TOTP (?view=2fa) -->
-      <div id="lg-2fa-panel" hidden>
-        <div class="mb-3">
-          <span class="badge text-bg-primary mb-2"><i class="bi bi-shield-lock me-1" aria-hidden="true"></i> Two-Factor Authentication</span>
-          <h2 class="h3 fw-bold mb-1">Enter your 6-digit code</h2>
-          <p class="small text-secondary mb-0">Enter the 6-digit code from your authenticator app.</p>
+            <label class="pc-check mb-3"><input type="checkbox" name="remember">Keep me signed in on this device</label>
+            <button class="btn-pc pc-btn-block" type="submit">Log in</button>
+          </form>
         </div>
-
-        <div id="lg-2fa-alert" class="alert alert-danger py-2 px-3 small d-flex align-items-start gap-2" role="alert" hidden>
-          <i class="bi bi-exclamation-octagon-fill mt-1 flex-shrink-0" aria-hidden="true"></i>
-          <span data-alert-text></span>
+        <div data-step="2fa" hidden>
+          <h1>Two-factor code</h1>
+          <p class="pc-lead">Enter the 6-digit code from your authenticator app.</p>
+          <form data-otp-form novalidate>
+            <div class="pc-field"><label class="pc-label" for="l-otp">Code</label><input class="pc-input is-code" id="l-otp" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required pattern="[0-9]{6}" data-pattern-message="Enter the 6 digits." aria-describedby="l-otp-hint"><span class="pc-help" id="l-otp-hint">Demo code: 246810</span></div>
+            <button class="btn-pc pc-btn-block" type="submit">Verify</button>
+            <button class="pc-link mt-3" type="button" data-back><i class="bi bi-arrow-left" aria-hidden="true"></i>Back</button>
+          </form>
         </div>
-
-        <form id="lg-2fa-form" novalidate class="d-grid gap-3">
-          <div class="pc-field-group">
-            <label for="lg-otp-code" class="form-label fw-semibold">6-digit authenticator code</label>
-            <div id="lg-otp-hint" class="form-text mb-1 mt-0">Digits only; autofill and paste supported.</div>
-            <input id="lg-otp-code" name="otp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" enterkeyhint="done" required aria-describedby="lg-otp-hint" class="form-control pc-otp-input" placeholder="••••••">
-          </div>
-
-          <button type="submit" class="btn btn-primary btn-lg w-100">Verify &amp; open dashboard</button>
-          <button type="button" id="lg-back-creds-btn" class="btn btn-outline-secondary w-100">Use a different account</button>
-        </form>
       </div>
-
-      <hr class="my-4">
-      <p class="small text-center text-secondary mb-0">
-        New branch owner? <a data-url="accounts:signup" href="#" class="fw-semibold text-decoration-none">Start 14-day free trial</a>
-      </p>
-    </section>
-  </main>
-
-  <div data-include="partials/public_footer.html"></div>
-
-  <script src="../../static/vendor/bootstrap/bootstrap.bundle.min.js"></script>
-  <script type="module" src="../../static/js/pages/accounts/login.js"></script>
+      <p class="pc-auth-foot">New here? <a href="signup.html">Start a free trial</a></p>
+    </main>
+  </div>
 </body>
 </html>

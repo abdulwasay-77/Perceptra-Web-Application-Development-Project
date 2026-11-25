@@ -1,119 +1,77 @@
 /**
- * Perceptra — Toast Notification System (Section 5.10)
- * Renders accessible Night Scan toasts in #pc-toast-container.
- * Levels:
- * - Interface feedback: 'success', 'info', 'warning', 'error'
- * - Alerts only: 'critical', 'high', 'medium', 'low'
+ * Toasts. One polite live region; critical toasts never steal focus.
+ * Timers pause on hover and keyboard focus (WCAG 2.2.1).
  */
+import { h, icon } from './dom.js';
 
-const LEVEL_META = {
-  critical: { glyph: '⬣', label: 'CRITICAL', badgeCls: 'pc-threat-critical', toastCls: 'is-critical' },
-  high: { glyph: '▲', label: 'HIGH', badgeCls: 'pc-threat-high', toastCls: 'is-high' },
-  medium: { glyph: '◆', label: 'MEDIUM', badgeCls: 'pc-threat-medium', toastCls: '' },
-  low: { glyph: '●', label: 'LOW', badgeCls: 'pc-threat-low', toastCls: '' },
-  success: { glyph: '✓', label: 'SUCCESS', badgeCls: 'pc-pill--success', toastCls: 'is-success' },
-  info: { glyph: '●', label: 'INFO', badgeCls: 'pc-pill--info', toastCls: '' },
-  warning: { glyph: '▲', label: 'WARNING', badgeCls: 'pc-pill--warning', toastCls: '' },
-  error: { glyph: '✕', label: 'ERROR', badgeCls: 'pc-pill--danger', toastCls: 'is-critical' }
-};
+const ICONS = { critical: 'exclamation-octagon-fill', high: 'exclamation-triangle-fill', medium: 'exclamation-diamond-fill', low: 'info-circle-fill', success: 'check-circle-fill', info: 'info-circle-fill' };
+const MAX = 4;
 
-function ensureToastContainer() {
-  let stack = document.getElementById('pc-toast-container');
-  if (!stack) {
-    stack = document.createElement('div');
-    stack.id = 'pc-toast-container';
-    stack.className = 'pc-toast-stack';
-    stack.setAttribute('aria-live', 'polite');
-    document.body.appendChild(stack);
+function region() {
+  let el = document.querySelector('.pc-toasts');
+  if (!el) {
+    el = h('div', { class: 'pc-toasts', role: 'region', 'aria-label': 'Notifications', 'aria-live': 'polite' });
+    document.body.append(el);
   }
-  return stack;
+  return el;
 }
 
 /**
- * Spawn a toast notification in the bottom-right stack.
- * @param {{
- *   level?: 'success'|'info'|'warning'|'error'|'critical'|'high'|'medium'|'low',
- *   title: string,
- *   body?: string,
- *   action?: { label: string, href?: string, route?: string, params?: object },
- *   linkHref?: string,
- *   linkText?: string,
- *   duration?: number,
- *   durationMs?: number
- * }} opts
+ * @param {{level?: string, title: string, body?: string, href?: string, linkText?: string, duration?: number}} opts
  */
-export function showToast(opts = {}) {
-  const stack = ensureToastContainer();
-  const levelKey = String(opts.level || 'info').toLowerCase();
-  const meta = LEVEL_META[levelKey] || LEVEL_META.info;
+export function toast({ level = 'info', title, body = '', href, linkText = 'Open', duration } = {}) {
+  const ms = duration ?? (level === 'critical' ? 9000 : 5000);
+  const close = h('button', { class: 'pc-close', type: 'button', 'aria-label': 'Dismiss' }, icon('x-lg'));
+  const timerBar = h('span', { class: 'pc-toast-timer', 'aria-hidden': 'true' });
+  const el = h('div', { class: 'pc-toast', dataset: { level } },
+    h('span', { class: 'pc-toast-icon' }, icon(ICONS[level] || ICONS.info)),
+    h('div', { class: 'pc-toast-body' },
+      h('strong', { text: title }),
+      body ? h('span', { text: body }) : null,
+      href ? h('a', { href, text: ` ${linkText} →` }) : null),
+    close, timerBar);
 
-  const toast = document.createElement('div');
-  toast.className = `pc-toast ${meta.toastCls}`.trim();
-  const isUrgent = levelKey === 'critical' || levelKey === 'error';
-  toast.setAttribute('role', isUrgent ? 'alert' : 'status');
-  toast.setAttribute('aria-live', isUrgent ? 'assertive' : 'polite');
+  const host = region();
+  host.append(el);
+  while (host.children.length > MAX) host.firstElementChild.remove();
 
-  const content = document.createElement('div');
-  content.className = 'flex-grow-1';
+  let remaining = ms;
+  let started = Date.now();
+  let timer = null;
+  const dismiss = () => { clearTimeout(timer); dismissToast(el); };
+  const start = () => { started = Date.now(); timer = setTimeout(dismiss, remaining); el.dataset.paused = 'false'; };
+  const pause = () => { clearTimeout(timer); remaining -= Date.now() - started; el.dataset.paused = 'true'; };
 
-  const headerRow = document.createElement('div');
-  headerRow.className = 'd-flex align-items-center gap-2 mb-1';
+  close.addEventListener('click', dismiss);
+  el.addEventListener('mouseenter', pause);
+  el.addEventListener('mouseleave', start);
+  el.addEventListener('focusin', pause);
+  el.addEventListener('focusout', (e) => { if (!el.contains(e.relatedTarget)) start(); });
+  el.dataset.duration = String(ms);
+  start();
+  document.dispatchEvent(new CustomEvent('perceptra:toast', { detail: { el, duration: ms } }));
+  return { el, dismiss };
+}
 
-  const badge = document.createElement('span');
-  badge.className = `pc-badge ${meta.badgeCls}`;
-  badge.textContent = `${meta.glyph} ${meta.label}`;
+/** Remove a toast (hook point for exit motion). */
+export function dismissToast(el) {
+  const handler = dismissToast.exit;
+  if (typeof handler === 'function') handler(el);
+  else el.remove();
+}
+dismissToast.exit = null;
 
-  const titleEl = document.createElement('strong');
-  titleEl.className = 'pc-small text-dark';
-  titleEl.textContent = opts.title || 'Perceptra Notification';
+/** Show a toast on the next page (after a redirect). */
+export function flash(opts) {
+  try { sessionStorage.setItem('perceptra.flash', JSON.stringify(opts)); } catch { /* ignore */ }
+}
 
-  headerRow.append(badge, titleEl);
-  content.appendChild(headerRow);
-
-  if (opts.body) {
-    const bodyEl = document.createElement('div');
-    bodyEl.className = 'pc-small pc-text-secondary pc-tabular';
-    bodyEl.textContent = opts.body;
-    content.appendChild(bodyEl);
-  }
-
-  const actionHref = opts.action?.href || opts.linkHref;
-  const actionLabel = opts.action?.label || opts.linkText;
-  if (actionHref) {
-    const linkEl = document.createElement('a');
-    linkEl.href = actionHref;
-    linkEl.className = 'pc-small fw-semibold d-inline-block mt-1';
-    linkEl.textContent = actionLabel || 'Open incident →';
-    content.appendChild(linkEl);
-  } else if (opts.action?.route) {
-    const linkEl = document.createElement('a');
-    linkEl.href = '#';
-    linkEl.dataset.url = opts.action.route;
-    if (opts.action.params) {
-      Object.entries(opts.action.params).forEach(([k, v]) => {
-        linkEl.setAttribute(`data-url-${k}`, String(v));
-      });
-    }
-    linkEl.className = 'pc-small fw-semibold d-inline-block mt-1';
-    linkEl.textContent = actionLabel || 'Open →';
-    content.appendChild(linkEl);
-  }
-
-  const closeBtn = document.createElement('button');
-  closeBtn.type = 'button';
-  closeBtn.className = 'btn-close';
-  closeBtn.setAttribute('aria-label', 'Dismiss notification');
-  closeBtn.addEventListener('click', () => toast.remove());
-
-  toast.append(content, closeBtn);
-  stack.appendChild(toast);
-
-  const timeout = opts.duration ?? opts.durationMs ?? (levelKey === 'critical' ? 9000 : 5000);
-  if (timeout > 0) {
-    window.setTimeout(() => {
-      if (toast.isConnected) toast.remove();
-    }, timeout);
-  }
-
-  return toast;
+/** Show a pending flash toast, if any. */
+export function showFlash() {
+  try {
+    const raw = sessionStorage.getItem('perceptra.flash');
+    if (!raw) return;
+    sessionStorage.removeItem('perceptra.flash');
+    toast(JSON.parse(raw));
+  } catch { /* ignore */ }
 }

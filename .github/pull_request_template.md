@@ -1,30 +1,18 @@
 ## Summary
 
-- **Task ID:** `F-XX`
-- **Milestone:** `MX`
-- **Spec References:** Chapter 12 (Section 12.x), Chapter 3 (`FR-XX-XX`)
-
-### What Changed
-- 
-
----
+What changed and why (one or two lines). Spec references: Section 12.x, FR-XX-XX.
 
 ## Screenshots
 
 | Desktop (1280 px) | Phone (360 px) |
 |---|---|
-| <!-- Attach desktop screenshot --> | <!-- Attach phone screenshot --> |
+| | |
 
----
+## Checks
 
-## Quality Gates Checklist (Section 12)
-
-- [ ] **Matches the design system:** Night Scan tokens only, correct button kinds (`.btn-pc`, `.btn-pc-tint`, `.btn-pc-confirm`, `.btn-pc-danger`, `.btn-pc-on`), threat badges never use gradients, at most one primary button per card/bar.
-- [ ] **Matches the spec:** Exact UX copy (Section 7.3), states, role permissions (Section 7.1), and incident state transitions (Section 7.2).
-- [ ] **Responsive:** Verified at `360 px`, `768 px`, and `1280 px` with no horizontal page scroll and touch targets `>= 44 px`.
-- [ ] **Accessible:** Semantic landmarks and ordered headings, visible `<label>` on every input, `3px solid #A5B4FC` focus ring, `aria-live` regions for alerts, WCAG AA contrast (`>= 4.5:1`), never colour alone, reduced motion respected.
-- [ ] **Clean execution:** Zero console errors, no dead links, valid HTML5, no inline `style=` or `onclick=`.
-- [ ] **Sub-path & local server ready:** Tested with `python -m http.server 8000` using relative links only (`data-root`).
-- [ ] **Phase 2 ready:** Repeating lists use `<template>`, dynamic values use `data-field`, `docs/ROUTES.md` and `docs/PHASE2_CONVERSION.md` updated.
-
-Closes #
+- [ ] `python tools/check_inline_styles.py`, `check_colours.py`, `check_css_classes.py` pass
+- [ ] `node tools/journeys.mjs` passes at 1280 and 360 px (and with `--reduced` for motion work)
+- [ ] Night Scan tokens only; threat colours never decorative; one primary button per card
+- [ ] Every state shows text, icon and colour; keyboard and screen reader checked
+- [ ] Copy is short; no paragraph where a label will do
+- [ ] `docs/ROUTES.md` / `docs/PHASE2_CONVERSION.md` updated if pages or routes changed

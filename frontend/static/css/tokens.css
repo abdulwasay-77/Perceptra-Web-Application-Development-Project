@@ -1,0 +1,182 @@
+/* ==========================================================================
+   Perceptra — Night Scan design tokens (Spec 12.2, Table 125)
+   The ONLY file allowed to contain literal colour values.
+   ========================================================================== */
+
+:root {
+  /* Brand */
+  --pc-scan-cyan: #0E7490;
+  --pc-night-indigo: #4F46E5;
+  --pc-gradient-mid: #3B4FD8;
+  --pc-indigo-ink: #3730A3;
+  --pc-indigo-tint: #EEF0FF;
+  --pc-indigo-tint-2: #E0E4FF;
+  --pc-indigo-border: #C7CDFE;
+  --pc-focus-ring: #A5B4FC;
+  --pc-cyan-tint: #E6F6F9;
+  --pc-cyan-tint-2: #D3EEF3;
+  --pc-cyan-ink: #0E5566;
+  --pc-sidebar-accent: #67E8F9;
+  --pc-on-gradient: #E0F2FE;
+
+  /* Night surfaces */
+  --pc-night: #0B1020;
+  --pc-night-raised: #111830;
+  --pc-night-line: #1E2740;
+  --pc-night-hover: #172040;
+  --pc-night-text: #A9B4C8;
+  --pc-night-muted: #94A3B8;
+  --pc-night-strong: #F1F5F9;
+
+  /* Light surfaces */
+  --pc-page: #F4F6FB;
+  --pc-surface: #FFFFFF;
+  --pc-line: #E2E6F0;
+  --pc-divider: #EEF0F5;
+  --pc-row-hover: #F7F8FE;
+
+  /* Text */
+  --pc-ink: #0F172A;
+  --pc-ink-secondary: #475467;
+  --pc-ink-muted: #64748B;
+  --pc-white: #FFFFFF;
+
+  /* Threat levels (text on tint) */
+  --pc-critical: #B42318;
+  --pc-critical-tint: #FEE4E2;
+  --pc-critical-hover: #912018;
+  --pc-critical-press: #7A1A12;
+  --pc-high: #C4320A;
+  --pc-high-tint: #FFEAD5;
+  --pc-medium: #B54708;
+  --pc-medium-tint: #FEF0C7;
+  --pc-low: #475467;
+  --pc-low-tint: #F2F4F7;
+
+  /* Success */
+  --pc-success: #027A48;
+  --pc-success-tint: #D1FADF;
+  --pc-success-ink: #05603A;
+  --pc-success-press: #054F31;
+  --pc-success-bright: #32D583;
+
+  /* Translucent helpers (derived from the tokens above) */
+  --pc-night-scrim: rgba(11, 16, 32, 0.4);
+  --pc-night-scrim-strong: rgba(11, 16, 32, 0.78);
+  --pc-white-12: rgba(255, 255, 255, 0.12);
+  --pc-white-20: rgba(255, 255, 255, 0.2);
+  --pc-white-60: rgba(255, 255, 255, 0.6);
+  --pc-indigo-glow: rgba(79, 70, 229, 0.85);
+  --pc-success-glow: rgba(2, 122, 72, 0.7);
+  --pc-critical-glow: rgba(180, 35, 24, 0.7);
+  --pc-shadow-1: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --pc-shadow-2: 0 10px 28px -14px rgba(15, 23, 42, 0.28);
+  --pc-shadow-pop: 0 18px 40px -16px rgba(15, 23, 42, 0.35);
+  --pc-shadow-up: 0 -10px 28px -14px rgba(15, 23, 42, 0.28);
+
+  /* Gradients (Table 129) */
+  --pc-grad-scan: linear-gradient(120deg, #0E7490, #4F46E5);
+  --pc-grad-hero: linear-gradient(120deg, #0E7490 0%, #3B4FD8 60%, #4F46E5 100%);
+  --pc-grad-button: linear-gradient(120deg, #0E7490 0%, #4F46E5 50%, #0E7490 100%);
+
+  /* Camera scene palette (canvas, read by components/scene.js) */
+  --pc-scene-top: #1B2542;
+  --pc-scene-bottom: #0D1428;
+  --pc-scene-wire: rgba(148, 163, 184, 0.22);
+  --pc-scene-glass: rgba(125, 211, 252, 0.28);
+  --pc-scene-skeleton: #C7D2FE;
+  --pc-scene-joint: #E0E7FF;
+  --pc-scene-person: #818CF8;
+  --pc-scene-weapon: #F04438;
+  --pc-zone-counter: #F79009;
+  --pc-zone-restricted: #F04438;
+  --pc-zone-entrance: #38BDF8;
+  --pc-zone-ignore: #94A3B8;
+  --pc-zone-loiter: #FDB022;
+
+  /* Chart palette (categorical, brand-safe; threat colours used only for threat data) */
+  --pc-chart-1: #4F46E5;
+  --pc-chart-2: #0E7490;
+  --pc-chart-3: #7C83F5;
+  --pc-chart-4: #38A3BD;
+  --pc-chart-5: #A5B4FC;
+  --pc-chart-grid: #EEF0F5;
+
+  /* Typography */
+  --pc-font-ui: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --pc-font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --pc-font-mono: ui-monospace, "SFMono-Regular", "Cascadia Mono", Consolas, monospace;
+  --pc-fs-title: 30px;
+  --pc-fs-section: 18px;
+  --pc-fs-number: 34px;
+  --pc-fs-body: 15px;
+  --pc-fs-table: 14px;
+  --pc-fs-small: 13px;
+  --pc-fs-badge: 12px;
+
+  /* Spacing (4, 8, 12, 16, 20, 24, 28) */
+  --pc-s1: 4px;
+  --pc-s2: 8px;
+  --pc-s3: 12px;
+  --pc-s4: 16px;
+  --pc-s5: 20px;
+  --pc-s6: 24px;
+  --pc-s7: 28px;
+
+  /* Corners */
+  --pc-r-btn: 10px;
+  --pc-r-input: 12px;
+  --pc-r-card: 16px;
+  --pc-r-banner: 20px;
+  --pc-r-pill: 999px;
+
+  /* Sizes */
+  --pc-touch: 44px;
+  --pc-sidebar-w: 248px;
+  --pc-topbar-h: 68px;
+  --pc-phonebar-h: 56px;
+  --pc-bottomnav-h: 64px;
+  --pc-content-max: 1240px;
+
+  /* Legacy transition values for buttons (Spec 12.2: background 0.45 s, movement 0.15 s, shadow 0.2 s) */
+  --pc-btn-bg-dur: 0.45s;
+  --pc-btn-move-dur: 0.15s;
+  --pc-btn-shadow-dur: 0.2s;
+  --pc-ui-dur: 0.15s;
+
+  /* Motion (docs/ANIMATION_GUIDE.md 2.1) */
+  --pc-dur-instant: 80ms;    /* colour changes, pressed states            */
+  --pc-dur-fast: 140ms;      /* hover, small fades, exits                 */
+  --pc-dur-base: 200ms;      /* most enters: dropdowns, toasts, chips     */
+  --pc-dur-moderate: 260ms;  /* dialogs, sheets, page content, list grow  */
+  --pc-dur-slow: 400ms;      /* count-ups, colour morph of the alert bar  */
+  --pc-dur-ambient: 2400ms;  /* live dot, slow loops (decorative)         */
+  --pc-dur-highlight: 1600ms; /* new row / feed item tint fade            */
+  --pc-dur-highlight-low: 1200ms; /* low-level tint fade                    */
+  --pc-dur-pop: 240ms;       /* count / status badge pop                  */
+  --pc-ease-standard: cubic-bezier(0.2, 0, 0, 1);       /* move within the screen          */
+  --pc-ease-enter: cubic-bezier(0, 0, 0.2, 1);          /* appear: fast start, soft landing */
+  --pc-ease-exit: cubic-bezier(0.4, 0, 1, 1);           /* leave: soft start, fast end     */
+  --pc-ease-emphasis: cubic-bezier(0.2, 0.9, 0.3, 1.2); /* tiny overshoot: badges only     */
+  --pc-ease-linear: linear;                             /* progress, countdown, playhead   */
+  --pc-shift-xs: 2px;
+  --pc-shift-sm: 4px;
+  --pc-shift-md: 8px;
+  --pc-shift-lg: 16px;
+  --pc-stagger: 40ms;        /* between siblings; at most 6 staggered items */
+
+  /* Bootstrap 5.3 mapping (Spec 12.2) */
+  --bs-primary: #4F46E5;
+  --bs-primary-rgb: 79, 70, 229;
+  --bs-link-color: #4F46E5;
+  --bs-link-color-rgb: 79, 70, 229;
+  --bs-link-hover-color: #3730A3;
+  --bs-link-hover-color-rgb: 55, 48, 163;
+  --bs-body-bg: #F4F6FB;
+  --bs-body-color: #0F172A;
+  --bs-border-color: #E2E6F0;
+  --bs-danger: #B42318;
+  --bs-success: #027A48;
+  --bs-body-font-family: "Inter", system-ui, sans-serif;
+  --bs-body-font-size: 15px;
+}

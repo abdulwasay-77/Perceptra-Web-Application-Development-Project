@@ -3,208 +3,60 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Organisation Settings — Perceptra</title>
+  <title>Organisation · Perceptra</title>
   <link rel="icon" href="../../static/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../static/vendor/bootstrap/bootstrap.min.css">
   <link rel="stylesheet" href="../../static/vendor/bootstrap-icons/bootstrap-icons.min.css">
-  <link rel="stylesheet" href="../../static/css/perceptra.css">
+  <link rel="stylesheet" href="../../static/css/tokens.css">
+  <link rel="stylesheet" href="../../static/css/base.css">
+  <link rel="stylesheet" href="../../static/css/components.css">
+  <link rel="stylesheet" href="../../static/css/layout.css">
+  <link rel="stylesheet" href="../../static/css/pages.css">
+  <link rel="stylesheet" href="../../static/css/motion.css">
+  <script type="module" src="../../static/js/pages/settings-organisation.js" blocking="render"></script>
 </head>
-<body data-root="../.." data-layout="app" data-nav="settings" data-settings-tab="organisation" data-perm="org.manage">
+<body data-layout="app" data-root="../.." data-nav="settings" data-subnav="settings-organisation" data-page-perm="org.settings">
   <a class="pc-skip-link" href="#main-content">Skip to main content</a>
-
   <div class="pc-shell">
-    <div data-include="partials/app_sidebar.html"></div>
-
+    <div data-include="partials/sidebar.html"></div>
     <div class="pc-main">
-      <div data-include="partials/app_topbar.html"></div>
+      <div data-include="partials/topbar.html"></div>
       <div data-include="partials/alert_bar.html"></div>
-
+      <script src="../../static/js/core/include-cache.js"></script>
       <main id="main-content" class="pc-content" tabindex="-1">
-        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3">
-          <div>
-            <span class="pc-eyebrow d-block">OWNER WORKSPACE GOVERNANCE</span>
-            <div class="d-flex flex-wrap align-items-center gap-2">
-              <h1 class="pc-page-title mb-0">Organisation Settings</h1>
-              <span class="pc-badge pc-badge-neutral" id="org-plan-pill">Business Plan · Owner Only</span>
-            </div>
-          </div>
-        </div>
-
         <div data-include="partials/settings_nav.html"></div>
-
+        <h1 class="pc-sr-only">Organisation</h1>
         <div class="row g-4">
-          <div class="col-12 col-xl-8 d-flex flex-column gap-4">
-            <!-- Organisation Profile Card -->
-            <section class="pc-card" aria-labelledby="org-profile-heading">
-              <div class="pb-3 border-bottom mb-3">
-                <h2 id="org-profile-heading" class="h5 mb-0">Organisation Identity &amp; Defaults</h2>
-                <span class="pc-small pc-text-secondary">Business profile shown on exported audit reports and incident links</span>
+          <div class="col-12 col-lg-7">
+            <form class="pc-card" data-org-form novalidate aria-labelledby="org-title">
+              <h2 class="pc-underline mb-3" id="org-title">Details</h2>
+              <div class="pc-field"><label class="pc-label" for="o-name">Name</label><input class="pc-input" id="o-name" name="name" required></div>
+              <div class="row g-3">
+                <div class="col-12 col-md-6"><div class="pc-field mb-0"><label class="pc-label" for="o-type">Business type</label>
+                  <select class="pc-select" id="o-type" name="businessType"><option>Retail shop</option><option>Pharmacy</option><option>Jewellery</option><option>Warehouse</option><option>Office</option><option>Other</option></select></div></div>
+                <div class="col-12 col-md-6"><div class="pc-field mb-0"><label class="pc-label" for="o-phone">Phone</label><input class="pc-input" id="o-phone" name="phone" type="tel" autocomplete="tel"></div></div>
               </div>
-
-              <form id="org-settings-form" novalidate>
-                <div class="row g-3">
-                  <div class="col-12 col-md-6">
-                    <label for="org-name-input" class="pc-label">Organisation name <span class="text-danger">*</span></label>
-                    <input
-                      type="text"
-                      id="org-name-input"
-                      name="name"
-                      class="form-control pc-input"
-                      autocomplete="organization"
-                      required>
-                    <div id="org-name-err" class="pc-field-error" hidden></div>
-                  </div>
-
-                  <div class="col-12 col-md-6">
-                    <label for="org-location-input" class="pc-label">Primary city / headquarters</label>
-                    <input
-                      type="text"
-                      id="org-location-input"
-                      name="location"
-                      class="form-control pc-input">
-                  </div>
-
-                  <div class="col-12">
-                    <label for="org-address-input" class="pc-label">Registered street address</label>
-                    <input
-                      type="text"
-                      id="org-address-input"
-                      name="address"
-                      class="form-control pc-input"
-                      autocomplete="street-address">
-                  </div>
-
-                  <div class="col-12 col-md-5">
-                    <label for="org-timezone-select" class="pc-label">Reporting Timezone</label>
-                    <select id="org-timezone-select" class="form-select pc-input">
-                      <option value="Asia/Karachi">Asia/Karachi (PKT UTC+5)</option>
-                      <option value="Asia/Dubai">Asia/Dubai (GST UTC+4)</option>
-                      <option value="UTC">UTC</option>
-                    </select>
-                  </div>
-
-                  <div class="col-12 col-md-4">
-                    <label for="org-escalation-input" class="pc-label">Default escalation wait (min)</label>
-                    <input
-                      type="number"
-                      id="org-escalation-input"
-                      min="1"
-                      max="30"
-                      class="form-control pc-input pc-tabular"
-                      required>
-                  </div>
-
-                  <div class="col-12 col-md-3">
-                    <label for="org-retention-display" class="pc-label">Clip retention</label>
-                    <input
-                      type="text"
-                      id="org-retention-display"
-                      class="form-control pc-input pc-tabular bg-light"
-                      readonly>
-                  </div>
-                </div>
-
-                <!-- Privacy & AI Training Consent (FR-ML-11) -->
-                <div class="p-3 rounded-3 bg-light border mt-4">
-                  <div class="d-flex align-items-start justify-content-between gap-3">
-                    <div>
-                      <label for="org-training-optin" class="fw-semibold d-block mb-1">
-                        Contribute anonymised threat clips to Perceptra AI safety research
-                      </label>
-                      <p class="pc-small pc-text-secondary mb-0">
-                        Default is <strong>Off</strong>. Even when enabled, faces are blurred automatically on the local edge agent and only confirmed incidents are shared to reduce false alarms.
-                      </p>
-                    </div>
-                    <div class="form-check form-switch m-0 flex-shrink-0">
-                      <input class="form-check-input" type="checkbox" role="switch" id="org-training-optin">
-                    </div>
-                  </div>
-                </div>
-
-                <div class="mt-4 d-flex justify-content-end">
-                  <button type="submit" class="btn-pc">
-                    <i class="bi bi-check2-circle" aria-hidden="true"></i>
-                    <span>Save Organisation Settings</span>
-                  </button>
-                </div>
-              </form>
-            </section>
+              <div class="pc-field mt-3"><label class="pc-label" for="o-address">Address</label><input class="pc-input" id="o-address" name="address"></div>
+              <div class="pc-field"><label class="pc-label" for="o-tz">Time zone</label><select class="pc-select" id="o-tz" name="timezone"><option value="Asia/Karachi">Asia/Karachi (PKT)</option><option value="Asia/Dubai">Asia/Dubai</option></select></div>
+              <button class="btn-pc" type="submit">Save</button>
+            </form>
           </div>
-
-          <!-- Right Column: Compliance & Danger Zone -->
-          <div class="col-12 col-xl-4 d-flex flex-column gap-4">
-            <section class="pc-card" aria-labelledby="org-privacy-heading">
-              <h2 id="org-privacy-heading" class="h5 mb-2">Evidence &amp; Retention Policy</h2>
-              <ul class="list-unstyled d-grid gap-2 pc-small pc-text-secondary mb-0">
-                <li class="d-flex gap-2">
-                  <i class="bi bi-lock-fill text-success mt-1" aria-hidden="true"></i>
-                  <span>Continuous CCTV video never leaves your shop PC. Only 6–15s detection clips upload on alert.</span>
-                </li>
-                <li class="d-flex gap-2">
-                  <i class="bi bi-fingerprint text-primary mt-1" aria-hidden="true"></i>
-                  <span>Every clip &amp; audit entry carries an immutable SHA-256 chain verification hash.</span>
-                </li>
-                <li class="d-flex gap-2">
-                  <i class="bi bi-archive text-secondary mt-1" aria-hidden="true"></i>
-                  <span>Legal Hold preserves evidence clips past plan retention windows.</span>
-                </li>
-              </ul>
-            </section>
-
-            <!-- Danger Zone: Delete Organisation -->
-            <section class="pc-card pc-danger-zone" aria-labelledby="org-danger-heading">
-              <h2 id="org-danger-heading" class="h5 text-danger mb-2">
-                <i class="bi bi-exclamation-octagon-fill me-1" aria-hidden="true"></i>
-                Danger Zone
-              </h2>
-              <p class="pc-small pc-text-secondary mb-3">
-                Permanently delete this organisation, disconnect all local edge agents, wipe camera configs, and purge non-held clips. This cannot be undone.
-              </p>
-              <button type="button" id="btn-open-delete-org-modal" class="btn-pc-tint w-100 justify-content-center text-danger border-danger">
-                <i class="bi bi-trash3" aria-hidden="true"></i>
-                <span>Delete Organisation</span>
-              </button>
-            </section>
+          <div class="col-12 col-lg-5">
+            <div class="pc-stack">
+              <section class="pc-card" aria-labelledby="td-title">
+                <h2 class="pc-underline mb-2" id="td-title">Training data</h2>
+                <div class="pc-switch-row"><label for="o-optin"><span class="d-block">Share labelled clips to improve Perceptra</span><span class="pc-small pc-muted">Only clips a person has labelled. Turning this off removes unexported clips.</span></label><input class="pc-switch" id="o-optin" type="checkbox" role="switch" data-optin></div>
+              </section>
+              <section class="pc-card pc-danger-zone" aria-labelledby="del-title" data-perm="org.delete">
+                <div><h2 class="pc-section-title" id="del-title">Delete organisation</h2><p class="pc-small pc-muted">All sites, cameras and evidence. This can’t be undone.</p></div>
+                <button class="btn-pc-danger" type="button" data-delete-org>Delete</button>
+              </section>
+            </div>
           </div>
         </div>
       </main>
     </div>
   </div>
-
-  <!-- Delete Organisation Confirmation Dialog -->
-  <dialog id="delete-org-dialog" class="pc-dialog" closedby="any" aria-labelledby="delete-org-dialog-title">
-    <div class="pc-dialog-header">
-      <h2 id="delete-org-dialog-title" class="pc-section-title text-danger mb-0">Delete Organisation Permanently?</h2>
-      <form method="dialog">
-        <button type="submit" value="cancel" class="btn-pc-tint btn-sm" aria-label="Close modal">
-          <i class="bi bi-x-lg" aria-hidden="true"></i>
-        </button>
-      </form>
-    </div>
-    <form id="delete-org-confirm-form" novalidate>
-      <div class="pc-dialog-body">
-        <p class="pc-small mb-3">
-          This action removes <strong id="delete-org-name-target">Al-Noor Mobile &amp; Electronics</strong>, revokes all edge agents, and deletes active share links. Type the exact organisation name to confirm:
-        </p>
-        <label for="delete-org-confirm-input" class="pc-label">Type organisation name <span class="text-danger">*</span></label>
-        <input
-          type="text"
-          id="delete-org-confirm-input"
-          class="form-control pc-input"
-          autocomplete="off"
-          required>
-        <div id="delete-org-err" class="pc-field-error" hidden></div>
-      </div>
-      <div class="pc-dialog-footer">
-        <button type="button" id="btn-cancel-delete-org" class="btn-pc-tint" autofocus>Cancel</button>
-        <button type="submit" class="btn btn-danger">Permanently Delete</button>
-      </div>
-    </form>
-  </dialog>
-
-  <div data-include="partials/app_bottom_nav.html"></div>
-
-  <script src="../../static/vendor/bootstrap/bootstrap.bundle.min.js"></script>
-  <script type="module" src="../../static/js/pages/settings/organisation.js"></script>
+  <div data-include="partials/bottom_nav.html"></div>
 </body>
 </html>

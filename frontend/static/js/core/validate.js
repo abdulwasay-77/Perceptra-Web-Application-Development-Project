@@ -1,137 +1,84 @@
 /**
- * Perceptra Phase 1 — Accessible Form Validation Helper (F-05)
- * Implements modern-web-guidance "forms" event timing:
- * - blur / focusout: validate single field and show contextual error
- * - input: clear existing error state immediately when user types a correction
- * - submit: validate all fields, block invalid payload, and route focus to first invalid field
+ * Form validation: visible messages linked with aria-describedby (Spec 12.8).
  */
+import { h, icon, $$ } from './dom.js';
 
-/**
- * Show or clear an inline error message for a form control.
- * @param {HTMLInputElement|HTMLSelectElement|HTMLTextAreaElement} field
- * @param {string} message
- */
-export function setFieldError(field, message) {
-  if (!field) return;
-  const group = field.closest('.pc-field-group') || field.parentElement;
-  let errEl = group ? group.querySelector('.pc-field-error') : null;
-
-  if (message) {
-    field.classList.add('is-invalid');
-    field.classList.remove('is-valid');
-    field.setAttribute('aria-invalid', 'true');
-
-    if (!errEl && group) {
-      errEl = document.createElement('div');
-      errEl.className = 'pc-field-error';
-      if (field.id) {
-        errEl.id = `${field.id}-error`;
-        const existingDesc = field.getAttribute('aria-describedby') || '';
-        if (!existingDesc.includes(errEl.id)) {
-          field.setAttribute('aria-describedby', `${existingDesc} ${errEl.id}`.trim());
-        }
-      }
-      group.appendChild(errEl);
-    }
-
-    if (errEl) {
-      errEl.hidden = false;
-      const icon = document.createElement('i');
-      icon.className = 'bi bi-exclamation-octagon-fill';
-      icon.setAttribute('aria-hidden', 'true');
-      const span = document.createElement('span');
-      span.textContent = message;
-      errEl.replaceChildren(icon, span);
-    }
-  } else {
-    field.classList.remove('is-invalid');
+export function setError(field, message) {
+  const wrap = field.closest('.pc-field') || field.parentElement;
+  let err = wrap.querySelector('.pc-error');
+  const id = `${field.id || field.name}-error`;
+  if (!message) {
     field.removeAttribute('aria-invalid');
-    if (errEl) {
-      errEl.hidden = true;
-    }
+    if (err) err.remove();
+    const described = (field.getAttribute('aria-describedby') || '').split(' ').filter((x) => x && x !== id).join(' ');
+    if (described) field.setAttribute('aria-describedby', described); else field.removeAttribute('aria-describedby');
+    return;
   }
+  field.setAttribute('aria-invalid', 'true');
+  if (!err) {
+    err = h('span', { class: 'pc-error', id }, icon('exclamation-circle'), h('span'));
+    wrap.append(err);
+    document.dispatchEvent(new CustomEvent('perceptra:field-error', { detail: { el: err } }));
+  }
+  err.lastElementChild.textContent = message;
+  const ids = new Set((field.getAttribute('aria-describedby') || '').split(' ').filter(Boolean));
+  ids.add(id);
+  field.setAttribute('aria-describedby', Array.from(ids).join(' '));
+}
+
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function check(field, custom) {
+  const v = field.value.trim();
+  if (field.required && !v && field.type !== 'checkbox') return field.dataset.requiredMessage || 'This field is required.';
+  if (field.type === 'checkbox' && field.required && !field.checked) return field.dataset.requiredMessage || 'Please tick this box.';
+  if (v && field.type === 'email' && !EMAIL.test(v)) return 'Enter a valid email address.';
+  if (v && field.minLength > 0 && v.length < field.minLength) return `Use at least ${field.minLength} characters.`;
+  if (v && field.pattern && !new RegExp(`^(?:${field.pattern})$`).test(v)) return field.dataset.patternMessage || 'Check the format.';
+  if (custom) return custom(field, v) || '';
+  return '';
 }
 
 /**
- * Validate a single field using Constraint Validation API + optional custom validator.
- * @param {HTMLInputElement|HTMLSelectElement|HTMLTextAreaElement} field
- * @param {(field: HTMLElement) => string|null} [customValidator]
- * @returns {boolean}
+ * Attach validation to a form.
+ * @param {HTMLFormElement} form
+ * @param {{ rules?: Record<string, (field, value) => string>, onSubmit: (form) => any }} opts
  */
-export function validateField(field, customValidator) {
-  if (!field || field.disabled || field.type === 'hidden') return true;
-
-  if (typeof customValidator === 'function') {
-    const customMsg = customValidator(field);
-    if (customMsg) {
-      setFieldError(field, customMsg);
-      return false;
-    }
-  }
-
-  if (!field.checkValidity()) {
-    const msg = field.dataset.errorMessage || field.validationMessage || 'Please enter a valid value.';
-    setFieldError(field, msg);
-    return false;
-  }
-
-  setFieldError(field, '');
-  if (String(field.value || '').trim().length > 0) {
-    field.classList.add('is-valid');
-  }
-  return true;
-}
-
-/**
- * Attach blur/input/submit validation lifecycle to a <form>.
- * @param {HTMLFormElement} formEl
- * @param {{ onValidSubmit?: (formData: FormData, event: SubmitEvent) => void, customValidator?: (field: HTMLElement) => string|null }} [options]
- */
-export function attachFormValidation(formEl, options = {}) {
-  if (!formEl) return;
-  formEl.setAttribute('novalidate', 'novalidate');
-
-  const controls = () =>
-    Array.from(formEl.querySelectorAll('input, select, textarea')).filter(
-      (el) => el.type !== 'submit' && el.type !== 'button' && el.type !== 'reset'
-    );
-
-  formEl.addEventListener(
-    'blur',
-    (e) => {
-      const target = e.target;
-      if (target && ['INPUT', 'SELECT', 'TEXTAREA'].includes(target.tagName)) {
-        validateField(target, options.customValidator);
-      }
-    },
-    true
-  );
-
-  formEl.addEventListener('input', (e) => {
-    const target = e.target;
-    if (target && target.classList?.contains('is-invalid')) {
-      setFieldError(target, '');
-    }
+export function attach(form, { rules = {}, onSubmit }) {
+  form.noValidate = true;
+  const fields = () => $$('input, select, textarea', form).filter((f) => f.name && !f.disabled && f.type !== 'hidden');
+  fields().forEach((f) => {
+    f.addEventListener('blur', () => { if (f.value || f.getAttribute('aria-invalid')) setError(f, check(f, rules[f.name])); });
+    f.addEventListener('input', () => { if (f.getAttribute('aria-invalid')) setError(f, check(f, rules[f.name])); });
   });
-
-  formEl.addEventListener('submit', (e) => {
-    e.preventDefault();
-    let firstInvalid = null;
-
-    controls().forEach((field) => {
-      const valid = validateField(field, options.customValidator);
-      if (!valid && !firstInvalid) {
-        firstInvalid = field;
-      }
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    let firstBad = null;
+    fields().forEach((f) => {
+      const msg = check(f, rules[f.name]);
+      setError(f, msg);
+      if (msg && !firstBad) firstBad = f;
     });
-
-    if (firstInvalid) {
-      firstInvalid.focus();
-      return;
-    }
-
-    if (typeof options.onValidSubmit === 'function') {
-      options.onValidSubmit(new FormData(formEl), e);
-    }
+    if (firstBad) { firstBad.focus(); return; }
+    await onSubmit(form);
   });
+}
+
+/** Put a button into its loading state while fn runs (Spec: loading, then success or error). */
+export async function busy(button, fn, label) {
+  if (!button) return fn();
+  const original = button.textContent;
+  const width = button.getBoundingClientRect().width;
+  button.style.setProperty('min-width', `${Math.ceil(width)}px`);
+  button.classList.add('is-loading');
+  button.setAttribute('aria-busy', 'true');
+  if (label) button.lastChild.textContent = label;
+  try {
+    return await fn();
+  } finally {
+    button.classList.remove('is-loading');
+    button.removeAttribute('aria-busy');
+    button.style.removeProperty('min-width');
+    if (label && button.isConnected && button.lastChild) button.lastChild.textContent = original.trim();
+  }
 }

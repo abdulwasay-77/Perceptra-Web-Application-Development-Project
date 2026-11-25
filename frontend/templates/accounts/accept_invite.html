@@ -3,71 +3,45 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Accept Invitation — Perceptra</title>
-  <link rel="icon" type="image/svg+xml" href="../../static/img/favicon.svg">
+  <title>Join your team · Perceptra</title>
+  <link rel="icon" href="../../static/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../static/vendor/bootstrap/bootstrap.min.css">
   <link rel="stylesheet" href="../../static/vendor/bootstrap-icons/bootstrap-icons.min.css">
-  <link rel="stylesheet" href="../../static/css/perceptra.css">
+  <link rel="stylesheet" href="../../static/css/tokens.css">
+  <link rel="stylesheet" href="../../static/css/base.css">
+  <link rel="stylesheet" href="../../static/css/components.css">
+  <link rel="stylesheet" href="../../static/css/layout.css">
+  <link rel="stylesheet" href="../../static/css/pages.css">
+  <link rel="stylesheet" href="../../static/css/motion.css">
+  <script type="module" src="../../static/js/pages/accounts.js" blocking="render"></script>
 </head>
-<body data-root="../.." data-layout="public" data-account-page="accept_invite">
-  <div data-include="partials/public_nav.html"></div>
-
-  <main id="main-content" class="pc-auth-shell">
-    <section class="pc-auth-card pc-auth-card-wide" aria-labelledby="ai-heading">
-      <!-- Valid Invite -->
-      <div id="ai-valid-panel">
-        <div class="p-3 rounded-3 bg-light border mb-3">
-          <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
-            <span class="small fw-semibold text-secondary">Workspace invitation</span>
-            <span id="ai-role-badge" class="badge text-bg-primary">Operator</span>
-          </div>
-          <div class="fw-bold">Al-Noor Mobile &amp; Electronics &middot; Saddar, Karachi</div>
-          <div class="small text-secondary">Invited by Hina Khan (Owner) &middot; Role permissions: acknowledge alerts, review clips, mute sensors.</div>
+<body data-layout="auth" data-root="../..">
+  <a class="pc-skip-link" href="#main-content">Skip to main content</a>
+  <div class="pc-auth">
+    <div data-include="partials/auth_header.html"></div>
+    <script src="../../static/js/core/include-cache.js"></script>
+    <main id="main-content" class="pc-auth-card" tabindex="-1">
+      <div class="pc-card" data-auth-card>
+        <div data-state="valid">
+          <h1>Join Al-Noor Mobile &amp; Electronics</h1>
+          <p class="pc-lead">Hina Khan invited you as <strong>Operator</strong>.</p>
+          <form data-invite-accept-form novalidate>
+            <div class="pc-field"><label class="pc-label" for="ai-email">Email</label><input class="pc-input" id="ai-email" name="email" type="email" value="farhan@alnoor.example" readonly></div>
+            <div class="pc-field"><label class="pc-label" for="ai-name">Your name</label><input class="pc-input" id="ai-name" name="name" required autocomplete="name"></div>
+            <div class="pc-field"><label class="pc-label" for="ai-pass">Password</label><input class="pc-input" id="ai-pass" name="password" type="password" required autocomplete="new-password" aria-describedby="ai-rules"></div>
+            <ul class="pc-rules" id="ai-rules" data-rules></ul>
+            <button class="btn-pc pc-btn-block" type="submit">Join team</button>
+          </form>
+          <p class="pc-small pc-muted mt-3 text-center">Already have an account? <a href="login.html">Log in to join</a></p>
         </div>
-
-        <h1 id="ai-heading" class="h3 fw-bold mb-1">Accept invite &amp; set password</h1>
-        <p class="small text-secondary mb-3">Confirm your display name and choose a password to join the control room.</p>
-
-        <form id="ai-form" novalidate class="d-grid gap-3">
-          <div class="pc-field-group">
-            <label for="ai-name" class="form-label fw-semibold">Full name</label>
-            <input id="ai-name" name="name" type="text" class="form-control pc-input" autocomplete="name" enterkeyhint="next" required value="Zainab Raza">
-          </div>
-
-          <div class="pc-field-group">
-            <label for="ai-password" class="form-label fw-semibold">Create password</label>
-            <ul id="ai-password-rules" class="pc-rule-list" aria-label="Password requirements">
-              <li class="pc-rule-item" data-rule="minLen"><i class="bi bi-circle" aria-hidden="true"></i><span>At least 8 characters long</span></li>
-              <li class="pc-rule-item" data-rule="hasLetter"><i class="bi bi-circle" aria-hidden="true"></i><span>Contains at least 1 letter</span></li>
-              <li class="pc-rule-item" data-rule="hasDigitOrSymbol"><i class="bi bi-circle" aria-hidden="true"></i><span>Contains at least 1 number or symbol (pasting allowed)</span></li>
-            </ul>
-            <div class="pc-password-wrap">
-              <input id="ai-password" name="password" type="password" class="form-control pc-input" autocomplete="new-password" enterkeyhint="done" minlength="8" required aria-describedby="ai-password-rules">
-              <button type="button" class="pc-password-toggle" data-password-toggle="ai-password" aria-label="Show password" aria-pressed="false">
-                <i class="bi bi-eye" aria-hidden="true"></i>
-              </button>
-            </div>
-          </div>
-
-          <button type="submit" class="btn btn-primary btn-lg w-100">Join workspace &amp; open dashboard</button>
-        </form>
-      </div>
-
-      <!-- Expired / Used Invite State -->
-      <div id="ai-invalid-panel" hidden>
-        <div class="d-inline-flex align-items-center justify-content-center rounded-circle bg-warning-subtle text-warning-emphasis mb-3" style="width: 48px; height: 48px;">
-          <i class="bi bi-exclamation-triangle fs-4" aria-hidden="true"></i>
+        <div class="text-center" data-state="expired" hidden>
+          <span class="pc-icon-square is-tint mx-auto mb-3"><i class="bi bi-hourglass-bottom" aria-hidden="true"></i></span>
+          <h1>Invitation expired</h1>
+          <p class="pc-lead">Invitations work for 7 days. Ask the owner for a new one.</p>
         </div>
-        <h2 id="ai-invalid-heading" class="h3 fw-bold mb-2">Invitation unavailable</h2>
-        <p id="ai-invalid-body" class="text-secondary mb-3"></p>
-        <a data-url="accounts:login" href="#" class="btn btn-primary w-100">Go to log in</a>
       </div>
-    </section>
-  </main>
-
-  <div data-include="partials/public_footer.html"></div>
-
-  <script src="../../static/vendor/bootstrap/bootstrap.bundle.min.js"></script>
-  <script type="module" src="../../static/js/pages/accounts/accept-invite.js"></script>
+      <p class="pc-auth-foot"><a href="?state=expired">See expired state</a></p>
+    </main>
+  </div>
 </body>
 </html>

@@ -3,87 +3,40 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sites &amp; Edge Agents — Perceptra</title>
+  <title>Sites · Perceptra</title>
   <link rel="icon" href="../../static/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../static/vendor/bootstrap/bootstrap.min.css">
   <link rel="stylesheet" href="../../static/vendor/bootstrap-icons/bootstrap-icons.min.css">
-  <link rel="stylesheet" href="../../static/css/perceptra.css">
+  <link rel="stylesheet" href="../../static/css/tokens.css">
+  <link rel="stylesheet" href="../../static/css/base.css">
+  <link rel="stylesheet" href="../../static/css/components.css">
+  <link rel="stylesheet" href="../../static/css/layout.css">
+  <link rel="stylesheet" href="../../static/css/pages.css">
+  <link rel="stylesheet" href="../../static/css/motion.css">
+  <script type="module" src="../../static/js/pages/site-list.js" blocking="render"></script>
 </head>
-<body data-root="../.." data-layout="app" data-nav="sites" data-perm="dashboard.view">
+<body data-layout="app" data-root="../.." data-nav="sites" data-page-perm="dashboard.view">
   <a class="pc-skip-link" href="#main-content">Skip to main content</a>
-
   <div class="pc-shell">
-    <!-- Night Scan Sidebar Partial -->
-    <div data-include="partials/app_sidebar.html"></div>
-
+    <div data-include="partials/sidebar.html"></div>
     <div class="pc-main">
-      <!-- Topbar Partial -->
-      <div data-include="partials/app_topbar.html"></div>
-
-      <!-- Sticky Critical Alert Bar Partial -->
+      <div data-include="partials/topbar.html"></div>
       <div data-include="partials/alert_bar.html"></div>
-
-      <!-- Main Sites List Content -->
+      <script src="../../static/js/core/include-cache.js"></script>
       <main id="main-content" class="pc-content" tabindex="-1">
-        <!-- Page Header -->
-        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+        <div class="pc-page-head">
           <div>
-            <span class="pc-eyebrow d-block">ORGANISATION SITES · EDGE AGENTS &amp; CAMERAS</span>
-            <div class="d-flex flex-wrap align-items-center gap-2">
-              <h1 class="pc-page-title mb-0">Sites</h1>
-              <span class="pc-badge pc-badge-neutral pc-tabular" id="sites-count-badge">2 Sites</span>
-              <span class="pc-badge pc-status-resolved pc-tabular" id="agents-online-badge">2 Agents Online</span>
-            </div>
+            <h1>Sites</h1>
+            <p data-sites-summary>Your shops and branches</p>
           </div>
-
-          <div class="d-flex flex-wrap align-items-center gap-2">
-            <a data-url="sites:new" href="#" class="btn-pc" id="btn-add-site" data-perm="site.manage">
-              <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>
-              <span>Add Site</span>
-            </a>
+          <div class="pc-page-actions">
+            <a class="btn-pc" href="site_new.html" data-perm="site.manage"><i class="bi bi-plus-lg" aria-hidden="true"></i>Add site</a>
           </div>
         </div>
-
-        <!-- Plan Site Limit Alert (Shown when plan limit is reached) -->
-        <div id="site-limit-banner" class="alert alert-warning d-none align-items-center justify-content-between flex-wrap gap-3 mb-4" role="alert">
-          <div class="d-flex align-items-center gap-2">
-            <i class="bi bi-exclamation-triangle-fill text-warning fs-5" aria-hidden="true"></i>
-            <div>
-              <strong>Site limit reached.</strong>
-              <span id="site-limit-text">Your Starter plan allows 1 site. Upgrade to Business to add more sites, or manage your existing site.</span>
-            </div>
-          </div>
-          <a data-url="settings:billing" href="#" class="btn-pc-tint btn-sm">Upgrade Plan</a>
-        </div>
-
-        <!-- Sites Grid -->
-        <div class="row g-4" id="sites-grid-container">
-          <!-- Dynamically populated by site-list.js -->
-        </div>
-
-        <!-- Empty State (When scenarioState === 'new_org' or 0 sites) -->
-        <div id="sites-empty-state" class="pc-card text-center py-5 d-none">
-          <div class="pc-avatar mx-auto mb-3" style="width: 56px; height: 56px; font-size: 24px; background: rgba(59, 130, 246, 0.1); color: var(--pc-brand);">
-            <i class="bi bi-geo-alt" aria-hidden="true"></i>
-          </div>
-          <h2 class="h4 mb-2">No sites registered yet</h2>
-          <p class="pc-text-secondary max-w-lg mx-auto mb-4" style="max-width: 520px;">
-            Perceptra connects to local cameras through an on-premise Perceptra Agent PC or direct browser webcams. Register your first branch or store location to get started.
-          </p>
-          <a data-url="sites:new" href="#" class="btn-pc" data-perm="site.manage">
-            <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>
-            <span>Register First Site</span>
-          </a>
-        </div>
+        <div class="row g-4" data-sites></div>
       </main>
     </div>
   </div>
-
-  <!-- Phone Bottom Navigation Partial -->
-  <div data-include="partials/app_bottom_nav.html"></div>
-
-
-  <script src="../../static/vendor/bootstrap/bootstrap.bundle.min.js"></script>
-  <script type="module" src="../../static/js/pages/sites/site-list.js"></script>
+  <div data-include="partials/bottom_nav.html"></div>
 </body>
 </html>

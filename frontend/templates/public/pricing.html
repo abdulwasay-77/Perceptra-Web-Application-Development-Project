@@ -3,107 +3,55 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Pricing &amp; Plans — Perceptra</title>
-  <link rel="icon" type="image/svg+xml" href="../../static/img/favicon.svg">
+  <title>Pricing · Perceptra</title>
+  <link rel="icon" href="../../static/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../static/vendor/bootstrap/bootstrap.min.css">
   <link rel="stylesheet" href="../../static/vendor/bootstrap-icons/bootstrap-icons.min.css">
-  <link rel="stylesheet" href="../../static/css/perceptra.css">
+  <link rel="stylesheet" href="../../static/css/tokens.css">
+  <link rel="stylesheet" href="../../static/css/base.css">
+  <link rel="stylesheet" href="../../static/css/components.css">
+  <link rel="stylesheet" href="../../static/css/layout.css">
+  <link rel="stylesheet" href="../../static/css/pages.css">
+  <link rel="stylesheet" href="../../static/css/motion.css">
+  <script type="module" src="../../static/js/pages/public-pricing.js" blocking="render"></script>
 </head>
-<body data-root="../.." data-layout="public" data-nav="pricing">
+<body data-layout="public" data-root="../.." data-nav="pricing">
+  <a class="pc-skip-link" href="#main-content">Skip to main content</a>
   <div data-include="partials/public_nav.html"></div>
+  <script src="../../static/js/core/include-cache.js"></script>
+  <main id="main-content" tabindex="-1">
+    <section class="pc-public-section is-tight" aria-labelledby="pricing-title">
+      <div class="pc-wrap">
+        <div class="pc-section-head is-center">
+          <h1 id="pricing-title" class="pc-pricing-title">Pricing</h1>
+          <p>Every plan includes AI detection, alerts and verifiable evidence.</p>
+        </div>
+        <div class="row g-3" data-plans></div>
+        <p class="text-center pc-small pc-muted mt-3"><i class="bi bi-info-circle" aria-hidden="true"></i> Checkout is simulated in this version. No money is charged.</p>
+      </div>
+    </section>
 
-  <main id="main-content">
-    <section class="pc-section border-bottom bg-light">
-      <div class="container">
-        <div class="row align-items-center g-3">
-          <div class="col-lg-8">
-            <p class="text-uppercase fw-semibold small text-primary mb-1">Plans &amp; Quotas</p>
-            <h1 class="display-6 fw-bold mb-2">Predictable pricing per branch, in PKR.</h1>
-            <p class="text-secondary lead mb-0">
-              Start on a free 14-day Trial with up to 2 cameras and 1 browser webcam. Upgrade or switch tiers anytime without hardware lock-in.
-            </p>
-          </div>
-          <div class="col-lg-4 text-lg-end">
-            <a data-url="accounts:signup" href="#" class="btn btn-primary btn-lg px-4">Start 14-day free trial</a>
-          </div>
+    <section class="pc-public-section is-white" aria-labelledby="compare-title" data-reveal>
+      <div class="pc-wrap">
+        <h2 class="pc-section-title mb-3" id="compare-title">Compare</h2>
+        <div class="pc-card is-flush">
+          <div class="pc-table-wrap"><table class="pc-table" data-compare></table></div>
         </div>
       </div>
     </section>
 
-    <!-- 4 Plan Cards -->
-    <section class="pc-section" aria-labelledby="pr-cards-heading">
-      <div class="container">
-        <h2 id="pr-cards-heading" class="visually-hidden">Subscription plan tiers</h2>
-        <div class="row g-3" id="pr-plans-grid"></div>
-      </div>
-    </section>
-
-    <!-- Full Comparison Table -->
-    <section class="pc-section pc-section-alt" aria-labelledby="pr-compare-heading">
-      <div class="container">
-        <div class="mb-4">
-          <h2 id="pr-compare-heading" class="h3 fw-bold mb-1">Full feature &amp; quota comparison</h2>
-          <p class="text-secondary mb-0">Plan limits enforced across Sites, Cameras, Live View, and Billing.</p>
-        </div>
-        <div class="pc-table-wrap bg-white">
-          <table class="pc-table pc-table-stack" id="pr-compare-table">
-            <thead>
-              <tr>
-                <th scope="col">Capability</th>
-                <th scope="col">Trial</th>
-                <th scope="col">Starter</th>
-                <th scope="col">Business</th>
-                <th scope="col">Enterprise</th>
-              </tr>
-            </thead>
-            <tbody id="pr-compare-body"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- Enterprise & Billing FAQ -->
-    <section class="pc-section" id="enterprise" aria-labelledby="pr-faq-heading">
-      <div class="container" style="max-width: 860px;">
-        <h2 id="pr-faq-heading" class="h3 fw-bold mb-3">Billing &amp; Enterprise FAQ</h2>
-        <div class="pc-accordion">
-          <details class="pc-accordion-item" open>
-            <summary class="pc-accordion-trigger">
-              <i class="bi bi-chevron-right pc-accordion-chevron" aria-hidden="true"></i>
-              <span>What happens when my 14-day Trial ends?</span>
-            </summary>
-            <div class="pc-accordion-body">
-              New threat detection pauses safely and cameras display a renewal notice, while your archived incident clips stay viewable for 30 days so you never lose active investigations.
-            </div>
-          </details>
-
-          <details class="pc-accordion-item">
-            <summary class="pc-accordion-trigger">
-              <i class="bi bi-chevron-right pc-accordion-chevron" aria-hidden="true"></i>
-              <span>Which local payment methods are supported?</span>
-            </summary>
-            <div class="pc-accordion-body">
-              Invoices support Visa/Mastercard cards, JazzCash Corporate, EasyPaisa, and local bank IBFT transfers for annual multi-branch contracts. Manage plan upgrades and renewals anytime in Settings &rarr; Billing.
-            </div>
-          </details>
-
-          <details class="pc-accordion-item">
-            <summary class="pc-accordion-trigger">
-              <i class="bi bi-chevron-right pc-accordion-chevron" aria-hidden="true"></i>
-              <span>How does Legal Hold affect my retention window?</span>
-            </summary>
-            <div class="pc-accordion-body">
-              Owners can place any critical incident under Legal Hold from Incident Detail. Clips under Legal Hold are protected from automatic 7/14/30/90-day retention cleanups until released by an Owner.
-            </div>
-          </details>
+    <section class="pc-public-section" aria-labelledby="faq-title" data-reveal>
+      <div class="pc-wrap pc-faq-wrap">
+        <h2 class="pc-section-title mb-3" id="faq-title">Questions</h2>
+        <div class="pc-faq">
+          <details><summary>Do I need new cameras?</summary><div class="pc-faq-body"><p>No. Perceptra works with most RTSP and ONVIF cameras, or any webcam.</p></div></details>
+          <details><summary>Does video leave my shop?</summary><div class="pc-faq-body"><p>Live video stays on your shop PC. Only alert clips are uploaded, encrypted.</p></div></details>
+          <details><summary>What happens when the trial ends?</summary><div class="pc-faq-body"><p>Detection pauses until you choose a plan. Your data is kept for 30 days.</p></div></details>
+          <details><summary>Can police check a clip wasn’t edited?</summary><div class="pc-faq-body"><p>Yes. Every file has a SHA-256 fingerprint anyone can check on the Verify page.</p></div></details>
         </div>
       </div>
     </section>
   </main>
-
   <div data-include="partials/public_footer.html"></div>
-
-  <script src="../../static/vendor/bootstrap/bootstrap.bundle.min.js"></script>
-  <script type="module" src="../../static/js/pages/public/pricing.js"></script>
 </body>
 </html>

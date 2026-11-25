@@ -1,0 +1,122 @@
+/* ==========================================================================
+   Perceptra — Base: fonts, typography, focus, accessibility helpers
+   ========================================================================== */
+
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/inter/inter-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 500; font-display: swap; src: url("../fonts/inter/inter-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 600; font-display: swap; src: url("../fonts/inter/inter-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 700; font-display: swap; src: url("../fonts/inter/inter-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Space Grotesk"; font-style: normal; font-weight: 500; font-display: swap; src: url("../fonts/space-grotesk/space-grotesk-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Space Grotesk"; font-style: normal; font-weight: 700; font-display: swap; src: url("../fonts/space-grotesk/space-grotesk-latin-700-normal.woff2") format("woff2"); }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--pc-font-ui);
+  font-size: var(--pc-fs-body);
+  line-height: 1.5;
+  color: var(--pc-ink);
+  background: var(--pc-page);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 { color: var(--pc-ink); margin: 0; }
+h1, .pc-page-title {
+  font-family: var(--pc-font-display);
+  font-weight: 700;
+  font-size: var(--pc-fs-title);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+h2, .pc-section-title {
+  font-family: var(--pc-font-display);
+  font-weight: 700;
+  font-size: var(--pc-fs-section);
+  line-height: 1.3;
+}
+h3 { font-size: 15px; font-weight: 600; line-height: 1.35; }
+p { margin: 0; }
+
+a { color: var(--pc-night-indigo); text-decoration: none; }
+a:hover { color: var(--pc-indigo-ink); text-decoration: underline; }
+
+.pc-eyebrow {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--pc-ink-muted);
+}
+.pc-muted { color: var(--pc-ink-muted); }
+.pc-secondary { color: var(--pc-ink-secondary); }
+.pc-small { font-size: var(--pc-fs-small); }
+.pc-num { font-variant-numeric: tabular-nums; }
+.pc-mono { font-family: var(--pc-font-mono); font-size: 0.92em; font-variant-numeric: tabular-nums; }
+.pc-strong { font-weight: 600; }
+.pc-display-num {
+  font-family: var(--pc-font-display);
+  font-weight: 700;
+  font-size: var(--pc-fs-number);
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+.pc-clamp-1 { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+
+/* Gradient heading underline (Table 129) */
+.pc-underline { position: relative; padding-bottom: 8px; }
+.pc-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 32px;
+  height: 3px;
+  border-radius: var(--pc-r-pill);
+  background: var(--pc-grad-scan);
+}
+
+/* Focus: 3 px #A5B4FC on every control */
+:focus { outline: none; }
+:focus-visible {
+  outline: 3px solid var(--pc-focus-ring);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Skip link */
+.pc-skip-link {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  z-index: 2000;
+  padding: 10px 16px;
+  border-radius: var(--pc-r-btn);
+  background: var(--pc-night);
+  color: var(--pc-white);
+  font-weight: 600;
+}
+.pc-skip-link:focus { top: 12px; color: var(--pc-white); text-decoration: none; }
+
+.pc-sr-only {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0);
+  white-space: nowrap; border: 0;
+}
+
+/* [hidden] always wins over Bootstrap display utilities */
+[hidden] { display: none !important; }
+
+::selection { background: var(--pc-indigo-border); color: var(--pc-ink); }
+
+/* Windows high contrast */
+@media (forced-colors: active) {
+  .btn-pc, .btn-pc-tint, .btn-pc-confirm, .btn-pc-danger, .btn-pc-on { border: 1px solid ButtonText; }
+  .pc-threat, .pc-status { border: 1px solid CanvasText; }
+}
+
+.pc-min-0 { min-width: 0; }

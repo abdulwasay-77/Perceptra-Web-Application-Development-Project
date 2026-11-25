@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Style guide · Perceptra</title>
+  <link rel="icon" href="../static/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../static/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="../static/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../static/css/tokens.css">
+  <link rel="stylesheet" href="../static/css/base.css">
+  <link rel="stylesheet" href="../static/css/components.css">
+  <link rel="stylesheet" href="../static/css/layout.css">
+  <link rel="stylesheet" href="../static/css/pages.css">
+  <link rel="stylesheet" href="../static/css/motion.css">
+  <script type="module" src="../static/js/pages/styleguide.js" blocking="render"></script>
+</head>
+<body data-layout="public" data-root="..">
+  <a class="pc-skip-link" href="#main-content">Skip to main content</a>
+  <div data-include="partials/public_nav.html"></div>
+  <script src="../static/js/core/include-cache.js"></script>
+  <main id="main-content" tabindex="-1">
+    <section class="pc-public-section is-tight">
+      <div class="pc-wrap pc-stack">
+        <div><h1>Night Scan style guide</h1><p class="pc-secondary mt-1">Tokens and components from Spec 12.2.</p></div>
+
+        <section class="pc-card" aria-labelledby="sg-colours"><h2 class="pc-underline mb-3" id="sg-colours">Colours</h2><div class="pc-swatches" data-swatches></div></section>
+
+        <section class="pc-card" aria-labelledby="sg-type"><h2 class="pc-underline mb-3" id="sg-type">Type</h2>
+          <p class="pc-page-title">Page title 30</p><p class="pc-section-title mt-2">Section title 18</p><p class="mt-2">Body 15 · Inter</p><p class="pc-small">Small 13</p><span class="pc-eyebrow mt-2">Eyebrow 12</span><span class="pc-display-num d-block mt-2">1,234</span>
+        </section>
+
+        <section class="pc-card" aria-labelledby="sg-buttons"><h2 class="pc-underline mb-3" id="sg-buttons">Buttons</h2>
+          <div class="d-flex flex-wrap gap-2">
+            <button class="btn-pc" type="button">Primary</button><button class="btn-pc-tint" type="button">Secondary</button><button class="btn-pc-confirm" type="button">Confirm</button><button class="btn-pc-danger" type="button">Danger</button><button class="btn-pc" type="button" disabled>Disabled</button><button class="btn-pc is-loading" type="button" aria-busy="true">Saving</button>
+          </div>
+          <div class="pc-banner mt-3"><div class="pc-banner-body"><span>On colour</span><div class="pc-banner-actions"><button class="btn-pc-on" type="button">White</button><button class="btn-pc-on-ghost" type="button">Ghost</button></div></div></div>
+        </section>
+
+        <section class="pc-card" aria-labelledby="sg-badges"><h2 class="pc-underline mb-3" id="sg-badges">Badges</h2>
+          <div class="d-flex flex-wrap gap-2 mb-2" data-sg-threats></div>
+          <div class="d-flex flex-wrap gap-2 mb-2" data-sg-status></div>
+          <div class="d-flex flex-wrap gap-2" data-sg-device></div>
+        </section>
+
+        <section class="pc-card" aria-labelledby="sg-forms"><h2 class="pc-underline mb-3" id="sg-forms">Forms</h2>
+          <div class="row g-3">
+            <div class="col-12 col-md-6"><div class="pc-field"><label class="pc-label" for="sg-in">Input</label><input class="pc-input" id="sg-in" placeholder="Placeholder"></div></div>
+            <div class="col-12 col-md-6"><div class="pc-field"><label class="pc-label" for="sg-bad">Invalid</label><input class="pc-input" id="sg-bad" value="hina@" aria-invalid="true" aria-describedby="sg-bad-err"><span class="pc-error" id="sg-bad-err"><i class="bi bi-exclamation-circle" aria-hidden="true"></i><span>Enter a valid email address.</span></span></div></div>
+            <div class="col-12 col-md-6"><div class="pc-field"><label class="pc-label" for="sg-sel">Select</label><select class="pc-select" id="sg-sel"><option>Option</option></select></div></div>
+            <div class="col-12 col-md-6"><div class="pc-switch-row"><label for="sg-sw">Switch</label><input class="pc-switch" id="sg-sw" type="checkbox" role="switch" checked></div><label class="pc-check"><input type="checkbox" checked>Checkbox</label></div>
+          </div>
+        </section>
+
+        <section class="pc-card" aria-labelledby="sg-fb"><h2 class="pc-underline mb-3" id="sg-fb">Feedback</h2>
+          <div class="pc-stack-sm">
+            <div class="pc-notice"><i class="bi bi-info-circle" aria-hidden="true"></i><span>Info notice</span></div>
+            <div class="pc-notice" data-tone="success"><i class="bi bi-check-circle" aria-hidden="true"></i><span>Success notice</span></div>
+            <div class="pc-notice" data-tone="warn"><i class="bi bi-exclamation-diamond" aria-hidden="true"></i><span>Warning notice</span></div>
+            <div class="pc-notice" data-tone="danger"><i class="bi bi-exclamation-octagon" aria-hidden="true"></i><span>Danger notice</span></div>
+            <div><span class="pc-skeleton"></span><span class="pc-skeleton is-short"></span></div>
+            <div class="pc-progress" role="progressbar" aria-label="Example" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" data-sg-progress><span class="pc-progress-bar"></span></div>
+            <div class="d-flex flex-wrap gap-2"><button class="btn-pc-tint" type="button" data-sg-toast>Show toast</button><button class="btn-pc-tint" type="button" data-sg-dialog>Open dialog</button></div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+  <div data-include="partials/public_footer.html"></div>
+</body>
+</html>

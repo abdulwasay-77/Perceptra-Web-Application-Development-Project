@@ -3,66 +3,40 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Verify Email — Perceptra</title>
-  <link rel="icon" type="image/svg+xml" href="../../static/img/favicon.svg">
+  <title>Verify email · Perceptra</title>
+  <link rel="icon" href="../../static/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../static/vendor/bootstrap/bootstrap.min.css">
   <link rel="stylesheet" href="../../static/vendor/bootstrap-icons/bootstrap-icons.min.css">
-  <link rel="stylesheet" href="../../static/css/perceptra.css">
+  <link rel="stylesheet" href="../../static/css/tokens.css">
+  <link rel="stylesheet" href="../../static/css/base.css">
+  <link rel="stylesheet" href="../../static/css/components.css">
+  <link rel="stylesheet" href="../../static/css/layout.css">
+  <link rel="stylesheet" href="../../static/css/pages.css">
+  <link rel="stylesheet" href="../../static/css/motion.css">
+  <script type="module" src="../../static/js/pages/accounts.js" blocking="render"></script>
 </head>
-<body data-root="../.." data-layout="public" data-account-page="verify_email">
-  <div data-include="partials/public_nav.html"></div>
-
-  <main id="main-content" class="pc-auth-shell">
-    <section class="pc-auth-card" aria-labelledby="ve-heading">
-      <!-- Pending State -->
-      <div id="ve-pending-panel">
-        <div class="d-inline-flex align-items-center justify-content-center rounded-circle bg-primary-subtle text-primary mb-3" style="width: 48px; height: 48px;">
-          <i class="bi bi-envelope-check fs-4" aria-hidden="true"></i>
+<body data-layout="auth" data-root="../..">
+  <a class="pc-skip-link" href="#main-content">Skip to main content</a>
+  <div class="pc-auth">
+    <div data-include="partials/auth_header.html"></div>
+    <script src="../../static/js/core/include-cache.js"></script>
+    <main id="main-content" class="pc-auth-card" tabindex="-1">
+      <div class="pc-card text-center" data-auth-card>
+        <div data-state="verified">
+          <span class="pc-icon-square mx-auto mb-3"><i class="bi bi-envelope-check" aria-hidden="true"></i></span>
+          <h1>Email verified</h1>
+          <p class="pc-lead">You’re all set.</p>
+          <a class="btn-pc pc-btn-block" href="../monitoring/dashboard.html">Go to dashboard</a>
         </div>
-        <h1 id="ve-heading" class="h3 fw-bold mb-2">Check your inbox</h1>
-        <p class="text-secondary mb-3">
-          We sent a verification link to <strong id="ve-target-email">owner@newshop.example</strong>. Click the link inside the email to activate alerting.
-        </p>
-        <div class="d-grid gap-2 mb-3">
-          <button type="button" id="ve-resend-btn" class="btn btn-outline-secondary">Resend verification email</button>
-        </div>
-      </div>
-
-      <!-- Verified State (?view=verified) -->
-      <div id="ve-verified-panel" hidden>
-        <div class="d-inline-flex align-items-center justify-content-center rounded-circle bg-success-subtle text-success mb-3" style="width: 48px; height: 48px;">
-          <i class="bi bi-patch-check-fill fs-4" aria-hidden="true"></i>
-        </div>
-        <h2 class="h3 fw-bold mb-2">Email verified</h2>
-        <p class="text-secondary mb-3">
-          Your Perceptra account is active. Next step: pair your shop CCTV agent or connect a browser webcam.
-        </p>
-        <div class="d-grid gap-2">
-          <a data-url="monitoring:dashboard" href="#" class="btn btn-primary">Continue to dashboard</a>
-          <a data-url="accounts:login" href="#" class="btn btn-outline-secondary">Go to login</a>
+        <div data-state="expired" hidden>
+          <span class="pc-icon-square is-tint mx-auto mb-3"><i class="bi bi-hourglass-bottom" aria-hidden="true"></i></span>
+          <h1>Link expired</h1>
+          <p class="pc-lead">Verification links work for 24 hours.</p>
+          <button class="btn-pc pc-btn-block" type="button" data-resend>Send a new link</button>
         </div>
       </div>
-
-      <!-- Expired State (?view=expired) -->
-      <div id="ve-expired-panel" hidden>
-        <div class="d-inline-flex align-items-center justify-content-center rounded-circle bg-warning-subtle text-warning-emphasis mb-3" style="width: 48px; height: 48px;">
-          <i class="bi bi-clock-history fs-4" aria-hidden="true"></i>
-        </div>
-        <h2 class="h3 fw-bold mb-2">Verification link expired</h2>
-        <p class="text-secondary mb-3">
-          For security, verification links expire after 24 hours. Request a fresh link to finish verifying your email.
-        </p>
-        <div class="d-grid gap-2">
-          <button type="button" id="ve-request-fresh-btn" class="btn btn-primary">Send a fresh verification link</button>
-          <a data-url="accounts:signup" href="#" class="btn btn-outline-secondary">Back to sign up</a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <div data-include="partials/public_footer.html"></div>
-
-  <script src="../../static/vendor/bootstrap/bootstrap.bundle.min.js"></script>
-  <script type="module" src="../../static/js/pages/accounts/verify-email.js"></script>
+      <p class="pc-auth-foot"><a href="?state=expired">See expired state</a></p>
+    </main>
+  </div>
 </body>
 </html>

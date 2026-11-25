@@ -1,260 +1,61 @@
 /**
- * Perceptra Phase 1 — Role-Based Access Control (RBAC) Matrix & 403 View (F-05, Spec 11.4 Table 115)
- * Roles: owner, manager, operator, viewer, platform_admin
+ * Role permissions (Spec 11.4, Table 122 and core/permissions.py).
+ * Markup hooks:
+ *   data-perm="site.manage"          hide when not allowed
+ *   data-perm-disable="site.arm"     disable instead of hiding
+ *   data-role-only="viewer"          show only for that role
  */
+import { h, icon, $$ } from './dom.js';
+import * as store from './store.js';
 
-import { url } from './urls.js';
+const VIEWER = ['dashboard.view', 'incident.view', 'analytics.view', 'analytics.export'];
+const OPERATOR = ['dashboard.view', 'incident.view', 'incident.handle', 'live.view', 'evidence.view', 'ai.summary', 'analytics.view'];
+const MANAGER = ['dashboard.view', 'incident.view', 'incident.handle', 'incident.assign', 'live.view', 'evidence.view', 'evidence.share',
+  'ai.summary', 'site.manage', 'site.arm', 'team.manage', 'analytics.view', 'analytics.export'];
+const OWNER = [...MANAGER, 'evidence.legal_hold', 'team.owners', 'org.delete', 'billing.manage', 'org.settings', 'audit.view'];
 
 const ROLE_PERMISSIONS = {
-  owner: new Set([
-    'logged_in',
-    'owner',
-    'dashboard.view',
-    'incident.view',
-    'incidents.view',
-    'incident.act',
-    'incidents.act',
-    'live.view',
-    'cameras.live',
-    'clip.play',
-    'incident.assign',
-    'incidents.assign',
-    'incident.bulk_close',
-    'incident.ai_summary',
-    'incident.summary',
-    'incident.report',
-    'incident.share',
-    'incidents.share',
-    'incident.legal_hold',
-    'incidents.legal_hold',
-    'site.manage',
-    'sites.manage',
-    'sites.arm',
-    'cameras.manage',
-    'team.manage',
-    'billing.manage',
-    'org.manage',
-    'org.settings',
-    'audit.view',
-    'analytics.view',
-    'analytics.export'
-  ]),
-
-  manager: new Set([
-    'logged_in',
-    'manager',
-    'dashboard.view',
-    'incident.view',
-    'incidents.view',
-    'incident.act',
-    'incidents.act',
-    'live.view',
-    'cameras.live',
-    'clip.play',
-    'incident.assign',
-    'incidents.assign',
-    'incident.bulk_close',
-    'incident.ai_summary',
-    'incident.summary',
-    'incident.report',
-    'incident.share',
-    'incidents.share',
-    'site.manage',
-    'sites.manage',
-    'sites.arm',
-    'cameras.manage',
-    'team.manage',
-    'analytics.view',
-    'analytics.export'
-  ]),
-
-  operator: new Set([
-    'logged_in',
-    'operator',
-    'dashboard.view',
-    'incident.view',
-    'incidents.view',
-    'incident.act',
-    'incidents.act',
-    'live.view',
-    'cameras.live',
-    'clip.play',
-    'incident.ai_summary',
-    'incident.report',
-    'analytics.view'
-  ]),
-
-  viewer: new Set([
-    'logged_in',
-    'viewer',
-    'dashboard.view',
-    'incident.view',
-    'incidents.view',
-    'analytics.view',
-    'analytics.export'
-  ]),
-
-  platform_admin: new Set([
-    'logged_in',
-    'platform_admin',
-    'platform.admin',
-    'ops.view',
-    'models.manage',
-    'labelling.manage'
-  ])
+  viewer: new Set(VIEWER),
+  operator: new Set(OPERATOR),
+  manager: new Set(MANAGER),
+  owner: new Set(OWNER),
+  platform_admin: new Set(['ops.view'])
 };
 
-export const ROLE_LABELS = {
-  owner: 'Owner (Hina Khan)',
-  manager: 'Manager (Ali Raza)',
-  operator: 'Operator (Bilal Ahmed)',
-  viewer: 'Viewer (Sana Iqbal)',
-  platform_admin: 'Platform admin (Usman Tariq)'
-};
+export const ROLE_LABEL = { owner: 'Owner', manager: 'Manager', operator: 'Operator', viewer: 'Viewer', platform_admin: 'Platform admin' };
 
-/**
- * Check if a role has a specific permission (or comma-separated list of any allowed permissions).
- * @param {string} role
- * @param {string} permExpr
- * @returns {boolean}
- */
-export function can(role, permExpr) {
-  if (!permExpr) return true;
-  const set = ROLE_PERMISSIONS[role] || ROLE_PERMISSIONS.viewer;
-  const parts = String(permExpr)
-    .split(',')
-    .map((s) => s.trim())
-    .filter(Boolean);
-  if (parts.length === 0) return true;
-  return parts.some((p) => set.has(p));
+/** Does the role have every permission in a comma-separated list? */
+export function can(perm, role = store.role()) {
+  if (!perm) return true;
+  const set = ROLE_PERMISSIONS[role] || new Set();
+  return perm.split(',').map((p) => p.trim()).every((p) => set.has(p));
 }
 
-/**
- * Apply [data-perm], [data-perm-fallback], and [data-role-only] visibility across rootEl,
- * and enforce page-level body[data-perm] access control (rendering 403 state if forbidden).
- * @param {ParentNode} [rootEl=document]
- * @param {string} [role='owner']
- */
-export function applyPermissions(rootEl = document, role = 'owner') {
-  // 1. Toggle element-level permissions
-  rootEl.querySelectorAll('[data-perm]').forEach((el) => {
-    if (el === document.body) return;
-    const perm = el.getAttribute('data-perm');
-    const allowed = can(role, perm);
-    el.hidden = !allowed;
+export function canOps() {
+  return store.session().opsRole === 'platform_admin';
+}
+
+/** Apply data-perm hooks inside root. */
+export function apply(root = document, role = store.role()) {
+  $$('[data-perm]', root).forEach((el) => { el.hidden = !can(el.dataset.perm, role); });
+  $$('[data-perm-disable]', root).forEach((el) => {
+    const ok = can(el.dataset.permDisable, role);
+    el.disabled = !ok;
+    if (!ok) el.setAttribute('title', 'Your role can’t do this');
+    else el.removeAttribute('title');
   });
-
-  // 2. Toggle fallback elements shown only when a permission is NOT granted (e.g. read-only chips)
-  rootEl.querySelectorAll('[data-perm-fallback]').forEach((el) => {
-    const perm = el.getAttribute('data-perm-fallback');
-    const allowed = can(role, perm);
-    el.hidden = allowed;
-  });
-
-  // 3. Toggle role-specific elements (e.g. data-role-only="viewer")
-  rootEl.querySelectorAll('[data-role-only]').forEach((el) => {
-    const roles = el
-      .getAttribute('data-role-only')
-      .split(',')
-      .map((r) => r.trim());
-    el.hidden = !roles.includes(role);
-  });
-
-  // 4. Enforce page-level permission on body[data-perm]
-  const pagePerm = document.body?.dataset?.perm;
-  const mainEl = document.getElementById('main-content') || document.querySelector('main');
-  if (!pagePerm || !mainEl) return true;
-
-  // Store original page children once
-  if (!mainEl._originalNodes) {
-    mainEl._originalNodes = Array.from(mainEl.childNodes);
-  }
-
-  if (!can(role, pagePerm)) {
-    renderAccessDenied(mainEl, role, pagePerm);
-    return false;
-  }
-  if (mainEl.dataset.showing403 === 'true' && mainEl._originalNodes) {
-    mainEl.dataset.showing403 = 'false';
-    mainEl.replaceChildren(...mainEl._originalNodes);
-  }
-  return true;
+  $$('[data-role-only]', root).forEach((el) => { el.hidden = el.dataset.roleOnly !== role; });
 }
 
-const ROLE_SIMPLE_NAMES = {
-  owner: 'Owner',
-  manager: 'Manager',
-  operator: 'Operator',
-  viewer: 'Viewer',
-  platform_admin: 'Platform admin'
-};
-
-function resolvePageDisplayName(requiredPerm) {
-  const titleText = document.title.split('—')[0].split('·')[0].trim();
-  const map = {
-    'billing.manage': 'Billing',
-    'org.manage': 'Organisation settings',
-    'org.settings': 'Organisation settings',
-    'team.manage': 'Team',
-    'audit.view': 'Audit log',
-    'live.view': 'Live View',
-    'cameras.live': 'Live View',
-    'site.manage': titleText || 'Site management',
-    'sites.manage': titleText || 'Site management',
-    'ai.summary': 'Incident Report',
-    'incident.report': 'Incident Report',
-    'ops.access': 'Platform Administration',
-    'ops.view': 'Platform Administration'
-  };
-  return map[requiredPerm] || titleText || 'this page';
+/** Replace the main content with a 403 card. */
+export function denied(main, { perm, backHref, backLabel = 'Go to dashboard', onSwitch, switchLabel } = {}) {
+  main.replaceChildren(
+    h('section', { class: 'pc-card pc-denied', 'aria-labelledby': 'pc-denied-title' },
+      h('span', { class: 'pc-icon-square is-tint' }, icon('shield-lock')),
+      h('h1', { id: 'pc-denied-title', class: 'pc-section-title', text: 'You don’t have access to this page' }),
+      h('p', { class: 'pc-muted', text: `Your role (${ROLE_LABEL[store.role()] || 'Guest'}) doesn’t include ${perm || 'this permission'}.` }),
+      h('div', { class: 'd-flex flex-wrap gap-2 justify-content-center' },
+        backHref ? h('a', { class: 'btn-pc', href: backHref, text: backLabel }) : null,
+        onSwitch ? h('button', { class: 'btn-pc-tint', type: 'button', text: switchLabel || 'Switch role', onclick: onSwitch }) : null))
+  );
 }
-
-/**
- * Render the HTTP 403 Access Denied card inside mainEl (Section 5.9).
- * @param {HTMLElement} mainEl
- * @param {string} role
- * @param {string} requiredPerm
- */
-export function renderAccessDenied(mainEl, role, requiredPerm) {
-  mainEl.dataset.showing403 = 'true';
-
-  const card = document.createElement('section');
-  card.className = 'pc-card pc-access-denied';
-  card.setAttribute('aria-labelledby', 'pc-403-title');
-
-  const iconWrap = document.createElement('div');
-  iconWrap.className = 'pc-empty-icon mx-auto mb-3';
-  iconWrap.setAttribute('aria-hidden', 'true');
-  const icon = document.createElement('i');
-  icon.className = 'bi bi-shield-lock-fill';
-  iconWrap.appendChild(icon);
-
-  const badge = document.createElement('span');
-  badge.className = 'pc-badge pc-threat-critical mb-2';
-  badge.textContent = '⬣ HTTP 403 · Access Restricted';
-
-  const title = document.createElement('h1');
-  title.id = 'pc-403-title';
-  title.className = 'pc-page-title mb-2';
-  title.textContent = "You don't have access to this page";
-
-  const roleWord = ROLE_SIMPLE_NAMES[role] || role;
-  const pageWord = resolvePageDisplayName(requiredPerm);
-
-  const desc = document.createElement('p');
-  desc.className = 'pc-text-secondary mb-3 mx-auto';
-  desc.textContent = `Your role (${roleWord}) can't open ${pageWord}. Ask an owner if you need it.`;
-
-  const btnGroup = document.createElement('div');
-  btnGroup.className = 'd-flex flex-wrap justify-content-center gap-2 mt-4';
-
-  const backLink = document.createElement('a');
-  backLink.className = 'btn-pc';
-  backLink.href = url(role === 'platform_admin' ? 'ops:platform' : 'monitoring:dashboard');
-  backLink.textContent = 'Back to dashboard';
-
-  btnGroup.append(backLink);
-  card.append(iconWrap, badge, title, desc, btnGroup);
-  mainEl.replaceChildren(card);
-}
-

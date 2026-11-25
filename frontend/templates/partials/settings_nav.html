@@ -1,27 +1,8 @@
-<!-- Settings Horizontal Sub-Navigation Partial (Section 8.4 #22-#27) -->
-<nav class="pc-settings-nav" aria-label="Settings sections">
-  <a class="pc-settings-nav-link" data-settings-tab="profile" data-url="settings:profile" href="#">
-    <i class="bi bi-person-badge" aria-hidden="true"></i>
-    <span>Profile</span>
-  </a>
-  <a class="pc-settings-nav-link" data-settings-tab="notifications" data-url="settings:notifications" href="#">
-    <i class="bi bi-bell" aria-hidden="true"></i>
-    <span>Notifications</span>
-  </a>
-  <a class="pc-settings-nav-link" data-settings-tab="organisation" data-url="settings:organisation" data-perm="org.manage" href="#">
-    <i class="bi bi-building-gear" aria-hidden="true"></i>
-    <span>Organisation</span>
-  </a>
-  <a class="pc-settings-nav-link" data-settings-tab="team" data-url="settings:team" data-perm="team.manage" href="#">
-    <i class="bi bi-people" aria-hidden="true"></i>
-    <span>Team</span>
-  </a>
-  <a class="pc-settings-nav-link" data-settings-tab="billing" data-url="settings:billing" data-perm="billing.manage" href="#">
-    <i class="bi bi-credit-card" aria-hidden="true"></i>
-    <span>Billing</span>
-  </a>
-  <a class="pc-settings-nav-link" data-settings-tab="audit" data-url="settings:audit" data-perm="audit.view" href="#">
-    <i class="bi bi-shield-check" aria-hidden="true"></i>
-    <span>Audit log</span>
-  </a>
+<nav class="pc-tabs pc-settings-nav" aria-label="Settings">
+  <a class="pc-settings-link" data-route="profile" data-nav-item="settings-profile"><span class="pc-nav-indicator" aria-hidden="true"></span>Profile</a>
+  <a class="pc-settings-link" data-route="notifications" data-nav-item="settings-notifications"><span class="pc-nav-indicator" aria-hidden="true"></span>Alerts</a>
+  <a class="pc-settings-link" data-route="organisation" data-nav-item="settings-organisation" data-perm="org.settings"><span class="pc-nav-indicator" aria-hidden="true"></span>Organisation</a>
+  <a class="pc-settings-link" data-route="team" data-nav-item="settings-team" data-perm="team.manage"><span class="pc-nav-indicator" aria-hidden="true"></span>Team</a>
+  <a class="pc-settings-link" data-route="billing" data-nav-item="settings-billing" data-perm="billing.manage"><span class="pc-nav-indicator" aria-hidden="true"></span>Billing</a>
+  <a class="pc-settings-link" data-route="audit" data-nav-item="settings-audit" data-perm="audit.view"><span class="pc-nav-indicator" aria-hidden="true"></span>Audit log</a>
 </nav>

@@ -1,0 +1,32 @@
+<header class="pc-topbar">
+  <a class="pc-topbar-brand" data-route="ops">
+    <span class="pc-brand-mark"><img data-src="static/img/logo.svg" alt="" width="18" height="18"></span>
+    <span><strong>Perceptra</strong><small>Platform</small></span>
+  </a>
+  <span class="pc-chip is-cyan d-none d-lg-inline-flex"><i class="bi bi-shield-check" aria-hidden="true"></i>Staff area</span>
+  <div class="pc-topbar-end">
+    <button class="pc-icon-btn d-lg-none" type="button" aria-label="Platform menu" aria-haspopup="dialog" data-ops-menu-open><i class="bi bi-list" aria-hidden="true"></i></button>
+    <div class="pc-dropdown">
+      <button class="pc-user-btn" type="button" aria-expanded="false" aria-haspopup="menu" aria-controls="pc-ops-user-menu" aria-label="Account menu" data-dropdown>
+        <span class="pc-avatar">UT</span>
+        <span class="pc-user-text"><strong>Usman Tariq</strong><small>Platform admin</small></span>
+        <i class="bi bi-chevron-down" aria-hidden="true"></i>
+      </button>
+      <div class="pc-menu" id="pc-ops-user-menu" role="menu">
+        <a class="pc-menu-item" role="menuitem" data-route="dashboard"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>Customer app</a>
+        <a class="pc-menu-item" role="menuitem" data-route="login"><i class="bi bi-box-arrow-right" aria-hidden="true"></i>Log out</a>
+      </div>
+    </div>
+  </div>
+</header>
+<dialog class="pc-sheet" aria-label="Platform menu" data-ops-sheet>
+  <span class="pc-sheet-handle" aria-hidden="true"></span>
+  <ul class="pc-sheet-nav">
+    <li><a data-route="ops"><i class="bi bi-speedometer2" aria-hidden="true"></i>Platform</a></li>
+    <li><a data-route="ops_usage"><i class="bi bi-stars" aria-hidden="true"></i>AI usage</a></li>
+    <li><a data-route="ops_models"><i class="bi bi-diagram-3" aria-hidden="true"></i>Model Lab</a></li>
+    <li><a data-route="ops_labelling"><i class="bi bi-tags" aria-hidden="true"></i>Labelling</a></li>
+    <li><a data-route="ops_admin"><i class="bi bi-database" aria-hidden="true"></i>Django admin</a></li>
+  </ul>
+  <button class="btn-pc-tint pc-btn-block mt-2" type="button" data-dialog-close>Close</button>
+</dialog>

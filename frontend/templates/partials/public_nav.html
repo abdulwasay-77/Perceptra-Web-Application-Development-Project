@@ -1,37 +1,33 @@
 <header class="pc-public-nav">
-  <div class="container">
-    <nav class="d-flex flex-wrap align-items-center justify-content-between gap-3" aria-label="Public navigation">
-      <a data-url="public:landing" href="#"
-        class="d-inline-flex align-items-center gap-2 text-decoration-none">
-        <span class="pc-brand-mark" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z" />
-            <circle cx="12" cy="11" r="3" />
-          </svg>
-        </span>
-        <span class="pc-brand-name text-dark">Perceptra</span>
-      </a>
-
-      <ul class="d-none d-md-flex align-items-center gap-4 list-unstyled mb-0" role="list">
-        <li>
-          <a data-nav-item="landing" data-url="public:landing" href="#"
-            class="text-decoration-none fw-semibold pc-text-secondary">Product</a>
-        </li>
-        <li>
-          <a data-nav-item="pricing" data-url="public:pricing" href="#"
-            class="text-decoration-none fw-semibold pc-text-secondary">Pricing</a>
-        </li>
-        <li>
-          <a data-nav-item="verify" data-url="public:verify" href="#"
-            class="text-decoration-none fw-semibold pc-text-secondary">Verify Evidence</a>
-        </li>
+  <div class="pc-public-nav-inner">
+    <a class="pc-brand is-dark" data-route="landing">
+      <span class="pc-brand-mark"><img data-src="static/img/logo.svg" alt="" width="20" height="20"></span>
+      <span class="pc-brand-name">Perceptra</span>
+    </a>
+    <nav aria-label="Site">
+      <ul class="pc-public-links">
+        <li><a data-route="landing" data-nav-item="landing">Product</a></li>
+        <li><a data-route="pricing" data-nav-item="pricing">Pricing</a></li>
+        <li><a data-route="verify" data-nav-item="verify">Verify evidence</a></li>
       </ul>
-
-      <div class="d-flex align-items-center gap-2" data-public-auth-actions>
-        <a data-url="accounts:login" href="#" class="btn-pc-tint">Log in</a>
-        <a data-url="accounts:signup" href="#" class="btn-pc">Start free trial</a>
-      </div>
     </nav>
+    <div class="pc-public-cta">
+      <a class="btn-pc-tint" data-route="login">Log in</a>
+      <a class="btn-pc" data-route="signup">Start free trial</a>
+    </div>
+    <button class="pc-icon-btn pc-public-toggle" type="button" aria-expanded="false" aria-controls="pc-public-mobile" aria-label="Open menu" data-public-toggle>
+      <i class="bi bi-list" aria-hidden="true" data-toggle-icon></i>
+    </button>
+  </div>
+  <div class="pc-public-mobile pc-expand" id="pc-public-mobile" data-public-menu>
+    <div>
+      <div class="pc-public-mobile-inner">
+        <a data-route="landing">Product</a>
+        <a data-route="pricing">Pricing</a>
+        <a data-route="verify">Verify evidence</a>
+        <a class="btn-pc-tint mt-2" data-route="login">Log in</a>
+        <a class="btn-pc" data-route="signup">Start free trial</a>
+      </div>
+    </div>
   </div>
 </header>

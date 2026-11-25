@@ -1,17 +1,11 @@
-PERCEPTRA — NIGHTLY SECURITY DIGEST (2026-12-04)
+Subject: Your Perceptra summary · Fri 4 Dec
+From: Perceptra Alerts
 
-Organisation: Al-Noor Mobile & Electronics
-Window      : 2026-12-03 22:00 to 2026-12-04 08:00 PKT
+Yesterday at a glance
 
-Summary:
-- Cameras Online   : 4 / 5
-- Critical Events  : 1 unresolved (INC-0042)
-- False Alarms Blocked by AI Escalation: 4
+Incidents: {{ total }}
+Critical and high: {{ urgent }}
+False alarms: {{ false_alarms }}
+Cameras offline now: {{ offline }}
 
-Sites:
-1. Saddar branch (Karachi): 3/3 online, 3 events (1 critical)
-2. Clifton showroom       : 1/2 online, 2 events
-3. Korangi warehouse      : Armed & clear, 2 AI-filtered benign events
-
-Open Dashboard:
-https://app.perceptra.pk/monitoring/dashboard/
+{{ dashboard_url }}

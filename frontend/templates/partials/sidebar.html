@@ -1,0 +1,36 @@
+<aside class="pc-sidebar" aria-label="Sidebar">
+  <a class="pc-brand" data-route="dashboard">
+    <span class="pc-brand-mark"><img data-src="static/img/logo.svg" alt="" width="20" height="20"></span>
+    <span class="pc-brand-name">Perceptra</span>
+  </a>
+
+  <div class="pc-dropdown">
+    <button class="pc-switcher" type="button" aria-expanded="false" aria-haspopup="menu" aria-controls="pc-site-menu" data-dropdown>
+      <i class="bi bi-pin-map-fill" aria-hidden="true"></i>
+      <span class="pc-switcher-text">
+        <small class="pc-clamp-1" data-bind="org-name">Al-Noor Mobile &amp; Electronics</small>
+        <strong class="pc-clamp-1" data-bind="site-name">Saddar branch</strong>
+      </span>
+      <i class="bi bi-chevron-down pc-switcher-chevron" aria-hidden="true"></i>
+    </button>
+    <div class="pc-menu is-left" id="pc-site-menu" role="menu" aria-label="Choose a site" data-site-menu></div>
+  </div>
+
+  <nav aria-label="Main menu">
+    <ul class="pc-nav">
+      <li><a class="pc-nav-link" data-route="dashboard" data-nav-item="dashboard"><span class="pc-nav-indicator" aria-hidden="true"></span><i class="bi bi-grid-1x2" aria-hidden="true"></i>Dashboard</a></li>
+      <li><a class="pc-nav-link" data-route="camera_wall" data-nav-item="cameras"><span class="pc-nav-indicator" aria-hidden="true"></span><i class="bi bi-camera-video" aria-hidden="true"></i>Cameras</a></li>
+      <li><a class="pc-nav-link" data-route="incident_list" data-nav-item="incidents"><span class="pc-nav-indicator" aria-hidden="true"></span><i class="bi bi-shield-exclamation" aria-hidden="true"></i>Incidents<span class="pc-count" data-open-count hidden></span></a></li>
+      <li><a class="pc-nav-link" data-route="site_list" data-nav-item="sites"><span class="pc-nav-indicator" aria-hidden="true"></span><i class="bi bi-building" aria-hidden="true"></i>Sites</a></li>
+      <li><a class="pc-nav-link" data-route="analytics" data-nav-item="analytics"><span class="pc-nav-indicator" aria-hidden="true"></span><i class="bi bi-bar-chart-line" aria-hidden="true"></i>Analytics</a></li>
+      <li><a class="pc-nav-link" data-route="profile" data-nav-item="settings"><span class="pc-nav-indicator" aria-hidden="true"></span><i class="bi bi-gear" aria-hidden="true"></i>Settings</a></li>
+    </ul>
+  </nav>
+
+  <div class="pc-plan-card" data-plan-card>
+    <div class="pc-plan-row"><strong data-bind="plan-name">Business plan</strong><span data-bind="plan-state">Active</span></div>
+    <div class="pc-progress is-night" role="progressbar" aria-label="Cameras used" aria-valuemin="0" data-plan-meter><span class="pc-progress-bar"></span></div>
+    <div class="pc-plan-row pc-small"><span>Cameras</span><span class="pc-num" data-bind="plan-usage">6 of 12</span></div>
+    <a class="btn-pc pc-btn-block mt-3" data-route="billing" data-perm="billing.manage"><i class="bi bi-lightning-charge" aria-hidden="true"></i>Upgrade plan</a>
+  </div>
+</aside>

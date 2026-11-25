@@ -1,256 +1,63 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Platform Operations · Perceptra Ops</title>
-  <link rel="icon" type="image/svg+xml" href="../../static/img/favicon.svg" />
-  <link rel="stylesheet" href="../../static/vendor/bootstrap/bootstrap.min.css" />
-  <link rel="stylesheet" href="../../static/vendor/bootstrap-icons/bootstrap-icons.min.css" />
-  <link rel="stylesheet" href="../../static/css/perceptra.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Platform · Perceptra</title>
+  <link rel="icon" href="../../static/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../static/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="../../static/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../../static/css/tokens.css">
+  <link rel="stylesheet" href="../../static/css/base.css">
+  <link rel="stylesheet" href="../../static/css/components.css">
+  <link rel="stylesheet" href="../../static/css/layout.css">
+  <link rel="stylesheet" href="../../static/css/pages.css">
+  <link rel="stylesheet" href="../../static/css/motion.css">
+  <script src="../../static/vendor/chartjs/chart.umd.min.js" defer></script>
+  <script type="module" src="../../static/js/pages/ops-platform.js" blocking="render"></script>
 </head>
-<body data-root="../.." data-layout="ops" data-nav="platform" data-perm="ops.view">
+<body data-layout="ops" data-root="../.." data-nav="ops">
   <a class="pc-skip-link" href="#main-content">Skip to main content</a>
-
   <div class="pc-shell">
     <div data-include="partials/ops_sidebar.html"></div>
-
     <div class="pc-main">
-      <div data-include="partials/app_topbar.html"></div>
-      <div data-include="partials/alert_bar.html"></div>
-
+      <div data-include="partials/ops_topbar.html"></div>
+      <script src="../../static/js/core/include-cache.js"></script>
       <main id="main-content" class="pc-content" tabindex="-1">
-        <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 mb-4">
-          <div>
-            <nav aria-label="Breadcrumb">
-              <ol class="breadcrumb small mb-1">
-                <li class="breadcrumb-item text-secondary">Ops Console</li>
-                <li class="breadcrumb-item active" aria-current="page">Platform Overview</li>
-              </ol>
-            </nav>
-            <h1 class="h2 fw-bold mb-1">Platform Operations</h1>
-            <p class="text-secondary mb-0">
-              Cross-tenant fleet health, edge tunnel uptime, hourly alert volume, and background job queues.
-            </p>
+        <div class="pc-page-head">
+          <div><h1>Platform</h1><p data-ops-time></p></div>
+          <div class="pc-page-actions"><a class="btn-pc-tint" href="#health"><i class="bi bi-heart-pulse" aria-hidden="true"></i>Health</a></div>
+        </div>
+        <div class="row g-3 mb-4" data-ops-kpis></div>
+        <div class="row g-4">
+          <div class="col-12 col-xl-8">
+            <section class="pc-card h-100" aria-labelledby="aph-title">
+              <div class="pc-card-head"><h2 class="pc-underline" id="aph-title">Alerts per hour</h2><button class="pc-link" type="button" aria-expanded="false" aria-controls="tbl-aph" data-show-data="aph">Show data</button></div>
+              <div class="pc-chart"><canvas role="img" aria-label="Alerts per hour, last 24 hours. Data table available." data-chart="aph"></canvas></div>
+              <div class="pc-expand" id="tbl-aph" data-table-wrap="aph"><div><table class="pc-table mt-3" data-table="aph"></table></div></div>
+            </section>
           </div>
-          <div class="d-flex flex-wrap gap-2 flex-shrink-0">
-            <a data-url="ops:usage" href="#" class="btn btn-outline-secondary">
-              <i class="bi bi-cpu me-1"></i> AI Usage &amp; Cost
-            </a>
-            <a data-url="ops:models" href="#" class="btn btn-primary">
-              <i class="bi bi-diagram-3 me-1"></i> Open Model Lab
-            </a>
+          <div class="col-12 col-xl-4">
+            <section class="pc-card h-100" id="health" aria-labelledby="health-title" tabindex="-1">
+              <h2 class="pc-underline mb-3" id="health-title">Health</h2>
+              <ul class="pc-list" data-health></ul>
+            </section>
+          </div>
+          <div class="col-12">
+            <section class="pc-card is-flush" aria-labelledby="fail-title">
+              <div class="pc-card-head"><h2 class="pc-underline" id="fail-title">Failed jobs and notifications</h2></div>
+              <div class="pc-table-wrap"><table class="pc-table is-stack"><thead><tr><th scope="col">Task</th><th scope="col">Organisation</th><th scope="col">Error</th><th scope="col">Time</th><th scope="col"><span class="pc-sr-only">Retry</span></th></tr></thead><tbody data-failed></tbody></table></div>
+            </section>
+          </div>
+          <div class="col-12">
+            <section class="pc-card is-flush" aria-labelledby="orgs-title">
+              <div class="pc-card-head"><h2 class="pc-underline" id="orgs-title">Organisations</h2></div>
+              <div class="pc-table-wrap"><table class="pc-table is-stack"><thead><tr><th scope="col">Organisation</th><th scope="col">Plan</th><th scope="col" class="is-num">Cameras online</th><th scope="col" class="is-num">Alerts (7 days)</th><th scope="col">Status</th></tr></thead><tbody data-orgs></tbody></table></div>
+            </section>
           </div>
         </div>
-
-        <!-- Cluster KPI Row -->
-        <section aria-label="Platform KPIs" class="row g-3 mb-4">
-          <div class="col-6 col-xl-3">
-            <div class="pc-card h-100">
-              <div class="d-flex align-items-center justify-content-between mb-2">
-                <span class="pc-kpi-label">Organisations</span>
-                <span class="pc-kpi-icon" style="background: rgba(79,70,229,0.1); color: var(--pc-night-indigo);">
-                  <i class="bi bi-buildings"></i>
-                </span>
-              </div>
-              <div class="pc-kpi-value" id="kpi-orgs-count">4</div>
-              <div class="small text-secondary mt-1" id="kpi-orgs-meta">3 active · 1 trial</div>
-            </div>
-          </div>
-
-          <div class="col-6 col-xl-3">
-            <div class="pc-card h-100">
-              <div class="d-flex align-items-center justify-content-between mb-2">
-                <span class="pc-kpi-label">Active Agents</span>
-                <span class="pc-kpi-icon" style="background: rgba(2,122,72,0.1); color: var(--pc-success);">
-                  <i class="bi bi-hdd-network"></i>
-                </span>
-              </div>
-              <div class="pc-kpi-value" id="kpi-agents-count">7 / 7</div>
-              <div class="small text-secondary mt-1" id="kpi-agents-meta">1 degraded tunnel (Saddar)</div>
-            </div>
-          </div>
-
-          <div class="col-6 col-xl-3">
-            <div class="pc-card h-100">
-              <div class="d-flex align-items-center justify-content-between mb-2">
-                <span class="pc-kpi-label">Cameras Online</span>
-                <span class="pc-kpi-icon" style="background: rgba(14,165,233,0.12); color: #0369a1;">
-                  <i class="bi bi-camera-video"></i>
-                </span>
-              </div>
-              <div class="pc-kpi-value" id="kpi-cameras-count">21 / 23</div>
-              <div class="small text-secondary mt-1" id="kpi-cameras-meta">2 offline across sites</div>
-            </div>
-          </div>
-
-          <div class="col-6 col-xl-3">
-            <div class="pc-card h-100">
-              <div class="d-flex align-items-center justify-content-between mb-2">
-                <span class="pc-kpi-label">Alerts / Hour (Peak)</span>
-                <span class="pc-kpi-icon" style="background: rgba(180,35,24,0.1); color: var(--pc-critical);">
-                  <i class="bi bi-activity"></i>
-                </span>
-              </div>
-              <div class="pc-kpi-value" id="kpi-alerts-count">64 / hr</div>
-              <div class="small text-secondary mt-1" id="kpi-alerts-meta">108 alerts logged in 30d</div>
-            </div>
-          </div>
-        </section>
-
-        <!-- Alerts/Hour Chart + Django Admin Placeholder -->
-        <section class="row g-4 mb-4">
-          <div class="col-xl-8">
-            <div class="pc-card h-100">
-              <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
-                <div>
-                  <h2 class="h5 fw-bold mb-0">Alerts &amp; AI Escalations per Hour</h2>
-                  <p class="small text-secondary mb-0">Rolling 24-hour ingestion across all active edge sites (PKT)</p>
-                </div>
-                <button
-                  type="button"
-                  id="ops-alerts-table-toggle"
-                  class="btn btn-sm btn-outline-secondary"
-                  aria-expanded="false"
-                  aria-controls="ops-alerts-table-wrap"
-                >
-                  Show data
-                </button>
-              </div>
-              <div class="pc-chart-wrap" style="height: 270px;">
-                <canvas id="ops-alerts-chart" aria-label="Line chart of cluster alerts and AI escalations per hour"></canvas>
-              </div>
-              <div id="ops-alerts-table-wrap" class="table-responsive mt-3" hidden>
-                <table id="ops-alerts-table" class="table table-sm pc-table mb-0"></table>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-xl-4">
-            <div class="pc-card h-100 d-flex flex-column justify-content-between" style="border-left: 4px solid var(--pc-night-indigo);">
-              <div>
-                <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
-                  <span class="pc-pill pc-pill--neutral">
-                    <i class="bi bi-sliders"></i> Superadmin Only
-                  </span>
-                  <span class="small font-monospace text-secondary">/ops/admin/</span>
-                </div>
-                <h2 class="h5 fw-bold mb-2">Django Admin Portal</h2>
-                <p class="small text-secondary mb-3">
-                  Scoped database administration for <strong>Platform Superadmins</strong>. Enforces WebAuthn / TOTP re-verification and immutable audit logging on every record inspection.
-                </p>
-                <ul class="list-unstyled small text-secondary d-grid gap-2 mb-4">
-                  <li><i class="bi bi-check2-circle text-success me-1"></i> Tenant quotas, plan overrides &amp; invoice adjustments</li>
-                  <li><i class="bi bi-check2-circle text-success me-1"></i> Edge agent certificate revocation &amp; key rotation</li>
-                  <li><i class="bi bi-shield-lock text-primary me-1"></i> Break-glass tenant support (ticket ID required)</li>
-                </ul>
-              </div>
-              <div class="d-grid gap-2">
-                <a data-url="ops:admin" href="#" class="btn btn-outline-primary">
-                  <i class="bi bi-box-arrow-up-right me-1"></i> Open Django Admin
-                </a>
-                <span class="small text-secondary text-center">Django admin opens here when the server is running.</span>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- Organisations Table -->
-        <section id="orgs-section" class="pc-card mb-4" aria-labelledby="orgs-heading">
-          <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 mb-3">
-            <div>
-              <h2 id="orgs-heading" class="h5 fw-bold mb-0">Customer Organisations</h2>
-              <p class="small text-secondary mb-0">Plan tiers, camera online ratio, 30-day alerts, and federated training consent</p>
-            </div>
-            <div class="d-flex flex-wrap gap-2">
-              <label class="visually-hidden" for="ops-org-search">Search organisations</label>
-              <input
-                type="search"
-                id="ops-org-search"
-                class="form-control form-control-sm"
-                placeholder="Search org or city…"
-                style="min-width: 190px; min-height: 44px;"
-              />
-              <label class="visually-hidden" for="ops-org-plan">Filter by plan</label>
-              <select id="ops-org-plan" class="form-select" style="width: auto; min-width: 140px; min-height: 44px;">
-                <option value="all">All Plans</option>
-                <option value="business">Business</option>
-                <option value="starter">Starter</option>
-                <option value="trial">Trial</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="table-responsive">
-            <table class="table pc-table align-middle mb-0">
-              <thead>
-                <tr>
-                  <th scope="col">Organisation</th>
-                  <th scope="col">Plan</th>
-                  <th scope="col">Cameras</th>
-                  <th scope="col">30d Alerts</th>
-                  <th scope="col">30d AI Calls</th>
-                  <th scope="col">Training Opt-In</th>
-                  <th scope="col">Status</th>
-                  <th scope="col" class="text-end">Details</th>
-                </tr>
-              </thead>
-              <tbody id="ops-orgs-tbody"></tbody>
-            </table>
-          </div>
-        </section>
-
-        <!-- Platform Health: Failed Jobs & Notifications -->
-        <section id="health-section" class="mb-4" aria-labelledby="health-heading">
-          <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
-            <div class="d-flex align-items-center gap-2">
-              <h2 id="health-heading" class="h5 fw-bold mb-0">Platform Health &amp; Dead-Letter Queues</h2>
-              <span id="ops-health-badge" class="pc-pill pc-pill--warning">5 requiring attention</span>
-            </div>
-            <button type="button" id="ops-retry-all-btn" class="btn btn-sm btn-outline-primary">
-              <i class="bi bi-arrow-clockwise me-1"></i> Retry All Failed
-            </button>
-          </div>
-
-          <div class="row g-4">
-            <div class="col-lg-6">
-              <div class="pc-card h-100">
-                <h3 class="h6 fw-bold mb-1">Failed Celery &amp; Media Jobs</h3>
-                <p class="small text-secondary mb-3">FFmpeg clip packaging, keyframe uploads, and rule sync workers</p>
-                <div id="ops-failed-jobs-list" class="list-group list-group-flush"></div>
-              </div>
-            </div>
-            <div class="col-lg-6">
-              <div class="pc-card h-100">
-                <h3 class="h6 fw-bold mb-1">Failed Notification Deliveries</h3>
-                <p class="small text-secondary mb-3">Alert email &amp; digest bounces awaiting backoff retry</p>
-                <div id="ops-failed-notif-list" class="list-group list-group-flush"></div>
-              </div>
-            </div>
-          </div>
-        </section>
       </main>
     </div>
   </div>
-
-  <!-- Inspect Organisation Dialog -->
-  <dialog id="ops-org-dialog" class="pc-dialog" closedby="any" aria-labelledby="ops-org-dialog-title">
-    <div class="pc-dialog-header d-flex align-items-center justify-content-between gap-2">
-      <h2 id="ops-org-dialog-title" class="h5 fw-bold mb-0">Organisation Details</h2>
-      <button type="button" class="btn btn-sm btn-outline-secondary" data-close-dialog="cancel" aria-label="Close">
-        <i class="bi bi-x-lg"></i>
-      </button>
-    </div>
-    <div id="ops-org-dialog-body" class="pc-dialog-body"></div>
-    <div class="pc-dialog-footer d-flex justify-content-end gap-2">
-      <button type="button" class="btn btn-primary" data-close-dialog="close" autofocus>Close</button>
-    </div>
-  </dialog>
-
-  <div data-include="partials/app_bottom_nav.html"></div>
-
-  <script src="../../static/vendor/bootstrap/bootstrap.bundle.min.js"></script>
-  <script src="../../static/vendor/chartjs/chart.umd.min.js"></script>
-  <script type="module" src="../../static/js/pages/ops/platform.js"></script>
 </body>
 </html>

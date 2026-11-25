@@ -3,364 +3,120 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Perceptra — Real-Time AI Threat Detection for CCTV &amp; Webcams</title>
-  <link rel="icon" type="image/svg+xml" href="../../static/img/favicon.svg">
+  <title>AI security for your cameras · Perceptra</title>
+  <link rel="icon" href="../../static/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../static/vendor/bootstrap/bootstrap.min.css">
   <link rel="stylesheet" href="../../static/vendor/bootstrap-icons/bootstrap-icons.min.css">
-  <link rel="stylesheet" href="../../static/css/perceptra.css">
+  <link rel="stylesheet" href="../../static/css/tokens.css">
+  <link rel="stylesheet" href="../../static/css/base.css">
+  <link rel="stylesheet" href="../../static/css/components.css">
+  <link rel="stylesheet" href="../../static/css/layout.css">
+  <link rel="stylesheet" href="../../static/css/pages.css">
+  <link rel="stylesheet" href="../../static/css/motion.css">
+  <script type="module" src="../../static/js/pages/public-landing.js" blocking="render"></script>
 </head>
-<body data-root="../.." data-layout="public" data-nav="landing">
+<body data-layout="public" data-root="../.." data-nav="landing">
+  <a class="pc-skip-link" href="#main-content">Skip to main content</a>
   <div data-include="partials/public_nav.html"></div>
-
-  <main id="main-content">
-    <!-- Hero -->
-    <section class="pc-hero" aria-labelledby="ld-hero-heading">
-      <div class="container">
-        <div class="row g-4 align-items-center">
-          <div class="col-lg-6">
-            <span class="pc-hero-badge mb-3">
-              <i class="bi bi-shield-check" aria-hidden="true"></i>
-              Edge-first CCTV &amp; Browser Webcam AI
-            </span>
-            <h1 id="ld-hero-heading" class="pc-hero-title mb-3">
-              See danger the moment it starts.
-            </h1>
-            <p class="pc-hero-lead mb-4">
-              Perceptra spots weapons, counter robberies, fighting, and after-hours intrusion in real time &mdash; alerting you with a verifiable 10-second clip while continuous footage stays on your shop PC.
-            </p>
-            <div class="d-flex flex-wrap gap-2 mb-4">
-              <a data-url="accounts:signup" href="#" class="btn btn-primary btn-lg px-4 d-inline-flex align-items-center gap-2">
-                <i class="bi bi-rocket-takeoff" aria-hidden="true"></i>
-                Start free trial
-              </a>
-              <a href="#how-it-works" class="btn btn-outline-light btn-lg px-4 d-inline-flex align-items-center gap-2">
-                <i class="bi bi-play-circle" aria-hidden="true"></i>
-                See how it works
-              </a>
-              <a href="#camera-modes" class="btn btn-link text-light text-decoration-none d-inline-flex align-items-center gap-2 px-2">
-                <i class="bi bi-webcam" aria-hidden="true"></i>
-                Try webcam mode
-              </a>
-            </div>
-            <div class="d-flex flex-wrap gap-4 small text-light opacity-75">
-              <span><i class="bi bi-check-circle-fill text-success me-1" aria-hidden="true"></i> Works with Hikvision, Dahua &amp; ONVIF RTSP</span>
-              <span><i class="bi bi-check-circle-fill text-success me-1" aria-hidden="true"></i> SHA-256 tamper-evident clips</span>
-            </div>
+  <script src="../../static/js/core/include-cache.js"></script>
+  <main id="main-content" tabindex="-1">
+    <section class="pc-hero" aria-labelledby="hero-title">
+      <div class="pc-wrap pc-hero-grid">
+        <div class="pc-hero-copy" data-hero-copy>
+          <span class="pc-hero-eyebrow"><i class="bi bi-shield-check" aria-hidden="true"></i>AI security for CCTV and webcams</span>
+          <h1 id="hero-title">See danger the moment it starts.</h1>
+          <p>Perceptra watches your cameras and alerts you in seconds, with the clip to prove it.</p>
+          <div class="pc-hero-cta">
+            <a class="btn-pc-on" href="../accounts/signup.html"><i class="bi bi-rocket-takeoff" aria-hidden="true"></i>Start free trial</a>
+            <a class="btn-pc-on-ghost" href="pricing.html">See pricing</a>
           </div>
-
-          <div class="col-lg-6">
-            <div class="pc-hero-stage">
-              <div class="pc-hero-stage-header">
-                <div class="d-flex align-items-center gap-2 small text-light">
-                  <span class="badge text-bg-danger" id="ld-hero-level-badge">CRITICAL · 81%</span>
-                  <span class="fw-semibold" id="ld-hero-cam-label">Saddar branch · Cash counter</span>
-                </div>
-                <span class="small text-secondary font-monospace" id="ld-hero-rule-label">Rule R-ROB-2 · 21:42:07 PKT</span>
-              </div>
-              <div class="ratio ratio-16x9 bg-dark">
-                <canvas id="ld-hero-canvas" width="720" height="405" aria-label="Illustrated surveillance canvas preview demonstrating AI detection bounding boxes and skeleton pose overlay"></canvas>
-              </div>
-              <div class="pc-scene-tabs" role="group" aria-label="Preview threat scenario">
-                <button type="button" class="pc-scene-tab is-active" data-hero-preset="cash_counter_robbery" aria-pressed="true">
-                  <i class="bi bi-exclamation-octagon me-1" aria-hidden="true"></i>
-                  Counter robbery
-                </button>
-                <button type="button" class="pc-scene-tab" data-hero-preset="entrance_weapon" aria-pressed="false">
-                  <i class="bi bi-shield-exclamation me-1" aria-hidden="true"></i>
-                  Weapon at entrance
-                </button>
-                <button type="button" class="pc-scene-tab" data-hero-preset="webcam" aria-pressed="false">
-                  <i class="bi bi-laptop me-1" aria-hidden="true"></i>
-                  Webcam counter mode
-                </button>
-              </div>
-            </div>
-          </div>
+          <p class="pc-hero-note">14 days free · No card needed</p>
         </div>
+        <figure class="pc-hero-scene" aria-label="Example detection on a cash counter camera">
+          <div class="pc-hero-frame">
+            <canvas width="960" height="540" aria-hidden="true" data-hero-canvas></canvas>
+            <div class="pc-live-top">
+              <span class="pc-threat is-solid" data-level="critical"><span aria-hidden="true">⬣</span>CRITICAL</span>
+              <span class="pc-chip is-night">Possible robbery · Cash counter</span>
+            </div>
+          </div>
+          <figcaption class="pc-sr-only">A camera view with two people; one holds a pistol at the cash counter. Perceptra marks it critical.</figcaption>
+        </figure>
       </div>
     </section>
 
-    <!-- 3-Step How It Works -->
-    <section id="how-it-works" class="pc-section" aria-labelledby="ld-how-heading">
-      <div class="container">
-        <div class="d-flex flex-column flex-md-row align-items-md-end justify-content-between gap-2 mb-4">
+    <section class="pc-public-section" id="how-it-works" aria-labelledby="how-title" data-reveal>
+      <div class="pc-wrap">
+        <div class="pc-section-head is-center">
+          <h2 id="how-title">How it works</h2>
+        </div>
+        <ol class="pc-how" data-how>
+          <li><span class="pc-how-num">1</span><h3>Connect a camera</h3><p>Pair your CCTV recorder or use any webcam.</p></li>
+          <li><span class="pc-how-num">2</span><h3>Draw zones</h3><p>Mark the counter, doors and areas to ignore.</p></li>
+          <li><span class="pc-how-num">3</span><h3>Get alerts with proof</h3><p>Dashboard, browser and email, with a 10-second clip.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="pc-public-section is-white" aria-labelledby="threat-title" data-reveal>
+      <div class="pc-wrap">
+        <div class="pc-section-head is-center">
+          <h2 id="threat-title">What it catches</h2>
+        </div>
+        <div class="row g-3" data-threats></div>
+      </div>
+    </section>
+
+    <section class="pc-public-section" aria-labelledby="modes-title" data-reveal>
+      <div class="pc-wrap">
+        <div class="pc-modes">
           <div>
-            <p class="text-uppercase fw-semibold small text-primary mb-1">How Perceptra works</p>
-            <h2 id="ld-how-heading" class="h2 fw-bold mb-0">From camera plug-in to verified alerts in three steps</h2>
-          </div>
-        </div>
-        <div class="row g-3">
-          <div class="col-md-4">
-            <div class="pc-card h-100 p-4">
-              <div class="d-flex align-items-center gap-3 mb-3">
-                <span class="pc-step-num" aria-hidden="true">01</span>
-                <h3 class="h5 fw-bold mb-0">Connect CCTV or webcam</h3>
-              </div>
-              <p class="text-secondary mb-0">
-                Pair the lightweight Agent on your shop Windows PC using an 8-character one-time code, or open Browser Webcam Mode directly from any laptop with zero installs.
-              </p>
+            <h2 id="modes-title" class="pc-modes-title">Works with what you have</h2>
+            <div class="pc-seg mt-3" role="tablist" aria-label="Camera mode" data-modes>
+              <button type="button" role="tab" id="mode-cctv" aria-controls="mode-cctv-panel" aria-selected="true" data-tab="cctv">CCTV</button>
+              <button type="button" role="tab" id="mode-webcam" aria-controls="mode-webcam-panel" aria-selected="false" data-tab="webcam">Webcam</button>
             </div>
           </div>
-          <div class="col-md-4">
-            <div class="pc-card h-100 p-4">
-              <div class="d-flex align-items-center gap-3 mb-3">
-                <span class="pc-step-num" aria-hidden="true">02</span>
-                <h3 class="h5 fw-bold mb-0">Draw cash &amp; ignore zones</h3>
-              </div>
-              <p class="text-secondary mb-0">
-                Trace your cash counter, front door, and ignore polygons over wall TVs or street traffic so Perceptra focuses strictly on high-risk retail spaces.
-              </p>
-            </div>
-          </div>
-          <div class="col-md-4">
-            <div class="pc-card h-100 p-4">
-              <div class="d-flex align-items-center gap-3 mb-3">
-                <span class="pc-step-num" aria-hidden="true">03</span>
-                <h3 class="h5 fw-bold mb-0">Act &amp; share proof</h3>
-              </div>
-              <p class="text-secondary mb-0">
-                Review the 10-second incident clip, acknowledge from your inbox in one tap to halt escalation, and hand police a PIN-locked SHA-256 verified link.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Threat Detection Examples -->
-    <section class="pc-section pc-section-alt" aria-labelledby="ld-examples-heading">
-      <div class="container">
-        <div class="d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-3 mb-4">
-          <div>
-            <p class="text-uppercase fw-semibold small text-primary mb-1">Real-world retail rules</p>
-            <h2 id="ld-examples-heading" class="h2 fw-bold mb-1">Interactive threat detection overlays</h2>
-            <p class="text-secondary mb-0">Privacy-safe synthetic surveillance diagrams showing exactly how skeleton pose, object boxes, and counter polygons combine.</p>
-          </div>
-          <div class="d-flex flex-wrap gap-3 align-items-center bg-white border rounded-3 px-3 py-2">
-            <div class="form-check form-switch mb-0">
-              <input class="form-check-input" type="checkbox" role="switch" id="ld-ov-skeletons" checked>
-              <label class="form-check-label small fw-semibold" for="ld-ov-skeletons">Pose skeletons</label>
-            </div>
-            <div class="form-check form-switch mb-0">
-              <input class="form-check-input" type="checkbox" role="switch" id="ld-ov-boxes" checked>
-              <label class="form-check-label small fw-semibold" for="ld-ov-boxes">Threat boxes</label>
-            </div>
-            <div class="form-check form-switch mb-0">
-              <input class="form-check-input" type="checkbox" role="switch" id="ld-ov-zones" checked>
-              <label class="form-check-label small fw-semibold" for="ld-ov-zones">Zones</label>
-            </div>
-          </div>
-        </div>
-
-        <div class="row g-3" id="ld-examples-grid">
-          <div class="col-md-6 col-xl-3">
-            <article class="pc-card overflow-hidden h-100">
-              <div class="ratio ratio-16x9 bg-dark">
-                <canvas width="480" height="270" data-scene-preset="cash_counter_robbery" data-scene-caption="CAM-02 · Cash counter · Robbery R-ROB-2" aria-label="Cash counter robbery detection preview"></canvas>
-              </div>
-              <div class="p-3">
-                <div class="d-flex align-items-center justify-content-between mb-1">
-                  <span class="fw-bold">Counter robbery</span>
-                  <span class="pc-badge pc-threat-critical">R-ROB-2</span>
-                </div>
-                <p class="small text-secondary mb-0">Combines weapon detection inside cash zones with hands-up pose confirmation (R-HUP-1).</p>
-              </div>
-            </article>
-          </div>
-
-          <div class="col-md-6 col-xl-3">
-            <article class="pc-card overflow-hidden h-100">
-              <div class="ratio ratio-16x9 bg-dark">
-                <canvas width="480" height="270" data-scene-preset="entrance_weapon" data-scene-caption="CAM-01 · Entrance · Weapon R-WPN-1" aria-label="Front entrance weapon detection preview"></canvas>
-              </div>
-              <div class="p-3">
-                <div class="d-flex align-items-center justify-content-between mb-1">
-                  <span class="fw-bold">Weapon at entrance</span>
-                  <span class="pc-badge pc-threat-critical">R-WPN-1</span>
-                </div>
-                <p class="small text-secondary mb-0">Triggers immediate alert at doorways before an armed person reaches staff counters.</p>
-              </div>
-            </article>
-          </div>
-
-          <div class="col-md-6 col-xl-3">
-            <article class="pc-card overflow-hidden h-100">
-              <div class="ratio ratio-16x9 bg-dark">
-                <canvas width="480" height="270" data-scene-preset="entrance" data-scene-caption="CAM-01 · Armed hours · Loitering R-LOI-1" aria-label="Entrance loitering dwell zone preview"></canvas>
-              </div>
-              <div class="p-3">
-                <div class="d-flex align-items-center justify-content-between mb-1">
-                  <span class="fw-bold">Suspicious loitering</span>
-                  <span class="pc-badge pc-threat-medium">R-LOI-1</span>
-                </div>
-                <p class="small text-secondary mb-0">Tracks dwell duration inside storefront thresholds and escalates when armed after hours.</p>
-              </div>
-            </article>
-          </div>
-
-          <div class="col-md-6 col-xl-3">
-            <article class="pc-card overflow-hidden h-100">
-              <div class="ratio ratio-16x9 bg-dark">
-                <canvas width="480" height="270" data-scene-preset="storeroom" data-scene-caption="CAM-03 · Storeroom · Tamper R-TMP-1" aria-label="Storeroom intrusion and camera tamper preview"></canvas>
-              </div>
-              <div class="p-3">
-                <div class="d-flex align-items-center justify-content-between mb-1">
-                  <span class="fw-bold">Storeroom &amp; tamper</span>
-                  <span class="pc-badge pc-threat-high">R-INT-1</span>
-                </div>
-                <p class="small text-secondary mb-0">Detects off-hours backroom entry plus blocked lens, spray paint, or offline NVR feeds.</p>
-              </div>
-            </article>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CCTV Agent vs Browser Webcam Comparison -->
-    <section id="camera-modes" class="pc-section" aria-labelledby="ld-modes-heading">
-      <div class="container">
-        <div class="text-center mx-auto mb-4" style="max-width: 64ch;">
-          <p class="text-uppercase fw-semibold small text-primary mb-1">Deployment flexibility</p>
-          <h2 id="ld-modes-heading" class="h2 fw-bold mb-2">Run on existing CCTV recorders or any browser webcam</h2>
-          <p class="text-secondary mb-0">Start on a counter laptop today and attach multi-camera Hikvision or Dahua NVRs whenever your branches grow.</p>
-        </div>
-
-        <div class="row g-4">
-          <div class="col-lg-6">
-            <div class="pc-card h-100 p-4">
-              <div class="d-flex align-items-center justify-content-between mb-3">
-                <span class="badge text-bg-primary">Recommended for Shops &amp; Warehouses</span>
-                <i class="bi bi-hdd-network fs-4 text-primary" aria-hidden="true"></i>
-              </div>
-              <h3 class="h4 fw-bold mb-2">CCTV via Local Perceptra Agent</h3>
-              <p class="text-secondary mb-3">A lightweight service runs silently on an office Windows PC connected to your LAN recorder.</p>
-              <ul class="list-unstyled d-grid gap-2 mb-4">
-                <li><i class="bi bi-check2 text-success me-2" aria-hidden="true"></i>Handles 2 to 12+ RTSP / ONVIF cameras continuously on CPU</li>
-                <li><i class="bi bi-check2 text-success me-2" aria-hidden="true"></i><strong>Continuous CCTV video never leaves your shop PC</strong></li>
-                <li><i class="bi bi-check2 text-success me-2" aria-hidden="true"></i>Only 10-second incident clips &amp; alerts upload over TLS</li>
-                <li><i class="bi bi-check2 text-success me-2" aria-hidden="true"></i>One-time pairing code onboarding in under 3 minutes</li>
+          <div class="pc-card">
+            <div id="mode-cctv-panel" role="tabpanel" aria-labelledby="mode-cctv">
+              <ul class="pc-checks">
+                <li><i class="bi bi-check2" aria-hidden="true"></i>Hikvision, Dahua, Tapo and ONVIF</li>
+                <li><i class="bi bi-check2" aria-hidden="true"></i>Video stays on your shop PC</li>
+                <li><i class="bi bi-check2" aria-hidden="true"></i>Pair in minutes with a one-time code</li>
               </ul>
-              <a data-url="accounts:signup" href="#" class="btn btn-outline-primary">Start free trial</a>
             </div>
-          </div>
-
-          <div class="col-lg-6">
-            <div class="pc-card h-100 p-4">
-              <div class="d-flex align-items-center justify-content-between mb-3">
-                <span class="badge text-bg-dark">Zero Install · Instant Setup</span>
-                <i class="bi bi-webcam fs-4 text-dark" aria-hidden="true"></i>
-              </div>
-              <h3 class="h4 fw-bold mb-2">Browser Webcam Mode</h3>
-              <p class="text-secondary mb-3">Turn any point-of-sale laptop or USB webcam into a guarded station directly in your browser tab.</p>
-              <ul class="list-unstyled d-grid gap-2 mb-4">
-                <li><i class="bi bi-check2 text-success me-2" aria-hidden="true"></i>Zero executable installers &mdash; runs directly over HTTPS</li>
-                <li><i class="bi bi-check2 text-success me-2" aria-hidden="true"></i>Ideal for pop-up kiosks, reception desks, and counter stations</li>
-                <li><i class="bi bi-check2 text-success me-2" aria-hidden="true"></i>Full counter zones, instant incident timeline, and clip export</li>
-                <li><i class="bi bi-check2 text-success me-2" aria-hidden="true"></i>Works on Windows, macOS, and ChromeOS without extra hardware</li>
+            <div id="mode-webcam-panel" role="tabpanel" aria-labelledby="mode-webcam" hidden>
+              <ul class="pc-checks">
+                <li><i class="bi bi-check2" aria-hidden="true"></i>Any laptop or phone camera</li>
+                <li><i class="bi bi-check2" aria-hidden="true"></i>Nothing to install</li>
+                <li><i class="bi bi-check2" aria-hidden="true"></i>Great for a counter or a kiosk</li>
               </ul>
-              <a data-url="accounts:signup" href="#" class="btn btn-dark">Start with webcam mode</a>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Privacy & Chain of Custody Promise -->
-    <section class="pc-section pt-0" aria-labelledby="ld-privacy-heading">
-      <div class="container">
-        <div class="pc-privacy-banner">
-          <div class="row g-4 align-items-center">
-            <div class="col-lg-8">
-              <div class="d-inline-flex align-items-center gap-2 text-success fw-semibold small mb-2">
-                <i class="bi bi-lock-fill" aria-hidden="true"></i>
-                Privacy-first architecture
-              </div>
-              <h2 id="ld-privacy-heading" class="h3 fw-bold mb-2">Continuous CCTV video never leaves your shop PC.</h2>
-              <p class="text-secondary mb-0">
-                Unlike cloud NVR platforms that stream gigabytes of daily staff and customer video offshore, Perceptra analyzes frames locally. When a threat rule fires, only a cryptographically hashed 10-second evidence clip is encrypted and archived &mdash; ready to verify anytime on our public SHA-256 portal.
-              </p>
-            </div>
-            <div class="col-lg-4 d-flex flex-column flex-sm-row flex-lg-column gap-2 justify-content-lg-end">
-              <a data-url="public:verify" href="#" class="btn btn-dark d-inline-flex align-items-center justify-content-center gap-2">
-                <i class="bi bi-patch-check" aria-hidden="true"></i>
-                Verify an evidence clip
-              </a>
-            </div>
-          </div>
+    <section class="pc-public-section is-white" aria-labelledby="price-title" data-reveal>
+      <div class="pc-wrap">
+        <div class="pc-section-head is-center">
+          <h2 id="price-title">Simple pricing</h2>
+          <p>Start free. Pay per branch when you’re ready.</p>
         </div>
+        <div class="row g-3 justify-content-center" data-price-teaser></div>
+        <p class="text-center mt-4"><a class="pc-link" href="pricing.html">Compare plans <i class="bi bi-arrow-right" aria-hidden="true"></i></a></p>
       </div>
     </section>
 
-    <!-- Pricing Teaser -->
-    <section class="pc-section pc-section-alt" aria-labelledby="ld-pricing-heading">
-      <div class="container">
-        <div class="d-flex flex-column flex-md-row align-items-md-end justify-content-between gap-2 mb-4">
-          <div>
-            <p class="text-uppercase fw-semibold small text-primary mb-1">Transparent PKR pricing</p>
-            <h2 id="ld-pricing-heading" class="h2 fw-bold mb-0">Start free for 14 days, scale per branch</h2>
-          </div>
-          <a data-url="public:pricing" href="#" class="btn btn-outline-primary">Compare all plan features &rarr;</a>
-        </div>
-        <div class="row g-3" id="ld-pricing-grid"></div>
-      </div>
-    </section>
-
-    <!-- FAQ Accordion -->
-    <section class="pc-section" aria-labelledby="ld-faq-heading">
-      <div class="container" style="max-width: 860px;">
-        <div class="text-center mb-4">
-          <p class="text-uppercase fw-semibold small text-primary mb-1">Common questions</p>
-          <h2 id="ld-faq-heading" class="h2 fw-bold mb-0">Frequently asked questions</h2>
-        </div>
-
-        <div class="pc-accordion">
-          <details class="pc-accordion-item" open>
-            <summary class="pc-accordion-trigger">
-              <i class="bi bi-chevron-right pc-accordion-chevron" aria-hidden="true"></i>
-              <span>Does Perceptra require expensive GPUs or new IP cameras?</span>
-            </summary>
-            <div class="pc-accordion-body">
-              No. Perceptra's local Agent uses quantized ONNX Runtime INT8 models built for standard Intel/AMD shop PCs, and connects over local network RTSP to Hikvision, Dahua, Uniview, and generic ONVIF recorders.
-            </div>
-          </details>
-
-          <details class="pc-accordion-item">
-            <summary class="pc-accordion-trigger">
-              <i class="bi bi-chevron-right pc-accordion-chevron" aria-hidden="true"></i>
-              <span>How do you prevent false alarms from TV screens or passing traffic?</span>
-            </summary>
-            <div class="pc-accordion-body">
-              In the Zone Editor, you mark Ignore polygons over mounted televisions, mirrors, and glass doorways, and configure threat detectors as "Only when store armed" vs "Always" per camera.
-            </div>
-          </details>
-
-          <details class="pc-accordion-item">
-            <summary class="pc-accordion-trigger">
-              <i class="bi bi-chevron-right pc-accordion-chevron" aria-hidden="true"></i>
-              <span>Can police verify that an exported incident clip has not been edited?</span>
-            </summary>
-            <div class="pc-accordion-body">
-              Yes. Every evidence clip is hashed with SHA-256 upon capture. Recipients unlock the PIN-protected Share Portal and can independently drop the downloaded MP4 or frame into the public Verify page to confirm bit-for-bit integrity.
-            </div>
-          </details>
-
-          <details class="pc-accordion-item">
-            <summary class="pc-accordion-trigger">
-              <i class="bi bi-chevron-right pc-accordion-chevron" aria-hidden="true"></i>
-              <span>How fast does escalation reach owners if a guard misses an alert?</span>
-            </summary>
-            <div class="pc-accordion-body">
-              Critical alerts launch a live escalation countdown (default 3 minutes). If no operator taps the dashboard Acknowledge button or inbox one-tap email acknowledgment in time, Perceptra escalates to branch managers and owners automatically.
-            </div>
-          </details>
+    <section class="pc-public-section is-tight" aria-labelledby="cta-title">
+      <div class="pc-wrap">
+        <div class="pc-cta-band">
+          <h2 id="cta-title">Protect your shop tonight.</h2>
+          <a class="btn-pc-on" href="../accounts/signup.html">Start free trial</a>
         </div>
       </div>
     </section>
   </main>
-
   <div data-include="partials/public_footer.html"></div>
-
-  <script src="../../static/vendor/bootstrap/bootstrap.bundle.min.js"></script>
-  <script type="module" src="../../static/js/pages/public/landing.js"></script>
 </body>
 </html>
